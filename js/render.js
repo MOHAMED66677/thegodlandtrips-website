@@ -286,7 +286,7 @@
     // no reviews yet: invite travellers to send one (never invented reviews)
     if (!st) return '<section class="section" id="reviews" aria-labelledby="reviews-title"><div class="container rev-invite">' +
       '<div class="section-head reveal center"><h2 id="reviews-title">' + e(lang, "rev.homeTitle") + "</h2><p>" + e(lang, "rev.homeLead") + "</p></div>" +
-      '<div class="rev-card reveal">' + reviewForm(lang, SITE.agencyName) + "</div></div></section>";
+      liveReviews(lang, "all") + '<div class="rev-card reveal">' + reviewForm(lang, SITE.agencyName, "agency") + "</div></div></section>";
     return '<section class="section" id="reviews" aria-labelledby="reviews-title"><div class="container">' +
       sectionHead(lang, "reviews-title", "reviews.title", "reviews.lead", "reviews.kicker", "center") +
       '<div class="review-summary reveal">' + stars(lang, st.avg) + "<strong>" + reviewSummary(lang, st) + "</strong></div>" +
@@ -403,17 +403,25 @@
       (withLabel ? '<span class="fav-label">' + e(lang, "fav.add") + "</span>" : "") + "</button>";
   }
   // "Send us your review": goes to WhatsApp; published on the site only with the traveller's permission
-  function reviewForm(lang, subject) {
+  // approved reviews, loaded from the backend by js/extras.js (empty until there are some)
+  function liveReviews(lang, subjectId) {
+    if (!SITE.apiUrl) return "";
+    return '<div class="rev-live" hidden data-subject="' + esc(subjectId) + '" data-loc="' + esc(locale(lang)) + '" data-sum="' + e(lang, "reviews.summary") + '" data-sum1="' + e(lang, "reviews.summaryOne") + '" data-stars="' + e(lang, "reviews.stars") + '"></div>';
+  }
+  function reviewForm(lang, subject, subjectId) {
+    var api = !!SITE.apiUrl;
     var starsHtml = "";
     for (var n = 1; n <= 5; n++) starsHtml += '<button type="button" class="rev-star" role="radio" aria-checked="false" data-v="' + n + '" aria-label="' + e(lang, "reviews.stars", { n: n }) + '">' + icon("star-solid") + "</button>";
-    return '<form class="rev-form" novalidate data-wa="' + esc(SITE.whatsapp) + '" data-name="' + esc(subject) + '" data-msg="' + e(lang, "rev.msg") + '" data-need="' + e(lang, "rev.need") + '">' +
+    return '<form class="rev-form" novalidate data-wa="' + esc(SITE.whatsapp) + '" data-name="' + esc(subject) + '" data-subject="' + esc(subjectId || "agency") + '" data-msg="' + e(lang, "rev.msg") + '" data-need="' + e(lang, "rev.need") + '"' +
+      (api ? ' data-thanks="' + e(lang, "rev.thanks") + '" data-failed="' + e(lang, "rev.failed") + '" data-failed-wa="' + e(lang, "rev.failedWa") + '"' : "") + ">" +
+      '<div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<div class="rev-field"><span class="rev-lbl">' + e(lang, "rev.stars") + '</span><div class="rev-stars" role="radiogroup" aria-label="' + e(lang, "rev.stars") + '">' + starsHtml + "</div>" +
       '<p class="rev-err" role="alert" hidden></p></div>' +
       '<label>' + e(lang, "rev.comment") + '<textarea name="text" rows="3" maxlength="600"></textarea></label>' +
       '<label>' + e(lang, "rev.who") + '<input type="text" name="who" maxlength="60" autocomplete="off"></label>' +
-      '<button type="submit" class="btn btn-action">' + icon("whatsapp") + e(lang, "rev.send") + "</button>" +
+      '<button type="submit" class="btn btn-action">' + icon(api ? "star" : "whatsapp") + e(lang, "rev.send") + "</button>" +
       (SITE.googleReviewUrl ? '<a class="btn btn-quiet" href="' + esc(SITE.googleReviewUrl) + '" target="_blank" rel="noopener">' + icon("star") + e(lang, "reviews.leave") + "</a>" : "") +
-      '<p class="rev-note">' + e(lang, "rev.consent") + "</p></form>";
+      '<p class="rev-note">' + e(lang, api ? "rev.consentSite" : "rev.consent") + '</p><p class="rev-status" role="status" hidden></p></form>';
   }
 
   function activityCard(lang, a, i) {
@@ -622,7 +630,7 @@
     setAssetBase: function (b) { ASSET_BASE = b || ""; },
     setGuideCards: function (c) { GUIDE_CARDS = c; },
     formatTrip: formatTrip, faqCount: faqCount,
-    favBtn: favBtn, reviewForm: reviewForm,
+    favBtn: favBtn, liveReviews: liveReviews, reviewForm: reviewForm,
     mapsEmbed: mapsEmbed, mapsSearch: mapsSearch, mapsRoute: mapsRoute, destName: destName,
     isRtl: function (l) { return RTL_LANGS.indexOf(l) !== -1; }
   };

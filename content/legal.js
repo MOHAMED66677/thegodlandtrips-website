@@ -479,4 +479,15 @@ var LEGAL_TEXT = {
 
 };
 
-if (typeof module !== "undefined") module.exports = { LEGAL_INFO: LEGAL_INFO, LEGAL_TEXT: LEGAL_TEXT };
+// Replaces the "not saved on the site" sentence once the booking/review backend is on (SITE.apiUrl)
+var LEGAL_STORED = {
+  "fr": "Lorsque vous envoyez une demande ou un avis depuis le site, ces informations sont aussi enregistrées dans notre base de données hébergée par Cloudflare, consultable uniquement par notre équipe. Les demandes sont supprimées automatiquement après 2 ans ; un avis reste publié tant que vous ne demandez pas son retrait. Nous n'enregistrons pas votre adresse IP, seulement une empreinte chiffrée qui sert à bloquer les envois automatiques.",
+  "ar": "عندما ترسل طلبًا أو رأيًا من الموقع، تُحفظ هذه المعلومات أيضًا في قاعدة بياناتنا لدى Cloudflare، ولا يطّلع عليها إلا فريقنا. تُحذف الطلبات تلقائيًا بعد سنتين، ويبقى الرأي منشورًا ما لم تطلب حذفه. لا نحفظ عنوان IP الخاص بك، بل بصمة مشفّرة فقط تُستعمل لمنع الإرسال الآلي.",
+  "en": "When you send a request or a review from the site, it is also saved in our database hosted by Cloudflare, which only our team can see. Requests are deleted automatically after 2 years; a review stays published until you ask us to remove it. We do not store your IP address, only an encrypted fingerprint used to block automated submissions.",
+  "es": "Cuando envía una solicitud o una opinión desde la web, también se guarda en nuestra base de datos alojada en Cloudflare, que solo puede consultar nuestro equipo. Las solicitudes se borran automáticamente después de 2 años; una opinión sigue publicada hasta que nos pida retirarla. No guardamos su dirección IP, solo una huella cifrada que sirve para bloquear envíos automáticos.",
+  "de": "Wenn Sie über die Website eine Anfrage oder Bewertung senden, wird sie auch in unserer bei Cloudflare gehosteten Datenbank gespeichert, die nur unser Team einsehen kann. Anfragen werden nach 2 Jahren automatisch gelöscht; eine Bewertung bleibt veröffentlicht, bis Sie uns um ihre Entfernung bitten. Wir speichern Ihre IP-Adresse nicht, nur einen verschlüsselten Fingerabdruck, mit dem automatische Einsendungen blockiert werden.",
+  "nl": "Wanneer u via de site een aanvraag of beoordeling verstuurt, wordt die ook opgeslagen in onze database bij Cloudflare, die alleen ons team kan inzien. Aanvragen worden na 2 jaar automatisch verwijderd; een beoordeling blijft staan tot u ons vraagt hem te verwijderen. We slaan uw IP-adres niet op, alleen een versleutelde vingerafdruk om automatische inzendingen te blokkeren.",
+  "it": "Quando invia una richiesta o una recensione dal sito, viene salvata anche nel nostro database ospitato da Cloudflare, consultabile solo dal nostro team. Le richieste vengono cancellate automaticamente dopo 2 anni; una recensione resta pubblicata finché non ci chiede di rimuoverla. Non salviamo il Suo indirizzo IP, solo un'impronta cifrata che serve a bloccare gli invii automatici."
+};
+
+if (typeof module !== "undefined") module.exports = { LEGAL_INFO: LEGAL_INFO, LEGAL_TEXT: LEGAL_TEXT, LEGAL_STORED: LEGAL_STORED };

@@ -47,7 +47,7 @@ function secure(html) {
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
     ["img-src 'self' data:", ...statsConnect].join(" "),
-    ["connect-src 'self'", originOf(GEOCODER_URL), originOf(ROUTER_URL), SITE.formEndpoint && originOf(SITE.formEndpoint), ...statsConnect].filter(Boolean).join(" "),
+    ["connect-src 'self'", originOf(GEOCODER_URL), originOf(ROUTER_URL), SITE.formEndpoint && originOf(SITE.formEndpoint), SITE.apiUrl && originOf(SITE.apiUrl), ...statsConnect].filter(Boolean).join(" "),
     "frame-src https://maps.google.com https://www.google.com",
     "object-src 'none'",
     "base-uri 'self'",
@@ -55,7 +55,8 @@ function secure(html) {
     "upgrade-insecure-requests",
   ].join("; ");
   return html.replace(/<meta charset="utf-8">/, (m) =>
-    `${m}\n  <meta http-equiv="Content-Security-Policy" content="${csp}">\n  <meta name="referrer" content="strict-origin-when-cross-origin">`);
+    `${m}\n  <meta http-equiv="Content-Security-Policy" content="${csp}">\n  <meta name="referrer" content="strict-origin-when-cross-origin">` +
+    (SITE.apiUrl ? `\n  <meta name="mo-api" content="${originOf(SITE.apiUrl)}">` : ""));
 }
 // Version tags (?v=<content hash>) on CSS/JS files: after each update, browsers
 // download the new files instead of reusing old ones from their cache.
@@ -187,13 +188,18 @@ for (const lang of LANGS) {
 }
 
 // ---------------- Legal page: one per language (legal.html) ----------------
-const { LEGAL_INFO, LEGAL_TEXT } = require("./content/legal.js");
+const { LEGAL_INFO, LEGAL_TEXT, LEGAL_STORED } = require("./content/legal.js");
 const sprite = (template.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/) || [""])[0];
 const themeScript = (template.match(/<script>\s*\/\* apply the saved theme[\s\S]*?<\/script>/) || [""])[0];
 const cssHref = template.match(/href="(css\/styles\.css[^"]*)"/)[1];
 
 for (const lang of LANGS) {
   const L = LEGAL_TEXT[lang];
+  if (SITE.apiUrl && LEGAL_STORED[lang]) {
+    const priv = L.sections.find((x) => x.id === "privacy");
+    const list = priv && priv.blocks.find((b) => b.ul);
+    if (list && list.ul.length > 1 && !list.ul.includes(LEGAL_STORED[lang])) list.ul[1] = LEGAL_STORED[lang];
+  }
   const prefix = lang === DEFAULT_LANG ? "" : "../";
   const rtl = R.isRtl(lang);
   const sep = lang === "fr" ? " : " : ": ";   // French puts a space before colons
@@ -336,14 +342,35 @@ const PAGE_SCRIPT = `(function () {
   if (bf) {
     var bd = bf.elements.date, now = new Date();
     bd.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    var apiMeta = document.querySelector('meta[name="mo-api"]'), api = apiMeta && apiMeta.content;
+    var st = bf.querySelector(".book-status");
+    function say(kind, text) { if (!st) return; st.hidden = false; st.className = "book-status " + kind; st.textContent = text; }
     bf.addEventListener("submit", function (ev) {
       ev.preventDefault();
       if (!bd.value) { bd.setCustomValidity(bf.getAttribute("data-need")); bd.reportValidity(); bd.setCustomValidity(""); bd.focus(); return; }
+      var site = ev.submitter && ev.submitter.hasAttribute("data-site");
       var day = new Date(bd.value + "T12:00:00").toLocaleDateString(html.lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
       var msg = bf.getAttribute("data-msg").replace("{name}", bf.getAttribute("data-name")).replace("{price}", bf.getAttribute("data-price"))
         .replace("{date}", day).replace("{adults}", bf.elements.adults.value).replace("{children}", bf.elements.children.value)
         .replace("{hotel}", bf.elements.hotel.value.trim() || "—");
-      window.open("https://wa.me/" + bf.getAttribute("data-wa") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      var body = { kind: "booking", channel: site ? "site" : "whatsapp", subject: bf.getAttribute("data-subject"), subject_name: bf.getAttribute("data-name"),
+        date: bd.value, adults: bf.elements.adults.value, children: bf.elements.children.value, details: msg, lang: bf.getAttribute("data-lang"),
+        name: bf.elements.name ? bf.elements.name.value.trim() : "", contact: bf.elements.contact ? bf.elements.contact.value.trim() : "",
+        website: bf.elements.website ? bf.elements.website.value : "" };
+      function post() {
+        return fetch(api + "/api/requests", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: true })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); });
+      }
+      if (!site) {
+        window.open("https://wa.me/" + bf.getAttribute("data-wa") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        if (api) post().catch(function () {});   // keeps a copy in the team's list; WhatsApp already has it
+        return;
+      }
+      if (!body.name || !body.contact) { say("error", bf.getAttribute("data-contact-need")); (body.name ? bf.elements.contact : bf.elements.name).focus(); return; }
+      var btn = ev.submitter; btn.disabled = true; say("", bf.getAttribute("data-sending"));
+      post().then(function () { say("success", bf.getAttribute("data-sent")); bf.querySelector(".book-site").open = false; })
+        .catch(function () { say("error", bf.getAttribute("data-failed")); })
+        .then(function () { btn.disabled = false; });
     });
   }
 })();`;
@@ -467,14 +494,14 @@ for (const lang of LANGS) {
         <div class="act-faq">${faqIds.map((n) => `<details><summary>${e(`faq.q${n}`)}</summary><p>${e(`faq.a${n}`)}</p></details>`).join("")}</div>
         <h2 id="avis">${e("rev.title")}</h2>
         <p class="rev-intro">${e("rev.text")}</p>
-        <div class="rev-card">${R.reviewForm(lang, name)}</div>
+        ${R.liveReviews(lang, a.id)}<div class="rev-card">${R.reviewForm(lang, name, a.id)}</div>
       </article>
       <aside class="act-side">
         <div class="act-card">
           <h2>${e("page.info")}</h2>
           <dl class="act-info">${info.map(([i, k, v]) => `<div>${ic(i, "", 20)}<dt>${e(k)}</dt><dd>${R.esc(v)}</dd></div>`).join("")}</dl>
           <h3 id="book">${e("page.ctaTitle")}</h3>
-          <form class="book-form" id="book-form" novalidate data-wa="${R.esc(SITE.whatsapp)}" data-name="${R.esc(name)}" data-price="${R.esc(priceText ? ` (${priceText})` : "")}" data-msg="${e("book.msg")}" data-need="${e("book.dateNeeded")}">
+          <form class="book-form" id="book-form" novalidate data-wa="${R.esc(SITE.whatsapp)}" data-name="${R.esc(name)}" data-price="${R.esc(priceText ? ` (${priceText})` : "")}" data-msg="${e("book.msg")}" data-need="${e("book.dateNeeded")}" data-subject="${R.esc(a.id)}" data-lang="${lang}" data-sending="${e("book.sending")}" data-sent="${e("book.sent")}" data-failed="${e("book.failed")}" data-contact-need="${e("book.contactNeeded")}">
             <label>${e("book.date")}<input type="date" name="date" required></label>
             <div class="book-row">
               <label>${e("book.adults")}<select name="adults">${Array.from({ length: 15 }, (_, i) => `<option${i === 1 ? " selected" : ""}>${i + 1}</option>`).join("")}</select></label>
@@ -482,7 +509,13 @@ for (const lang of LANGS) {
             </div>
             <label>${e("book.hotel")}<input type="text" name="hotel" autocomplete="off" maxlength="80"></label>
             <button type="submit" class="btn btn-action btn-block">${ic("whatsapp")}${e("book.send")}</button>
-            <p class="book-alt"><a href="${quoteHref}">${e("book.form")}</a></p>
+            ${SITE.apiUrl ? `<details class="book-site"><summary>${e("book.noWa")}</summary>
+              <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <label>${e("book.name")}<input type="text" name="name" autocomplete="name" maxlength="80"></label>
+              <label>${e("book.contact")}<input type="text" name="contact" autocomplete="email" inputmode="email" maxlength="120"></label>
+              <button type="submit" class="btn btn-quiet btn-block" data-site>${e("book.sendSite")}</button>
+            </details>
+            <p class="book-status" role="status" hidden></p>` : `<p class="book-alt"><a href="${quoteHref}">${e("book.form")}</a></p>`}
           </form>
           <ul class="risk-list">${risks.map(([i, k]) => `<li>${ic(i, "", 18)}<span>${e(k)}</span></li>`).join("")}</ul>
         </div>

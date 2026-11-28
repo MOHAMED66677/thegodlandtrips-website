@@ -705,14 +705,29 @@
       return;
     }
     track("quote-sent-" + mode + "-" + q.service);
+    // our backend keeps every request in the team's list (admin page)
+    var apiBody = {
+      kind: "quote", channel: mode === "whatsapp" ? "whatsapp" : "site", subject: q.service, subject_name: q.serviceLabel,
+      name: q.name, contact: q.contact, date: q.date, adults: q.passengers, details: message, lang: currentLang
+    };
+    function apiPost() {
+      return fetch(SITE.apiUrl.replace(/\/$/, "") + "/api/requests", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(apiBody), keepalive: true
+      }).then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); });
+    }
     if (mode === "whatsapp") {
       window.open(R.waLink(message), "_blank", "noopener");
       setStatus("success", t("form.okWa"));
+      if (SITE.apiUrl) apiPost().catch(function () {});
       return;
     }
 
     var subject = t("msg.subject") + " · " + q.serviceLabel + " · " + q.date;
-    if (SITE.formEndpoint) {
+    if (SITE.apiUrl) {
+      setStatus("", t("form.sending"));
+      apiPost().then(function () { setStatus("success", t("form.okEmail")); })
+        .catch(function () { setStatus("error", t("form.errSend")); });
+    } else if (SITE.formEndpoint) {
       setStatus("", t("form.sending"));
       var payload = {
         subject: subject, name: q.name, contact: q.contact, service: q.serviceLabel,
