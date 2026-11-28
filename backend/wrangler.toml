@@ -22,11 +22,11 @@ RETENTION_DAYS = "730"
 NOTIFY_FROM = "site@marrakechodyssey.com"
 NOTIFY_TO = "marrakech.odyssey.travel@gmail.com"
 
-# E-mail alerts for each new request / review. Turn on Email Routing for the domain in
-# Cloudflare and verify the NOTIFY_TO address first, then remove the # on the 3 lines below.
-# [[send_email]]
-# name = "NOTIFY"
-# destination_address = "marrakech.odyssey.travel@gmail.com"
+# E-mail alerts for each new request / review (Email Routing is on for the domain and
+# the NOTIFY_TO address is verified in Cloudflare).
+[[send_email]]
+name = "NOTIFY"
+destination_address = "marrakech.odyssey.travel@gmail.com"
 
 # Secrets (never written in this file):
 #   npx wrangler secret put ADMIN_PASSWORD
