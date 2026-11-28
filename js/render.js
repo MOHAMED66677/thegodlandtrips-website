@@ -283,7 +283,10 @@
   function reviewsFor(activityId) { return REVIEWS.filter(function (r) { return r.activity === activityId; }); }
   function reviews(lang) {
     var st = reviewStats();
-    if (!st) return "";
+    // no reviews yet: invite travellers to send one (never invented reviews)
+    if (!st) return '<section class="section" id="reviews" aria-labelledby="reviews-title"><div class="container rev-invite">' +
+      '<div class="section-head reveal center"><h2 id="reviews-title">' + e(lang, "rev.homeTitle") + "</h2><p>" + e(lang, "rev.homeLead") + "</p></div>" +
+      '<div class="rev-card reveal">' + reviewForm(lang, SITE.agencyName) + "</div></div></section>";
     return '<section class="section" id="reviews" aria-labelledby="reviews-title"><div class="container">' +
       sectionHead(lang, "reviews-title", "reviews.title", "reviews.lead", "reviews.kicker", "center") +
       '<div class="review-summary reveal">' + stars(lang, st.avg) + "<strong>" + reviewSummary(lang, st) + "</strong></div>" +
@@ -393,13 +396,33 @@
   // "multi" = trips of several days (duration days2, days3...), "day" = everything done within a day
   function spanOf(a) { return /^days\d/.test(a.duration) ? "multi" : "day"; }
 
+  var HEART = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.4 1.1 4.8 2.8C13.4 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
+  function favBtn(lang, id, withLabel) {
+    return '<button type="button" class="fav-btn' + (withLabel ? " fav-btn-wide" : "") + '" data-fav="' + esc(id) + '" aria-pressed="false" aria-label="' + e(lang, "fav.add") + '"' +
+      ' data-add="' + e(lang, "fav.add") + '" data-remove="' + e(lang, "fav.remove") + '" data-saved="' + e(lang, "fav.saved") + '">' + HEART +
+      (withLabel ? '<span class="fav-label">' + e(lang, "fav.add") + "</span>" : "") + "</button>";
+  }
+  // "Send us your review": goes to WhatsApp; published on the site only with the traveller's permission
+  function reviewForm(lang, subject) {
+    var starsHtml = "";
+    for (var n = 1; n <= 5; n++) starsHtml += '<button type="button" class="rev-star" role="radio" aria-checked="false" data-v="' + n + '" aria-label="' + e(lang, "reviews.stars", { n: n }) + '">' + icon("star-solid") + "</button>";
+    return '<form class="rev-form" novalidate data-wa="' + esc(SITE.whatsapp) + '" data-name="' + esc(subject) + '" data-msg="' + e(lang, "rev.msg") + '" data-need="' + e(lang, "rev.need") + '">' +
+      '<div class="rev-field"><span class="rev-lbl">' + e(lang, "rev.stars") + '</span><div class="rev-stars" role="radiogroup" aria-label="' + e(lang, "rev.stars") + '">' + starsHtml + "</div>" +
+      '<p class="rev-err" role="alert" hidden></p></div>' +
+      '<label>' + e(lang, "rev.comment") + '<textarea name="text" rows="3" maxlength="600"></textarea></label>' +
+      '<label>' + e(lang, "rev.who") + '<input type="text" name="who" maxlength="60" autocomplete="off"></label>' +
+      '<button type="submit" class="btn btn-action">' + icon("whatsapp") + e(lang, "rev.send") + "</button>" +
+      (SITE.googleReviewUrl ? '<a class="btn btn-quiet" href="' + esc(SITE.googleReviewUrl) + '" target="_blank" rel="noopener">' + icon("star") + e(lang, "reviews.leave") + "</a>" : "") +
+      '<p class="rev-note">' + e(lang, "rev.consent") + "</p></form>";
+  }
+
   function activityCard(lang, a, i) {
     var name = t(lang, "act." + a.id + ".name");
     var price = SITE.showPrices && a.price
       ? '<span class="price">' + e(lang, "acts.from") + " <strong>" + esc(a.price) + " " + esc(SITE.currency) + "</strong>" + (SITE.pricesPerPerson ? ' <small>' + e(lang, "acts.perPerson") + "</small>" : "") + "</span>"
       : "";
     return '<article class="activity-card" data-cat="' + a.category + '" data-span="' + spanOf(a) + '">' +
-      '<div class="activity-media">' + img(a.image) +
+      '<div class="activity-media">' + img(a.image) + favBtn(lang, a.id) +
         '<span class="chip chip-cat">' + icon(CAT_ICON[a.category]) + e(lang, "cat." + a.category) + "</span>" +
         '<span class="chip chip-dur"><span class="visually-hidden">' + e(lang, "acts.duration") + (lang === "fr" ? " : " : ": ") + "</span>" + icon("clock") + e(lang, "dur." + a.duration) + "</span>" +
       "</div>" +
@@ -599,6 +622,7 @@
     setAssetBase: function (b) { ASSET_BASE = b || ""; },
     setGuideCards: function (c) { GUIDE_CARDS = c; },
     formatTrip: formatTrip, faqCount: faqCount,
+    favBtn: favBtn, reviewForm: reviewForm,
     mapsEmbed: mapsEmbed, mapsSearch: mapsSearch, mapsRoute: mapsRoute, destName: destName,
     isRtl: function (l) { return RTL_LANGS.indexOf(l) !== -1; }
   };

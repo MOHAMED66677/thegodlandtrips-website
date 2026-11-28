@@ -20,6 +20,7 @@ if (missingPhotos.length) {
 const { LANGS, DEFAULT_LANG, LANG_NAMES, LANG_SHORT } = require("./content/translations.js");
 const R = require("./js/render.js");
 const { GUIDES, GUIDE_UI } = require("./content/guides.js");
+const { ITINERARIES } = require("./content/itineraries.js");
 // Light summary of the travel guides for the home page ("Before you go") and the footer link
 const GUIDE_CARDS = {
   ui: GUIDE_UI,
@@ -298,6 +299,7 @@ for (const lang of LANGS) {
   </script>
   <script src="${prefix}js/assistant.js?v=${version("js/assistant.js")}" defer></script>
   <script src="${prefix}js/search.js?v=${version("js/search.js")}" defer></script>
+  <script src="${prefix}js/extras.js?v=${version("js/extras.js")}" defer></script>
 </body>
 </html>
 `;
@@ -445,13 +447,16 @@ for (const lang of LANGS) {
           ${a.safety ? `<li>${ic("shield", "", 16)}${e("acts.safety")}</li>` : ""}
         </ul>
         <ul class="act-promise">${risks.slice(0, 2).map(([i, k]) => `<li>${ic("check", "", 17)}${e(k)}</li>`).join("")}</ul>
-        <a class="btn btn-action btn-lg" href="#book">${e("book.cta")}${priced ? ` · ${R.esc(`${a.price} ${SITE.currency}`)}` : ""}</a>
+        <div class="act-ctas"><a class="btn btn-action btn-lg" href="#book">${e("book.cta")}${priced ? ` · ${R.esc(`${a.price} ${SITE.currency}`)}` : ""}</a>${R.favBtn(lang, a.id, true)}</div>
       </div>
       ${zel ? `<div class="frieze" aria-hidden="true"><span class="frieze-shine"></span></div>` : ""}
     </section>
     <div class="container act-layout">
       <article class="act-main">
         <p class="act-long">${e(`act.${a.id}.long`)}</p>${zel ? `<div class="rosette" aria-hidden="true"></div>` : ""}
+        ${ITINERARIES[a.id] ? `<h2>${e("itin.title")}</h2>
+        <ol class="itin">${(ITINERARIES[a.id][lang] || ITINERARIES[a.id].fr).map(([dt, dd], i) => `<li><span class="itin-day">${e("itin.day", { n: i + 1 })}</span><h3>${R.esc(dt)}</h3><p>${R.esc(dd)}</p></li>`).join("")}</ol>
+        <p class="itin-note">${e("itin.note")}</p>` : ""}
         <h2>${e("page.included")}</h2>
         <ul class="inc-list">${included.map((k) => `<li>${ic("check", "", 18)}<span>${e(k)}</span></li>`).join("")}</ul>
         ${dest ? `<h2>${e("page.map")}</h2>
@@ -460,6 +465,9 @@ for (const lang of LANGS) {
         <div class="review-grid act-reviews">${actReviews.slice(0, 4).map((r, i) => R.reviewCard(lang, r, i, { reveal: false, showActivity: false })).join("")}</div>` : ""}
         <h2>${e("faq.kicker")}</h2>
         <div class="act-faq">${faqIds.map((n) => `<details><summary>${e(`faq.q${n}`)}</summary><p>${e(`faq.a${n}`)}</p></details>`).join("")}</div>
+        <h2 id="avis">${e("rev.title")}</h2>
+        <p class="rev-intro">${e("rev.text")}</p>
+        <div class="rev-card">${R.reviewForm(lang, name)}</div>
       </article>
       <aside class="act-side">
         <div class="act-card">
@@ -496,6 +504,7 @@ for (const lang of LANGS) {
   <script>${PAGE_SCRIPT}</script>
   <script src="${up}js/assistant.js?v=${version("js/assistant.js")}" defer></script>
   <script src="${up}js/search.js?v=${version("js/search.js")}" defer></script>
+  <script src="${up}js/extras.js?v=${version("js/extras.js")}" defer></script>
 </body>
 </html>
 `;
@@ -564,6 +573,7 @@ ${body}
   <script>${PAGE_SCRIPT}</script>
   <script src="${up}js/assistant.js?v=${version("js/assistant.js")}" defer></script>
   <script src="${up}js/search.js?v=${version("js/search.js")}" defer></script>
+  <script src="${up}js/extras.js?v=${version("js/extras.js")}" defer></script>
 </body>
 </html>
 `;
@@ -767,14 +777,16 @@ writeFileSync(`${OUT}/site.webmanifest`, JSON.stringify({
         k: allNames("services.transfer.title") + " taxi aeroport airport aeropuerto flughafen luchthaven aeroporto RAK" },
       { g: "service", t: t("services.disposal.title"), d: t("services.disposal.desc"), c: t("search.services"), u: `${root}#quote`, i: img(IMAGES.disposal),
         k: allNames("services.disposal.title") + " chauffeur driver" },
-      ...ACTIVITIES.map((a) => ({ g: "act", t: t(`act.${a.id}.name`), d: t(`act.${a.id}.desc`), c: t(`cat.${a.category}`),
+      ...ACTIVITIES.map((a) => ({ g: "act", id: a.id, t: t(`act.${a.id}.name`), d: t(`act.${a.id}.desc`), c: t(`cat.${a.category}`),
         u: `${root}activity/${a.slug}.html`, i: img(a.image), k: allNames(`act.${a.id}.name`) + " " + allNames(`act.${a.id}.desc`) + " " + allNames(`cat.${a.category}`) + " " + t(`dur.${a.duration}`) })),
       ...GUIDES.map((g) => { const G = g[lang] || g.fr; return { g: "guide", t: G.t, d: G.d, c: (GUIDE_UI[lang] || GUIDE_UI.fr).title,
         u: `${root}guides/${g.slug}.html`, i: img(g.image), k: LANGS.map((l) => (g[l] || g.fr).t).join(" ") }; }),
     ];
     const popular = [t("cat.heritage"), t("cat.museums"), "Agafay", "Merzouga", t("act.quad.name"), "Essaouira", t("act.hammam.name"), t("act.balloon.name")];
     const ui = Object.fromEntries(["placeholder", "label", "popular", "acts", "services", "guides", "none", "ask", "close", "count"].map((k) => [k, t(`search.${k}`)]));
-    writeFileSync(`${OUT}/search/${lang}.json`, JSON.stringify({ ui, items, popular, wa: SITE.whatsapp, waMsg: (ASSISTANT_TEXT[lang] || ASSISTANT_TEXT.fr).waMsg }));
+    const fav = Object.fromEntries(["title", "empty", "send", "hint", "clear", "msg", "msgEnd", "local", "remove"].map((k) => [k, t(`fav.${k}`)]));
+    fav.close = t("search.close");
+    writeFileSync(`${OUT}/search/${lang}.json`, JSON.stringify({ ui, fav, items, popular, wa: SITE.whatsapp, waMsg: (ASSISTANT_TEXT[lang] || ASSISTANT_TEXT.fr).waMsg }));
   }
   console.log(`✓ ${OUT}/search/*.json`);
 }
