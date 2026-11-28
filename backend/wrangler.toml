@@ -7,14 +7,13 @@ compatibility_date = "2026-11-01"
 # The API answers on its own sub-domain, created automatically by Cloudflare on deploy.
 routes = [{ pattern = "api.marrakechodyssey.com", custom_domain = true }]
 
-# Delete old requests once a month (privacy: law 09-08 / GDPR)
-[triggers]
-crons = ["0 3 1 * *"]
+# Only reachable on api.marrakechodyssey.com (not on a workers.dev address)
+workers_dev = false
 
 [[d1_databases]]
 binding = "DB"
 database_name = "marrakech-odyssey"
-database_id = "REPLACE-WITH-THE-ID-PRINTED-BY-wrangler-d1-create"
+database_id = "247d3529-a076-448c-9b8d-57faf3d99bec"
 
 [vars]
 ALLOWED_ORIGINS = "https://marrakechodyssey.com,https://www.marrakechodyssey.com"
