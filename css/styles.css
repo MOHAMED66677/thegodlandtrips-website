@@ -1484,3 +1484,21 @@ html.favp-lock, html.favp-lock body { overflow: hidden; }
 .rev-err { margin: 2px 0 0; color: #C0392B; font-size: .88rem; font-weight: 600; }
 .rev-form .btn svg { width: 20px; height: 20px; }
 .rev-note { margin: 0; font-size: .84rem; color: var(--color-text-muted); }
+
+/* ---------- backend: spam trap, status messages, live reviews, "no WhatsApp" booking ---------- */
+.hp-field { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.rev-status, .book-status { margin: 0; font-size: .9rem; font-weight: 600; color: var(--color-text-muted); }
+.rev-status[hidden], .book-status[hidden] { display: none !important; }
+.rev-status, .book-status.error { color: #C0392B; }
+.book-status.success { color: #2F7D4F; }
+.rev-status a { color: inherit; }
+.rev-thanks { margin: 0; padding: 18px; border-radius: var(--radius-sm); background: color-mix(in srgb, #2F7D4F 12%, transparent); color: var(--color-text); font-weight: 600; }
+.rev-live[hidden] { display: none !important; }
+.rev-live { margin: 0 0 22px; }
+.rev-live .review-summary { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+.rev-live-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.rev-invite .rev-live { max-width: 960px; margin-inline: auto; }
+.book-site { border: 1px dashed var(--color-border); border-radius: var(--radius-sm); padding: 10px 12px; }
+.book-site summary { cursor: pointer; font-weight: 600; font-size: .92rem; color: var(--color-text-muted); }
+.book-site[open] { display: grid; gap: 10px; }
+.book-site[open] summary { margin-bottom: 4px; }

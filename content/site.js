@@ -35,6 +35,10 @@ var SITE = {
   // Instagram account (handle without @). Shown in the contact section and the footer. Leave "" to hide.
   instagram: "medina_expeditions",
 
+  // Our own backend (Cloudflare Worker, folder backend/): saves booking requests and
+  // reviews, and serves the admin page. Leave "" to keep everything on WhatsApp/e-mail only.
+  apiUrl: "",
+
   // Optional: endpoint of a form service (Web3Forms, Formspree...) so the
   // "Send by email" button posts the request without opening a mail app.
   // Leave "" to fall back to opening the visitor's email app (mailto:).

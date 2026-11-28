@@ -1,0 +1,14 @@
+{
+  "name": "marrakech-odyssey-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "db:local": "wrangler d1 execute marrakech-odyssey --local --file=schema.sql",
+    "db:remote": "wrangler d1 execute marrakech-odyssey --remote --file=schema.sql",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

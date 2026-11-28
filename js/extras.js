@@ -137,17 +137,82 @@
     err.hidden = true;
     var msg = f.getAttribute("data-msg").replace("{name}", f.getAttribute("data-name")).replace("{stars}", v)
       .replace("{text}", f.elements.text.value.trim()).replace("{who}", f.elements.who.value.trim() || "—");
-    window.open("https://wa.me/" + f.getAttribute("data-wa") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    var waUrl = "https://wa.me/" + f.getAttribute("data-wa") + "?text=" + encodeURIComponent(msg);
+    var api = apiBase();
+    if (!api || !f.hasAttribute("data-thanks")) { window.open(waUrl, "_blank", "noopener"); return; }
+    var btn = f.querySelector('button[type="submit"]'), status = f.querySelector(".rev-status");
+    btn.disabled = true;
+    fetch(api + "/api/reviews", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subject: f.getAttribute("data-subject"), subject_name: f.getAttribute("data-name"), stars: v,
+        text: f.elements.text.value.trim(), who: f.elements.who.value.trim(), lang: lang(), website: f.elements.website ? f.elements.website.value : "" })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      // done: replace the form by a thank-you note
+      var ok = el("p", "rev-thanks", f.getAttribute("data-thanks"));
+      ok.setAttribute("role", "status"); ok.tabIndex = -1;
+      f.replaceWith(ok); ok.focus();
+    }).catch(function () {
+      btn.disabled = false;
+      status.hidden = false; status.textContent = f.getAttribute("data-failed") + " ";
+      var a = el("a", null, f.getAttribute("data-failed-wa")); a.href = waUrl; a.target = "_blank"; a.rel = "noopener";
+      status.appendChild(a);
+    });
   });
+
+  /* ---------- approved reviews from the backend ---------- */
+  function apiBase() { var m = document.querySelector('meta[name="mo-api"]'); return m ? m.content.replace(/\/$/, "") : ""; }
+  function STAR(on) { return '<svg' + (on ? ' class="on"' : "") + ' aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>'; }
+  function starsEl(n, label) {
+    var s = el("span", "stars"); s.setAttribute("role", "img"); s.setAttribute("aria-label", label.replace("{n}", n));
+    var h = ""; for (var i = 1; i <= 5; i++) h += STAR(i <= Math.round(n));
+    s.innerHTML = h;
+    return s;
+  }
+  function showLive(box) {
+    if (box.getAttribute("data-done")) return;
+    box.setAttribute("data-done", "1");
+    var api = apiBase(); if (!api) return;
+    var loc = box.getAttribute("data-loc") || lang();
+    fetch(api + "/api/reviews?subject=" + encodeURIComponent(box.getAttribute("data-subject")))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (!d.count) return;
+        var avg = new Intl.NumberFormat(loc, { maximumFractionDigits: 1 }).format(d.average);
+        var sum = el("div", "review-summary");
+        sum.appendChild(starsEl(d.average, box.getAttribute("data-stars")));
+        sum.appendChild(el("strong", null, box.getAttribute(d.count === 1 ? "data-sum1" : "data-sum").replace("{avg}", avg).replace("{n}", d.count)));
+        var grid = el("div", "reviews-grid rev-live-grid");
+        d.reviews.forEach(function (r) {
+          var fig = el("figure", "review-card");
+          var top = el("div", "review-top"); top.appendChild(starsEl(r.stars, box.getAttribute("data-stars"))); fig.appendChild(top);
+          if (r.text) { var bq = el("blockquote"); if (r.lang) { bq.lang = r.lang; bq.dir = "auto"; } bq.appendChild(el("p", null, r.text)); fig.appendChild(bq); }
+          var cap = el("figcaption");
+          var who = r.who || "";
+          cap.appendChild(el("span", "review-avatar", (who.trim().charAt(0) || "★").toUpperCase())).setAttribute("aria-hidden", "true");
+          var info = el("span"), name = el("strong"), bdi = el("bdi", null, who || "—");
+          name.appendChild(bdi); info.appendChild(name);
+          var when = "";
+          try { when = new Intl.DateTimeFormat(loc, { month: "long", year: "numeric" }).format(new Date(r.created_at)); } catch (e) {}
+          var bits = [when, box.getAttribute("data-subject") === "all" && r.subject !== "agency" ? r.subject_name : ""].filter(Boolean).join(" · ");
+          if (bits) info.appendChild(el("small", null, bits));
+          cap.appendChild(info); fig.appendChild(cap);
+          grid.appendChild(fig);
+        });
+        box.innerHTML = ""; box.appendChild(sum); box.appendChild(grid); box.hidden = false;
+      }).catch(function () {});
+  }
+  function liveAll() { document.querySelectorAll(".rev-live").forEach(showLive); }
 
   /* ---------- start ---------- */
   function mount() {
     document.body.appendChild(pill);
     document.body.appendChild(box);
     sync();
+    liveAll();
     if (read().length) load().then(function (d) { T = d.fav || T; sync(); }).catch(function () {});
     // the home page redraws itself when the language changes
-    new MutationObserver(function () { sync(); }).observe(document.getElementById("app") || document.body, { childList: true });
+    new MutationObserver(function () { sync(); liveAll(); }).observe(document.getElementById("app") || document.body, { childList: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
