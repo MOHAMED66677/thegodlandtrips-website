@@ -37,7 +37,7 @@ var SITE = {
 
   // Our own backend (Cloudflare Worker, folder backend/): saves booking requests and
   // reviews, and serves the admin page. Leave "" to keep everything on WhatsApp/e-mail only.
-  apiUrl: "",
+  apiUrl: "https://api.marrakechodyssey.com",
 
   // Optional: endpoint of a form service (Web3Forms, Formspree...) so the
   // "Send by email" button posts the request without opening a mail app.
