@@ -54,7 +54,7 @@ To receive an e-mail for each new request or review:
 - **New requests**: shown under *Demandes*. Change the state (Nouvelle → Confirmée → Terminée), add a private note, or reply with the WhatsApp / E-mail buttons.
 - **Reviews**: under *Avis → À valider*. Click **Publier** to show a review, **Refuser** to hide it. Only correct a typo with the author's OK, and never write or edit reviews to make them sound better.
 - **Deleting someone's data**: when a customer asks, click **Supprimer** on their request or review.
-- Requests older than 2 years are deleted automatically each month (`RETENTION_DAYS`).
+- Requests older than 2 years are deleted automatically (`RETENTION_DAYS`).
 
 ## Protection built in
 

@@ -7,7 +7,7 @@
    Private, for the team (password asked by the browser):
      GET  /admin               the admin page
      /admin/api/...            what the admin page uses
-   Every month, requests older than RETENTION_DAYS are deleted (privacy law 09-08). */
+   Requests older than RETENTION_DAYS are deleted each time a new one arrives (privacy law 09-08). */
 import { EmailMessage } from "cloudflare:email";
 import { ADMIN_HTML, ADMIN_JS, ADMIN_CSS } from "./admin.js";
 
@@ -69,6 +69,12 @@ async function notify(env, subject, lines) {
   catch (e) { console.log("email not sent:", e && e.message); }
 }
 
+// privacy: old requests are removed automatically
+function purgeOld(env) {
+  const days = int(env.RETENTION_DAYS, 30, 3650) || 730;
+  return env.DB.prepare("DELETE FROM requests WHERE created_at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?)").bind(`-${days} days`).run().catch(() => {});
+}
+
 /* ---------- public API ---------- */
 async function readBody(req) {
   if ((req.headers.get("Content-Length") | 0) > 20000) return null;
@@ -96,6 +102,7 @@ async function postRequest(req, env, ctx, origin) {
     "INSERT INTO requests (kind, channel, subject, subject_name, name, contact, trip_date, adults, children, details, lang, ip_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
   ).bind(r.kind, r.channel, r.subject, r.subject_name, r.name, r.contact, r.trip_date, r.adults, r.children, r.details, r.lang, hash).run();
   const id = res.meta.last_row_id;
+  ctx.waitUntil(purgeOld(env));
   ctx.waitUntil(notify(env, `Nouvelle demande #${id} · ${r.subject_name || r.kind}${r.trip_date ? " · " + r.trip_date : ""}`, [
     r.channel === "whatsapp" ? "Le client a aussi ouvert WhatsApp : vérifiez vos messages." : "Envoyée par le site uniquement : répondez au contact ci-dessous.",
     "",
@@ -249,9 +256,5 @@ export default {
       console.log("error:", e && e.stack);
       return json({ ok: false, error: "server" }, 500);
     }
-  },
-  async scheduled(event, env) {
-    const days = int(env.RETENTION_DAYS, 30, 3650) || 730;
-    await env.DB.prepare(`DELETE FROM requests WHERE created_at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?)`).bind(`-${days} days`).run();
   },
 };
