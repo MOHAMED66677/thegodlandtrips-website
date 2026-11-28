@@ -330,6 +330,20 @@ const PAGE_SCRIPT = `(function () {
   var hd = document.querySelector(".legal-header");
   function shrink() { var y = window.scrollY; if (y > 40) hd.classList.add("is-scrolled"); else if (y < 8) hd.classList.remove("is-scrolled"); }
   shrink(); window.addEventListener("scroll", shrink, { passive: true });
+  var bf = document.getElementById("book-form");
+  if (bf) {
+    var bd = bf.elements.date, now = new Date();
+    bd.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    bf.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!bd.value) { bd.setCustomValidity(bf.getAttribute("data-need")); bd.reportValidity(); bd.setCustomValidity(""); bd.focus(); return; }
+      var day = new Date(bd.value + "T12:00:00").toLocaleDateString(html.lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      var msg = bf.getAttribute("data-msg").replace("{name}", bf.getAttribute("data-name")).replace("{price}", bf.getAttribute("data-price"))
+        .replace("{date}", day).replace("{adults}", bf.elements.adults.value).replace("{children}", bf.elements.children.value)
+        .replace("{hotel}", bf.elements.hotel.value.trim() || "—");
+      window.open("https://wa.me/" + bf.getAttribute("data-wa") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    });
+  }
 })();`;
 let actCount = 0;
 for (const lang of LANGS) {
@@ -359,6 +373,11 @@ for (const lang of LANGS) {
     const others = ACTIVITIES.filter((o) => o.id !== a.id && o.slug && o.category === a.category)
       .concat(ACTIVITIES.filter((o) => o.id !== a.id && o.slug && o.category !== a.category)).slice(0, 3);
     const quoteHref = `${home}?activity=${a.id}#quote`;
+    const priced = SITE.showPrices && a.price;
+    const priceText = priced ? `${t("acts.from")} ${a.price} ${SITE.currency}${SITE.pricesPerPerson ? " " + t("acts.perPerson") : ""}` : "";
+    // questions shown on every activity page (answers come from the home page FAQ)
+    const faqIds = [2, 5, 6, 7, 4, ...(a.safety ? [8] : [])].filter((n) => t(`faq.q${n}`) !== `faq.q${n}`);
+    const risks = [["calendar", "risk.cancel"], ["check", "risk.pay"], ["pin", "inc.pickup"], ["whatsapp", "risk.reply"]];
     const waHref = R.waLink(`${t("msg.intro")} ${name}`);
     const title = `${name}${lang === "ar" ? "، مراكش" : ", Marrakech"} | ${SITE.agencyName}`;
     const desc = `${t(`act.${a.id}.desc`)} ${t("page.metaTail")}`;
@@ -374,6 +393,7 @@ for (const lang of LANGS) {
           { "@type": "ListItem", position: 1, name: t("page.home"), item: urlFor(lang) },
           { "@type": "ListItem", position: 2, name: t("nav.activities"), item: `${urlFor(lang)}#activities` },
           { "@type": "ListItem", position: 3, name, item: actUrl(lang, a) } ] },
+        { "@type": "FAQPage", mainEntity: faqIds.map((n) => ({ "@type": "Question", name: t(`faq.q${n}`), acceptedAnswer: { "@type": "Answer", text: t(`faq.a${n}`) } })) },
       ],
     };
     const langLinks = LANGS.map((l) => `<li><a href="${up}${pathFor(l)}activity/${a.slug}.html" lang="${l}"${l === lang ? ' aria-current="page"' : ""}><span class="lang-code" aria-hidden="true">${R.esc(LANG_SHORT[l])}</span>${R.esc(LANG_NAMES[l])}</a></li>`).join("");
@@ -424,7 +444,8 @@ for (const lang of LANGS) {
           <li>${ic("clock", "", 16)}${e(`dur.${a.duration}`)}</li>
           ${a.safety ? `<li>${ic("shield", "", 16)}${e("acts.safety")}</li>` : ""}
         </ul>
-        <a class="btn btn-action btn-lg" href="${quoteHref}">${e("acts.cta")}</a>
+        <ul class="act-promise">${risks.slice(0, 2).map(([i, k]) => `<li>${ic("check", "", 17)}${e(k)}</li>`).join("")}</ul>
+        <a class="btn btn-action btn-lg" href="#book">${e("book.cta")}${priced ? ` · ${R.esc(`${a.price} ${SITE.currency}`)}` : ""}</a>
       </div>
       ${zel ? `<div class="frieze" aria-hidden="true"><span class="frieze-shine"></span></div>` : ""}
     </section>
@@ -437,15 +458,25 @@ for (const lang of LANGS) {
         <div class="map-frame act-map"><iframe title="${e("map.iframeTitle", { name: R.destName(lang, dest) })}" src="${R.esc(R.mapsEmbed(dest, lang))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>` : ""}
         ${actReviews.length ? `<h2>${e("reviews.actTitle")}</h2>
         <div class="review-grid act-reviews">${actReviews.slice(0, 4).map((r, i) => R.reviewCard(lang, r, i, { reveal: false, showActivity: false })).join("")}</div>` : ""}
+        <h2>${e("faq.kicker")}</h2>
+        <div class="act-faq">${faqIds.map((n) => `<details><summary>${e(`faq.q${n}`)}</summary><p>${e(`faq.a${n}`)}</p></details>`).join("")}</div>
       </article>
       <aside class="act-side">
         <div class="act-card">
           <h2>${e("page.info")}</h2>
           <dl class="act-info">${info.map(([i, k, v]) => `<div>${ic(i, "", 20)}<dt>${e(k)}</dt><dd>${R.esc(v)}</dd></div>`).join("")}</dl>
-          <h3>${e("page.ctaTitle")}</h3>
-          <p>${e("page.ctaText")}</p>
-          <a class="btn btn-action btn-block" href="${quoteHref}">${e("acts.cta")}</a>
-          <a class="btn btn-quiet btn-block" href="${R.esc(waHref)}" target="_blank" rel="noopener">${ic("whatsapp")}${e("contact.whatsapp")}</a>
+          <h3 id="book">${e("page.ctaTitle")}</h3>
+          <form class="book-form" id="book-form" novalidate data-wa="${R.esc(SITE.whatsapp)}" data-name="${R.esc(name)}" data-price="${R.esc(priceText ? ` (${priceText})` : "")}" data-msg="${e("book.msg")}" data-need="${e("book.dateNeeded")}">
+            <label>${e("book.date")}<input type="date" name="date" required></label>
+            <div class="book-row">
+              <label>${e("book.adults")}<select name="adults">${Array.from({ length: 15 }, (_, i) => `<option${i === 1 ? " selected" : ""}>${i + 1}</option>`).join("")}</select></label>
+              <label>${e("book.children")}<select name="children">${Array.from({ length: 9 }, (_, i) => `<option>${i}</option>`).join("")}</select></label>
+            </div>
+            <label>${e("book.hotel")}<input type="text" name="hotel" autocomplete="off" maxlength="80"></label>
+            <button type="submit" class="btn btn-action btn-block">${ic("whatsapp")}${e("book.send")}</button>
+            <p class="book-alt"><a href="${quoteHref}">${e("book.form")}</a></p>
+          </form>
+          <ul class="risk-list">${risks.map(([i, k]) => `<li>${ic(i, "", 18)}<span>${e(k)}</span></li>`).join("")}</ul>
         </div>
       </aside>
     </div>
@@ -457,6 +488,7 @@ for (const lang of LANGS) {
         <div class="activity-foot"><a class="map-link" href="${o.slug}.html">${ic("arrow", "flip-rtl", 17)}${e("act.details")}</a></div></div></article>`).join("")}</div>
     </div></section>
   </main>
+  <div class="act-sticky"><span>${priced ? `${e("acts.from")} <strong>${R.esc(`${a.price} ${SITE.currency}`)}</strong> ${SITE.pricesPerPerson ? e("acts.perPerson") : ""}` : e("risk.cancel")}</span><a class="btn btn-action" href="#book">${e("book.cta")}</a></div>
   <footer class="site-footer legal-footer"><div class="container footer-bottom">
     <p>© ${new Date().getFullYear()} ${R.esc(SITE.agencyName)}. ${e("footer.rights")}</p>
     <p><a href="${home}legal.html">${e("footer.legal")}</a> · <a href="${home}">${e("page.home")}</a></p>
