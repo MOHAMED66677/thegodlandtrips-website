@@ -56,8 +56,8 @@ var LEGAL_TEXT = {
       { id: "credits", title: "3. Crédits", blocks: [
         { ul: [
           "Photos d'illustration : Unsplash (licence Unsplash), en attendant nos propres photos.",
-          "Cartes : Google Maps. Recherche d'adresses : Photon (komoot), données © contributeurs OpenStreetMap.",
-          "Polices de caractères : Hanken Grotesk, Instrument Serif, Amiri et Cairo (licence SIL Open Font License)."
+          "Cartes : Google Maps. Recherche d'adresses : Photon (komoot), données © contributeurs OpenStreetMap. Estimation des trajets : OSRM.",
+          "Polices de caractères : Marcellus, Source Sans 3 et Cairo (licence SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. Protection des données personnelles", blocks: [
@@ -75,9 +75,10 @@ var LEGAL_TEXT = {
         "Vos échanges sont conservés le temps nécessaire au traitement de votre demande et au suivi de votre réservation, au maximum {retention}.",
         { h3: "Services tiers utilisés par le site" },
         { ul: [
-          "Recherche d'adresses : le texte que vous tapez dans les champs « Départ » et « Destination » est envoyé à Photon (komoot, Allemagne) pour proposer des suggestions.",
-          "Google Maps : les liens « Ouvrir dans Google Maps » sont fournis par Google, qui peut utiliser ses propres cookies selon sa politique de confidentialité.",
-          "Statistiques : lorsqu'elles sont activées, nous utilisons un service de mesure d'audience anonyme et sans cookies (GoatCounter ou Cloudflare Web Analytics)."
+          "Recherche d'adresses : le texte que vous tapez dans les champs « Départ » et « Destination » est envoyé à Photon (komoot, Allemagne) pour proposer des suggestions, et les positions choisies sont envoyées à OSRM pour estimer la durée du trajet.",
+          "Google Maps : la carte intégrée et les liens « Ouvrir dans Google Maps » sont fournis par Google, qui peut utiliser ses propres cookies selon sa politique de confidentialité.",
+          "Statistiques : lorsqu'elles sont activées, nous utilisons un service de mesure d'audience anonyme et sans cookies (GoatCounter ou Cloudflare Web Analytics).",
+          "Préférences : votre choix de langue et de thème (clair ou sombre) est enregistré uniquement dans votre navigateur, sans aucun suivi."
         ]},
         { h3: "Vos droits" },
         "Vous pouvez à tout moment demander l'accès à vos données, leur rectification ou leur suppression, ou vous opposer à leur utilisation, en nous contactant : {contact}. Vous pouvez également saisir la CNDP (www.cndp.ma) ou, si vous résidez dans l'Union européenne, l'autorité de protection des données de votre pays."
@@ -118,8 +119,8 @@ var LEGAL_TEXT = {
       { id: "credits", title: "3. حقوق المحتوى", blocks: [
         { ul: [
           "الصور التوضيحية: Unsplash (ترخيص Unsplash)، في انتظار صورنا الخاصة.",
-          "الخرائط: خرائط Google. البحث عن العناوين: Photon (komoot)، البيانات © المساهمون في OpenStreetMap.",
-          "الخطوط: Hanken Grotesk وInstrument Serif وAmiri وCairo (ترخيص SIL Open Font License)."
+          "الخرائط: خرائط Google. البحث عن العناوين: Photon (komoot)، البيانات © المساهمون في OpenStreetMap. تقدير المسارات: OSRM.",
+          "الخطوط: Marcellus وSource Sans 3 وCairo (ترخيص SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. حماية المعطيات الشخصية", blocks: [
@@ -137,9 +138,10 @@ var LEGAL_TEXT = {
         "نحتفظ بمراسلاتك طوال المدة اللازمة لمعالجة طلبك ومتابعة حجزك، وبحد أقصى {retention}.",
         { h3: "خدمات خارجية يستخدمها الموقع" },
         { ul: [
-          "البحث عن العناوين: يُرسل النص الذي تكتبه في حقلي «نقطة الانطلاق» و«الوجهة» إلى خدمة Photon (komoot، ألمانيا) لاقتراح العناوين.",
-          "خرائط Google: روابط «افتح في خرائط Google» تقدمها شركة Google، التي قد تستخدم ملفات تعريف الارتباط الخاصة بها وفق سياسة الخصوصية لديها.",
-          "الإحصاءات: عند تفعيلها، نستخدم خدمة لقياس الزيارات مجهولة الهوية ودون ملفات تعريف الارتباط (GoatCounter أو Cloudflare Web Analytics)."
+          "البحث عن العناوين: يُرسل النص الذي تكتبه في حقلي «نقطة الانطلاق» و«الوجهة» إلى خدمة Photon (komoot، ألمانيا) لاقتراح العناوين، وتُرسل المواقع المختارة إلى OSRM لتقدير مدة الطريق.",
+          "خرائط Google: الخريطة المدمجة وروابط «افتح في خرائط Google» تقدمها شركة Google، التي قد تستخدم ملفات تعريف الارتباط الخاصة بها وفق سياسة الخصوصية لديها.",
+          "الإحصاءات: عند تفعيلها، نستخدم خدمة لقياس الزيارات مجهولة الهوية ودون ملفات تعريف الارتباط (GoatCounter أو Cloudflare Web Analytics).",
+          "التفضيلات: يُحفظ اختيارك للغة وللوضع (فاتح أو داكن) في متصفحك فقط، دون أي تتبع."
         ]},
         { h3: "حقوقك" },
         "يمكنك في أي وقت طلب الاطلاع على معطياتك أو تصحيحها أو حذفها، أو الاعتراض على استخدامها، بالتواصل معنا: {contact}. كما يمكنك اللجوء إلى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي (www.cndp.ma)، أو إلى سلطة حماية البيانات في بلدك إذا كنت مقيمًا في الاتحاد الأوروبي."
@@ -180,8 +182,8 @@ var LEGAL_TEXT = {
       { id: "credits", title: "3. Credits", blocks: [
         { ul: [
           "Illustration photos: Unsplash (Unsplash licence), until our own photos are added.",
-          "Maps: Google Maps. Address search: Photon (komoot), data © OpenStreetMap contributors.",
-          "Fonts: Hanken Grotesk, Instrument Serif, Amiri and Cairo (SIL Open Font License)."
+          "Maps: Google Maps. Address search: Photon (komoot), data © OpenStreetMap contributors. Route estimates: OSRM.",
+          "Fonts: Marcellus, Source Sans 3 and Cairo (SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. Personal data protection", blocks: [
@@ -199,9 +201,10 @@ var LEGAL_TEXT = {
         "Our exchanges with you are kept as long as needed to handle your request and follow up your booking, for a maximum of {retention}.",
         { h3: "Third-party services used by the website" },
         { ul: [
-          "Address search: the text you type in the \"From\" and \"To\" fields is sent to Photon (komoot, Germany) to suggest addresses.",
-          "Google Maps: the \"Open in Google Maps\" links are provided by Google, which may use its own cookies under its privacy policy.",
-          "Statistics: when enabled, we use an anonymous, cookie-free visitor statistics service (GoatCounter or Cloudflare Web Analytics)."
+          "Address search: the text you type in the \"From\" and \"To\" fields is sent to Photon (komoot, Germany) to suggest addresses, and the chosen positions are sent to OSRM to estimate the drive time.",
+          "Google Maps: the embedded map and the \"Open in Google Maps\" links are provided by Google, which may use its own cookies under its privacy policy.",
+          "Statistics: when enabled, we use an anonymous, cookie-free visitor statistics service (GoatCounter or Cloudflare Web Analytics).",
+          "Preferences: your language and theme (light or dark) choices are saved only in your browser, with no tracking."
         ]},
         { h3: "Your rights" },
         "You can ask at any time to access, correct or delete your data, or object to its use, by contacting us: {contact}. You can also contact the CNDP (www.cndp.ma) or, if you live in the European Union, the data protection authority of your country."
@@ -242,8 +245,8 @@ var LEGAL_TEXT = {
       { id: "credits", title: "3. Créditos", blocks: [
         { ul: [
           "Fotos ilustrativas: Unsplash (licencia Unsplash), a la espera de nuestras propias fotos.",
-          "Mapas: Google Maps. Búsqueda de direcciones: Photon (komoot), datos © colaboradores de OpenStreetMap.",
-          "Tipografías: Hanken Grotesk, Instrument Serif, Amiri y Cairo (licencia SIL Open Font License)."
+          "Mapas: Google Maps. Búsqueda de direcciones: Photon (komoot), datos © colaboradores de OpenStreetMap. Estimación de trayectos: OSRM.",
+          "Tipografías: Marcellus, Source Sans 3 y Cairo (licencia SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. Protección de datos personales", blocks: [
@@ -261,9 +264,10 @@ var LEGAL_TEXT = {
         "Nuestros intercambios se conservan el tiempo necesario para tramitar su solicitud y hacer el seguimiento de su reserva, como máximo {retention}.",
         { h3: "Servicios de terceros que usa el sitio" },
         { ul: [
-          "Búsqueda de direcciones: el texto que escribe en los campos «Salida» y «Destino» se envía a Photon (komoot, Alemania) para sugerir direcciones.",
-          "Google Maps: los enlaces «Abrir en Google Maps» los proporciona Google, que puede usar sus propias cookies según su política de privacidad.",
-          "Estadísticas: cuando están activadas, usamos un servicio de medición de audiencia anónimo y sin cookies (GoatCounter o Cloudflare Web Analytics)."
+          "Búsqueda de direcciones: el texto que escribe en los campos «Salida» y «Destino» se envía a Photon (komoot, Alemania) para sugerir direcciones, y las posiciones elegidas se envían a OSRM para estimar la duración del trayecto.",
+          "Google Maps: el mapa integrado y los enlaces «Abrir en Google Maps» los proporciona Google, que puede usar sus propias cookies según su política de privacidad.",
+          "Estadísticas: cuando están activadas, usamos un servicio de medición de audiencia anónimo y sin cookies (GoatCounter o Cloudflare Web Analytics).",
+          "Preferencias: su elección de idioma y de tema (claro u oscuro) se guarda solo en su navegador, sin ningún seguimiento."
         ]},
         { h3: "Sus derechos" },
         "Puede solicitar en cualquier momento el acceso, la rectificación o la supresión de sus datos, u oponerse a su uso, contactándonos: {contact}. También puede dirigirse a la CNDP (www.cndp.ma) o, si reside en la Unión Europea, a la autoridad de protección de datos de su país."
@@ -303,8 +307,8 @@ var LEGAL_TEXT = {
       { id: "credits", title: "3. Bildnachweise und Dienste", blocks: [
         { ul: [
           "Illustrationsfotos: Unsplash (Unsplash-Lizenz), bis eigene Fotos vorliegen.",
-          "Karten: Google Maps. Adresssuche: Photon (komoot), Daten © OpenStreetMap-Mitwirkende.",
-          "Schriftarten: Hanken Grotesk, Instrument Serif, Amiri und Cairo (SIL Open Font License)."
+          "Karten: Google Maps. Adresssuche: Photon (komoot), Daten © OpenStreetMap-Mitwirkende. Fahrzeitschätzung: OSRM.",
+          "Schriftarten: Marcellus, Source Sans 3 und Cairo (SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. Datenschutz", blocks: [
@@ -322,9 +326,10 @@ var LEGAL_TEXT = {
         "Unser Austausch wird so lange aufbewahrt, wie es für die Bearbeitung Ihrer Anfrage und die Betreuung Ihrer Buchung nötig ist, höchstens {retention}.",
         { h3: "Von der Website genutzte Drittanbieter" },
         { ul: [
-          "Adresssuche: Der Text, den Sie in die Felder „Abfahrt“ und „Ziel“ eingeben, wird an Photon (komoot, Deutschland) gesendet, um Adressen vorzuschlagen.",
-          "Google Maps: Die Links „In Google Maps öffnen“ stammen von Google, das gemäß seiner Datenschutzerklärung eigene Cookies verwenden kann.",
-          "Statistik: Wenn aktiviert, nutzen wir einen anonymen Besucherstatistik-Dienst ohne Cookies (GoatCounter oder Cloudflare Web Analytics)."
+          "Adresssuche: Der Text, den Sie in die Felder „Abfahrt“ und „Ziel“ eingeben, wird an Photon (komoot, Deutschland) gesendet, um Adressen vorzuschlagen; die gewählten Positionen werden an OSRM gesendet, um die Fahrzeit zu schätzen.",
+          "Google Maps: Die eingebettete Karte und die Links „In Google Maps öffnen“ stammen von Google, das gemäß seiner Datenschutzerklärung eigene Cookies verwenden kann.",
+          "Statistik: Wenn aktiviert, nutzen wir einen anonymen Besucherstatistik-Dienst ohne Cookies (GoatCounter oder Cloudflare Web Analytics).",
+          "Einstellungen: Ihre Wahl von Sprache und Farbmodus (hell oder dunkel) wird nur in Ihrem Browser gespeichert, ohne jedes Tracking."
         ]},
         { h3: "Ihre Rechte" },
         "Sie können jederzeit Auskunft über Ihre Daten, deren Berichtigung oder Löschung verlangen oder der Verwendung widersprechen, indem Sie uns kontaktieren: {contact}. Sie können sich auch an die CNDP (www.cndp.ma) oder, wenn Sie in der Europäischen Union wohnen, an die Datenschutzbehörde Ihres Landes wenden."
@@ -365,8 +370,8 @@ var LEGAL_TEXT = {
       { id: "credits", title: "3. Credits", blocks: [
         { ul: [
           "Illustratiefoto's: Unsplash (Unsplash-licentie), tot onze eigen foto's beschikbaar zijn.",
-          "Kaarten: Google Maps. Adres zoeken: Photon (komoot), gegevens © OpenStreetMap-bijdragers.",
-          "Lettertypen: Hanken Grotesk, Instrument Serif, Amiri en Cairo (SIL Open Font License)."
+          "Kaarten: Google Maps. Adres zoeken: Photon (komoot), gegevens © OpenStreetMap-bijdragers. Schatting van de reistijd: OSRM.",
+          "Lettertypen: Marcellus, Source Sans 3 en Cairo (SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. Bescherming van persoonsgegevens", blocks: [
@@ -384,9 +389,10 @@ var LEGAL_TEXT = {
         "Onze uitwisselingen worden bewaard zolang nodig is voor de behandeling van uw aanvraag en de opvolging van uw boeking, maximaal {retention}.",
         { h3: "Diensten van derden die de website gebruikt" },
         { ul: [
-          "Adres zoeken: de tekst die u in de velden „Vertrek” en „Bestemming” typt, wordt naar Photon (komoot, Duitsland) gestuurd om adressen voor te stellen.",
-          "Google Maps: de links „Openen in Google Maps” worden geleverd door Google, dat volgens zijn privacybeleid eigen cookies kan gebruiken.",
-          "Statistieken: indien ingeschakeld, gebruiken wij een anonieme bezoekersstatistiek zonder cookies (GoatCounter of Cloudflare Web Analytics)."
+          "Adres zoeken: de tekst die u in de velden „Vertrek” en „Bestemming” typt, wordt naar Photon (komoot, Duitsland) gestuurd om adressen voor te stellen; de gekozen posities worden naar OSRM gestuurd om de reistijd te schatten.",
+          "Google Maps: de ingesloten kaart en de links „Openen in Google Maps” worden geleverd door Google, dat volgens zijn privacybeleid eigen cookies kan gebruiken.",
+          "Statistieken: indien ingeschakeld, gebruiken wij een anonieme bezoekersstatistiek zonder cookies (GoatCounter of Cloudflare Web Analytics).",
+          "Voorkeuren: uw keuze van taal en weergave (licht of donker) wordt alleen in uw browser bewaard, zonder enige tracking."
         ]},
         { h3: "Uw rechten" },
         "U kunt op elk moment inzage, correctie of verwijdering van uw gegevens vragen, of bezwaar maken tegen het gebruik ervan, door contact met ons op te nemen: {contact}. U kunt zich ook wenden tot de CNDP (www.cndp.ma) of, als u in de Europese Unie woont, tot de gegevensbeschermingsautoriteit van uw land."
@@ -428,8 +434,8 @@ var LEGAL_TEXT = {
       { id: "credits", title: "3. Crediti", blocks: [
         { ul: [
           "Foto illustrative: Unsplash (licenza Unsplash), in attesa delle nostre foto.",
-          "Mappe: Google Maps. Ricerca indirizzi: Photon (komoot), dati © contributori OpenStreetMap.",
-          "Caratteri: Hanken Grotesk, Instrument Serif, Amiri e Cairo (SIL Open Font License), ospitati sul sito stesso."
+          "Mappe: Google Maps. Ricerca indirizzi: Photon (komoot), dati © contributori OpenStreetMap. Stima dei percorsi: OSRM.",
+          "Caratteri: Marcellus, Source Sans 3 e Cairo (SIL Open Font License), ospitati sul sito stesso."
         ]}
       ]},
       { id: "privacy", title: "4. Protezione dei dati personali", blocks: [
@@ -447,9 +453,10 @@ var LEGAL_TEXT = {
         "I nostri scambi con Lei sono conservati per il tempo necessario a gestire la richiesta e seguire la prenotazione, per un massimo di {retention}.",
         { h3: "Servizi di terzi utilizzati dal sito" },
         { ul: [
-          "Ricerca indirizzi: il testo digitato nei campi \"Da\" e \"A\" viene inviato a Photon (komoot, Germania) per suggerire indirizzi.",
-          "Google Maps: i link \"Apri in Google Maps\" sono forniti da Google, che può utilizzare i propri cookie secondo la sua informativa sulla privacy.",
-          "Statistiche: se attivate, utilizziamo un servizio di statistiche di visita anonimo e senza cookie (GoatCounter o Cloudflare Web Analytics)."
+          "Ricerca indirizzi: il testo digitato nei campi \"Da\" e \"A\" viene inviato a Photon (komoot, Germania) per suggerire indirizzi, e le posizioni scelte vengono inviate a OSRM per stimare il tempo di guida.",
+          "Google Maps: la mappa integrata e i link \"Apri in Google Maps\" sono forniti da Google, che può utilizzare i propri cookie secondo la sua informativa sulla privacy.",
+          "Statistiche: se attivate, utilizziamo un servizio di statistiche di visita anonimo e senza cookie (GoatCounter o Cloudflare Web Analytics).",
+          "Preferenze: le scelte di lingua e di tema (chiaro o scuro) sono salvate solo nel Suo browser, senza alcun tracciamento."
         ]},
         { h3: "I Suoi diritti" },
         "Può chiedere in qualsiasi momento di accedere ai Suoi dati, rettificarli o cancellarli, oppure opporsi al loro utilizzo, contattandoci: {contact}. Può anche rivolgersi alla CNDP (www.cndp.ma) o, se risiede nell'Unione europea, all'autorità per la protezione dei dati del Suo paese (in Italia, il Garante per la protezione dei dati personali)."
