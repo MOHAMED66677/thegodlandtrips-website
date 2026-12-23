@@ -1,46 +1,30 @@
-# Design: the travel poster and the road
+# Design
 
-Marrakech Odyssey Travel drives people around Morocco. The site looks like the travel posters
-Jacques Majorelle painted there in the 1920s: flat areas of strong colour, one huge line of
-lettering, a landscape reduced to shapes. The thread through the page is the road itself.
+Reference: a warm, quiet product site ("Keel", micro-loans): paper background, one accent colour, very large staggered headline, an illustrated scene rising under it, tinted cards with one object each, a sticky step list, one dark section of big statements. We keep that system and give it Morocco: real 3D models, terracotta, bougainvillea, photos.
 
-## Colour (all in `css/base.css`)
+## Rules
+- **No green in the interface.** Green only exists as plants inside the 3D models and photos.
+- One accent: terracotta. Colour otherwise comes from the 3D scenes, the photos and six pale category tints.
+- Never invent testimonials, logos, figures or prices.
 
-| Token | Light | Dark | Role |
-|---|---|---|---|
-| `--color-primary` | `#2430C6` cobalt | `#AEB6FF` | titles, links, icons, selected state |
-| `--color-primary-dark` | `#141A6B` | same | solid deep panels with white text |
-| `--color-action` | `#FFC21A` saffron | same | the one main action of a block, always with ink text |
-| `--color-band` | `#FCE4D9` pink plaster | `#14174C` | alternate sections |
-| `--color-bg` / `--color-surface` | white | `#0B0D2E` / `#161A52` | page / cards |
-| `--color-field` | `#F4F4FB` | `#0F1240` | inputs |
-| `--color-text`, `--color-text-muted` | `#14153A`, `#4E5070` | `#F3F2FF`, `#B7B9DE` | text |
-| `--cat-*` with `--on-*` | six flats | same | one colour per activity family, never decorative |
+## Tokens (`css/base.css`)
+| Role | Light | Dark |
+|---|---|---|
+| Background | `#FFFBF6` | `#1A0F0D` |
+| Band | `#FBEEE3` | `#2A1814` |
+| Text / muted | `#2A1712` / `#6E5A52` | `#FBEFE6` / `#CDB5A9` |
+| Accent (links, buttons) | `#B23F22` | `#FFA985` / `#FF9C74` |
+| Dark sections | `#35160F` | `#2A1511` |
+| Accent on dark | `#F5B83D` | `#F5B83D` |
 
-Colour is used in large flat areas. No gradients as decoration, no tinted glows, no glass blur.
-A dark veil is allowed only where text sits on a photo.
+Category tints: `--cat-excursions, -heritage, -museums, -land, -air, -sea`, always with `--on-*` for text.
 
 ## Type
+Hanken Grotesk (Latin) for everything, headings 600 with tight tracking. Arabic: Alexandria for headings, Cairo for text, no negative tracking. Radius 16px for pictures and cards, 10px for controls.
 
-- Display: **Sofia Sans Extra Condensed**, 800, line-height .95, sentence case, very large.
-- Text: **Sofia Sans**, 400 to 700, 17px.
-- Arabic: **Lalezar** (a film-poster face) for display, **Cairo** for text. Arabic never gets letter-spacing.
-- No all-caps labels, no eyebrow line above headings, no number markers unless it is a real sequence.
-
-## Shape
-
-- Corners 8px, controls 6px. No pills, except round icon buttons.
-- `--borne` is the silhouette of a roadside kilometre stone: use it for distances and day/step markers only.
-- Cards are separated by a 1px border or by flat colour. Shadows only for things that float (menus, dialogs).
-
-## Motion
-
-The road scene (`js/road.js`) is the one big moment. Elsewhere: short colour and position changes that answer
-a hover, a press or an open. Everything has a still version under `prefers-reduced-motion`.
-
-## Rules that do not change
-
-- Seven languages, Arabic right to left: use logical properties only (`margin-inline-start`, `inset-inline-end`).
-- Text contrast 4.5:1 at least, touch targets 44px, visible focus.
-- Never invent reviews, prices, licences or numbers. Facts live in `content/`.
-- Strict Content Security Policy: no external scripts, styles, fonts or images.
+## 3D
+- Models are code (`tools/scene3d/models.js`), low-poly, lit for day and night by the theme.
+- `js/world.js` loads `js/scene3d.js` after the page; `images/3d/*.webp` are shown first and stay without WebGL or with data saving.
+- Hero: the whole world, turns when dragged. Journey: the camera flies between five stops as the page scrolls. Vehicles sway while in view; category models turn under the pointer.
+- Reduced motion: no scroll-driven section, no spinning; the stops are buttons.
+- The 3D canvas is never mirrored in Arabic.

@@ -3,103 +3,89 @@
    The other stylesheets: home.css, pages.css (activities, guides, legal), widgets.css.
    build.mjs joins the four into one css/styles.css. The design rules are in DESIGN.md.
    ========================================================= */
-/* Fonts hosted on the site itself (SIL Open Font License): Sofia Sans, Sofia Sans Extra Condensed, Cairo, Lalezar. */
-@font-face { font-family: 'Sofia Sans Extra Condensed'; font-style: normal; font-weight: 1 1000; font-display: swap; src: url(../fonts/sofia-xcond-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Sofia Sans Extra Condensed'; font-style: normal; font-weight: 1 1000; font-display: swap; src: url(../fonts/sofia-xcond-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Sofia Sans'; font-style: normal; font-weight: 1 1000; font-display: swap; src: url(../fonts/sofia-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Sofia Sans'; font-style: normal; font-weight: 1 1000; font-display: swap; src: url(../fonts/sofia-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Fonts hosted on the site itself (SIL Open Font License): Hanken Grotesk, Cairo, Alexandria. */
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../fonts/hanken-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../fonts/hanken-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url(../fonts/cairo-arabic-0.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
 @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url(../fonts/cairo-latin-ext-1.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url(../fonts/cairo-latin-2.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Lalezar'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/lalezar-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: 'Alexandria'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../fonts/alexandria-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
 
 /* =========================================================
    DESIGN TOKENS: every color and font is set ONCE, in this block
    ========================================================= */
 :root {
-  /* Majorelle cobalt and saffron, from the painter's Moroccan travel posters */
-  --color-primary: #2430C6;      /* cobalt: titles, links, icons */
-  --rgb-primary: 36, 48, 198;
-  --color-primary-dark: #141A6B; /* deep cobalt panels */
-  --rgb-dark: 13, 15, 58;        /* veil over photos */
-  --color-footer: #0D1148;
-  --color-action: #FFC21A;       /* saffron: ONLY the main action of a block */
-  --color-action-hover: #FFD257;
-  --rgb-action: 255, 194, 26;
-  --color-on-action: #14153A;
-  --color-text: #14153A;
-  --rgb-text: 20, 21, 58;
-  --color-text-muted: #4E5070;
-  --color-bg: #FFFFFF;
-  --color-band: #FCE4D9;         /* pink plaster of the medina walls */
-  --color-band-hover: #F8D3C3;
+  /* warm white, terracotta for actions, dark red-brown ink: the walls of Marrakech. No green in the interface. */
+  --color-primary: #B23F22;      /* terracotta: links, icons */
+  --rgb-primary: 178, 63, 34;
+  --color-primary-dark: #35160F; /* the dark sections */
+  --rgb-dark: 40, 17, 12;        /* veil over photos */
+  --color-footer: #35160F;
+  --deep: #35160F;               /* solid dark panels */
+  --color-action: #B23F22;
+  --color-action-hover: #8F2F17;
+  --rgb-action: 178, 63, 34;
+  --color-on-action: #FFFFFF;
+  --color-sun: #F5B83D;          /* accents on dark grounds */
+  --color-text: #2A1712;
+  --rgb-text: 42, 23, 18;
+  --color-text-muted: #6E5A52;
+  --color-bg: #FFFBF6;
+  --color-band: #FBEEE3;
+  --color-band-hover: #F5E0D0;
   --color-surface: #FFFFFF;
-  --color-field: #F4F4FB;        /* inputs */
-  --color-border: #DCDCEC;
-  --color-border-hover: #A9ABD0;
-  --color-placeholder: #6B6D8C;
+  --color-field: #FFFFFF;
+  --color-border: #EDDFD3;
+  --color-border-hover: #D9C3B4;
+  --color-placeholder: #7D6A61;
   --color-on-primary: #FFFFFF;
-  --color-brand-red: #2430C6;
-  --color-header-bg: rgba(255, 255, 255, .96);
+  --color-brand-red: #B23F22;
+  --color-header-bg: rgba(255, 251, 246, .92);
   --color-chip-bg: #FFFFFF;
-  --rgb-shadow: 20, 21, 58;
-  --color-success: #0B6B53;
-  --color-error: #B3261E;
+  --rgb-shadow: 74, 33, 20;
+  --color-success: #1F6272;
+  --color-error: #B42318;
+  --sky: #CDE6F4;                /* behind the 3D journey */
 
-  /* one flat poster colour per activity family; --on-* is the text colour on top of it */
-  --cat-excursions: #FFC21A; --on-excursions: #14153A;
-  --cat-heritage: #2430C6;   --on-heritage: #FFFFFF;
-  --cat-museums: #F6A9BC;    --on-museums: #14153A;
-  --cat-land: #F0693A;       --on-land: #14153A;
-  --cat-air: #9AD7F5;        --on-air: #14153A;
-  --cat-sea: #0A6F60;        --on-sea: #FFFFFF;
+  /* one pale tint per activity family; --on-* is the text colour on top of it */
+  --cat-excursions: #FBE3AC; --cat-heritage: #F9CDBB; --cat-museums: #E6DBF5; --cat-land: #F8C99B; --cat-air: #CFE3F8; --cat-sea: #B9E1EC;
+  --on-excursions: #2A1712; --on-heritage: #2A1712; --on-museums: #2A1712; --on-land: #2A1712; --on-air: #2A1712; --on-sea: #2A1712;
 
-  --font-body: "Sofia Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-heading: "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-arabic: "Cairo", "Segoe UI", Tahoma, sans-serif;
-  --font-arabic-display: "Lalezar", "Cairo", Tahoma, sans-serif;
+  --font-arabic-display: "Alexandria", "Cairo", Tahoma, sans-serif;
 
-  --radius: 8px;
-  --radius-sm: 6px;
-  --borne: 999px 999px 6px 6px;  /* the shape of a roadside kilometre stone */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --borne: 999px 999px 8px 8px;  /* the shape of a roadside kilometre stone */
   --shadow-sm: none;
-  --shadow: 0 10px 28px rgba(var(--rgb-shadow), .12);
-  --shadow-lg: 0 24px 60px rgba(var(--rgb-dark), .28);
+  --shadow: 0 1px 2px rgba(var(--rgb-shadow), .06), 0 8px 24px rgba(var(--rgb-shadow), .07);
+  --shadow-lg: 0 1px 2px rgba(var(--rgb-shadow), .07), 0 18px 48px rgba(var(--rgb-shadow), .13);
   --container: 1280px;
   --gutter: 18px;
-  --section-space: clamp(72px, 9vw, 136px);
+  --section-space: clamp(84px, 11vw, 168px);
   --header-h: 104px;
   --header-h-compact: 68px;
   --header-h-legal: 84px;
   --tap: 44px;
-  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease: cubic-bezier(.16, 1, .3, 1);
 }
 :root[lang="ar"] { --font-body: var(--font-arabic); --font-heading: var(--font-arabic-display); }
 
-/* ---------- DARK THEME: the same road at night ---------- */
+/* ---------- DARK THEME: Morocco at night ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-primary: #AEB6FF;
-  --rgb-primary: 174, 182, 255;
-  --color-on-primary: #0B0D2E;
-  --color-text: #F3F2FF;
-  --color-text-muted: #B7B9DE;
-  --color-bg: #0B0D2E;
-  --color-band: #14174C;
-  --color-band-hover: #1F2468;
-  --color-surface: #161A52;
-  --color-field: #0F1240;
-  --color-border: #2E3485;
-  --color-border-hover: #5259B8;
-  --color-placeholder: #9294C0;
-  --color-footer: #070820;
-  --color-header-bg: rgba(11, 13, 46, .96);
-  --color-chip-bg: #161A52;
-  --rgb-shadow: 0, 0, 0;
-  --color-success: #7BE0BC;
-  --color-error: #FF9C93;
+  --color-primary: #FFA985; --rgb-primary: 255, 169, 133; --color-on-primary: #24110C;
+  --color-action: #FF9C74; --color-action-hover: #FFB596; --rgb-action: 255, 156, 116; --color-on-action: #24110C;
+  --color-text: #FBEFE6; --rgb-text: 251, 239, 230; --color-text-muted: #CDB5A9;
+  --color-bg: #1A0F0D; --color-band: #2A1814; --color-band-hover: #3A221C; --color-surface: #281713; --color-field: #1F120F;
+  --color-border: #4A2F27; --color-border-hover: #6A463B; --color-placeholder: #A98F84; --color-primary-dark: #2A1511; --color-footer: #120908; --deep: #4A2119;
+  --color-header-bg: rgba(26, 15, 13, .92); --color-chip-bg: #281713; --rgb-shadow: 0, 0, 0; --color-success: #9AD4E4; --color-error: #FF9C93; --sky: #14233B;
+  --cat-excursions: #574318; --cat-heritage: #613428; --cat-museums: #40345E; --cat-land: #63401C; --cat-air: #213F60; --cat-sea: #17485A;
+  --on-excursions: #FDF3E4; --on-heritage: #FDF3E4; --on-museums: #FDF3E4; --on-land: #FDF3E4; --on-air: #FDF3E4; --on-sea: #FDF3E4;
 }
-:root[data-theme="dark"] .form-status.is-success { background: rgba(111, 211, 160, .12); }
+:root[data-theme="dark"] .form-status.is-success { background: rgba(154, 212, 228, .12); }
 :root[data-theme="dark"] .form-status.is-error { background: rgba(255, 138, 128, .12); }
 :root[data-theme="dark"] .field input[aria-invalid="true"] { background: rgba(255, 138, 128, .08); }
 /* darker Google map so it doesn't glare */
@@ -117,19 +103,19 @@ body {
 :root[lang="ar"] body { line-height: 1.8; }
 img { display: block; max-width: 100%; height: auto; }
 svg { display: block; flex: none; }
-h1, h2, h3 { font-family: var(--font-heading); font-weight: 800; line-height: .95; margin: 0 0 .4em; letter-spacing: -.005em; text-wrap: balance; }
-:root[lang="ar"] :is(h1, h2, h3) { font-weight: 400; letter-spacing: 0; line-height: 1.2; }
-h1 { font-size: clamp(3.2rem, 8vw, 7rem); }
-h2 { font-size: clamp(2.7rem, 5.4vw, 5rem); }
-h3 { font-size: clamp(1.7rem, 2.2vw, 2.1rem); line-height: 1; }
-:root[lang="ar"] h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
-:root[lang="ar"] h2 { font-size: clamp(2.1rem, 4vw, 3.7rem); }
-:root[lang="ar"] h3 { font-size: 1.5rem; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; line-height: 1.02; margin: 0 0 .4em; letter-spacing: -.032em; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 5.4vw, 5.2rem); }
+h2 { font-size: clamp(2.2rem, 4.4vw, 3.9rem); }
+h3 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -.015em; }
+:root[lang="ar"] :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.35; }
+:root[lang="ar"] h1 { font-size: clamp(2.1rem, 4.6vw, 4.2rem); }
+:root[lang="ar"] h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); }
+:root[lang="ar"] h3 { font-size: 1.25rem; }
 p { margin: 0 0 1em; }
 a { color: var(--color-primary); }
-/* cobalt ring on light grounds, saffron on dark ones */
+/* terracotta ring on light grounds, sun yellow on dark ones */
 :root { --ring: var(--color-primary); }
-.hero-copy, .site-header.is-top:not(.menu-open), #why, .contact, .site-footer, .road-view { --ring: #FFC21A; }
+#why, .contact, .site-footer { --ring: var(--color-sun); }
 :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 6px; }
 [dir="rtl"] .flip-rtl { transform: scaleX(-1); }
 
@@ -144,7 +130,7 @@ a { color: var(--color-primary); }
 /* ========================= BUTTONS ========================= */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 20px;
-  border: 0; border-radius: var(--radius-sm); font: 700 1.05rem/1.15 var(--font-body); text-decoration: none; text-align: center; cursor: pointer;
+  border: 0; border-radius: var(--radius-sm); font: 600 1.05rem/1.15 var(--font-body); text-decoration: none; text-align: center; cursor: pointer;
   transition: background-color .15s, color .15s;
 }
 .btn:active { transform: translateY(1px); }
@@ -154,9 +140,9 @@ a { color: var(--color-primary); }
 .btn-block { width: 100%; }
 .btn-action { background: var(--color-action); color: var(--color-on-action); }
 .btn-action:hover { background: var(--color-action-hover); }
-.btn-glass { background: #fff; color: #14153A; }
-.btn-glass:hover { background: #E4E6FF; }
-.btn-quiet { background: transparent; color: var(--color-primary); box-shadow: inset 0 0 0 2px currentColor; }
+.btn-glass { background: #FFFDF9; color: #2A1712; }
+.btn-glass:hover { background: #F5E0D0; }
+.btn-quiet { background: transparent; color: var(--color-primary); box-shadow: inset 0 0 0 1.5px currentColor; }
 .btn-quiet:hover { background: var(--color-primary); color: var(--color-on-primary); }
 .btn-wa { background: var(--color-primary); color: var(--color-on-primary); width: 52px; padding: 0; }
 .btn-wa svg { width: 24px; height: 24px; }
@@ -189,8 +175,8 @@ a { color: var(--color-primary); }
 .site-header.is-top .bw { height: 72px; }
 .site-footer .bw { height: 64px; }
 .bw-white { display: none; }
-.site-header.is-top:not(.menu-open) .bw-navy, .site-footer .bw-navy, :root[data-theme="dark"] .bw-navy { display: none; }
-.site-header.is-top:not(.menu-open) .bw-white, .site-footer .bw-white, :root[data-theme="dark"] .bw-white { display: block; }
+.site-footer .bw-navy, :root[data-theme="dark"] .bw-navy { display: none; }
+.site-footer .bw-white, :root[data-theme="dark"] .bw-white { display: block; }
 
 .main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
 .main-nav a {
@@ -219,7 +205,6 @@ a { color: var(--color-primary); }
 .lang-menu-btn[aria-expanded="true"] .lang-chevron { transform: rotate(180deg); }
 .lang-current:lang(ar), :root[lang="ar"] .lang-current { font-family: var(--font-arabic); }
 .lang-menu-btn:hover { background: rgba(var(--rgb-primary), .1); }
-.site-header.is-top:not(.menu-open) .lang-menu-btn:hover { background: rgba(255,255,255,.16); }
 .lang-list {
   position: absolute; z-index: 120; top: calc(100% + 8px); inset-inline-end: 0; min-width: 210px; margin: 0; padding: 6px; list-style: none;
   background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); border-radius: 14px;
@@ -247,23 +232,22 @@ a { color: var(--color-primary); }
 .theme-toggle {
   --tw: 58px; --th: 30px; --k: 24px; --kpad: 3px;
   position: relative; flex: none; width: var(--tw); height: var(--th); padding: 0; border: 0; border-radius: 999px;
-  background: #141A6B; cursor: pointer; color: #14153A;
+  background: #4A2119; cursor: pointer; color: #2A1712;
   transition: background-color .4s, box-shadow .4s;
 }
 .theme-toggle svg {
   position: absolute; top: calc((var(--th) - var(--k)) / 2); inset-inline-start: var(--kpad);
   display: block; box-sizing: border-box; width: var(--k); height: var(--k); padding: 4px; border-radius: 50%;
-  color: #14153A; background: #FFC21A;
+  color: #2A1712; background: var(--color-sun);
   transition: transform .4s cubic-bezier(.4,0,.2,1), opacity .3s, box-shadow .4s, background .4s;
 }
 .theme-toggle .i-moon { opacity: 0; }
-.site-header.is-top:not(.menu-open) .theme-toggle { background: #141A6B; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
 /* dark: the knob slides to the other end and glows */
-:root[data-theme="dark"] .theme-toggle { background: #2E3485; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+:root[data-theme="dark"] .theme-toggle { background: #6A463B; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
 :root[data-theme="dark"] .theme-toggle svg { transform: translateX(calc(var(--tw) - var(--k) - 2 * var(--kpad))); }
 [dir="rtl"]:root[data-theme="dark"] .theme-toggle svg, :root[data-theme="dark"] [dir="rtl"] .theme-toggle svg { transform: translateX(calc(-1 * (var(--tw) - var(--k) - 2 * var(--kpad)))); }
 :root[data-theme="dark"] .theme-toggle .i-sun { opacity: 0; }
-:root[data-theme="dark"] .theme-toggle .i-moon { opacity: 1; color: #14153A; background: #FFF6DC; box-shadow: none; }
+:root[data-theme="dark"] .theme-toggle .i-moon { opacity: 1; color: #2A1712; background: #FFF6DC; box-shadow: none; }
 .theme-row { display: none; }
 @media (max-width: 919px) {
   .header-inner > .theme-toggle { display: none; }
@@ -276,18 +260,14 @@ a { color: var(--color-primary); }
   [dir="rtl"] .theme-row .theme-toggle, :root[data-theme="dark"][dir="rtl"] .theme-row .theme-toggle { padding: 0 14px 0 calc(var(--tw) + 28px); }
   .theme-row .theme-toggle::after {
     content: ""; position: absolute; top: 50%; inset-inline-end: 14px; width: var(--tw); height: var(--th); margin-top: calc(var(--th) / -2);
-    border-radius: 999px; background: #141A6B; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); transition: background-color .4s, box-shadow .4s;
+    border-radius: 999px; background: #4A2119; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); transition: background-color .4s, box-shadow .4s;
   }
-  :root[data-theme="dark"] .theme-row .theme-toggle::after { background: #2E3485; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+  :root[data-theme="dark"] .theme-row .theme-toggle::after { background: #6A463B; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
   .theme-row .theme-toggle svg { z-index: 1; top: 50%; margin-top: calc(var(--k) / -2); inset-inline-start: auto; inset-inline-end: calc(14px + var(--tw) - var(--k) - var(--kpad)); }
 }
 
 /* Transparent header over the hero photo */
-.site-header.is-top:not(.menu-open) { background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: #fff; }
-.site-header.is-top:not(.menu-open) .main-nav a:hover { background: rgba(255,255,255,.14); }
-.site-header.is-top:not(.menu-open) .lang-switch { background: rgba(255,255,255,.14); }
-.site-header.is-top:not(.menu-open) .lang-switch button { color: rgba(255,255,255,.88); }
-.site-header.is-top:not(.menu-open) .lang-switch button[aria-pressed="true"] { background: #fff; color: var(--color-brand-red); }
+.site-header.is-top:not(.menu-open) { background: transparent; box-shadow: none; }
 .site-header.is-top .header-cta { visibility: hidden; opacity: 0; }
 
 @media (max-width: 1099px) { .header-cta { display: none; } }
@@ -318,7 +298,7 @@ a { color: var(--color-primary); }
 @media (max-width: 359px) { .site-header .brand-word { display: none; } }
 
 /* ========================= FOOTER ========================= */
-.site-footer { background: var(--color-footer); color: #C9CCF2; padding-block: 72px 28px; }
+.site-footer { background: var(--color-footer); color: #E3CDC1; padding-block: 72px 28px; }
 .footer-grid { display: grid; gap: 40px 32px; grid-template-columns: 1fr 1fr; }
 .footer-brand { grid-column: span 2; }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1.2fr 1fr; } .footer-brand { grid-column: auto; } }
@@ -331,9 +311,9 @@ a { color: var(--color-primary); }
 .footer-links a:hover { color: #fff; text-decoration: underline; }
 .footer-links li { overflow-wrap: anywhere; }
 .lang-switch-footer { background: none; padding: 0; margin-inline-start: -8px; flex-wrap: wrap; }
-.lang-switch-footer button { color: #C9CCF2; min-width: 46px; min-height: 44px; border-radius: var(--radius-sm); font-size: 1rem; }
+.lang-switch-footer button { color: #E3CDC1; min-width: 46px; min-height: 44px; border-radius: var(--radius-sm); font-size: 1rem; }
 .lang-switch-footer button:hover { color: #fff; }
-.lang-switch-footer button[aria-pressed="true"] { background: #fff; color: #14153A; }
+.lang-switch-footer button[aria-pressed="true"] { background: #fff; color: #2A1712; }
 .footer-bottom { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: .95rem; }
 .site-footer a { color: inherit; }
 .footer-bottom p { margin: 0; }
@@ -350,7 +330,7 @@ a { color: var(--color-primary); }
 @media (max-width: 919px) { .site-footer { padding-bottom: 104px; } }
 
 /* ========================= MOTION =========================
-   The road (js/road.js) is the big moment. Everything else only answers the visitor. */
+   The road (js/world.js) is the big moment. Everything else only answers the visitor. */
 .ic { overflow: visible; }
 :root { --ic-dir: 1; } [dir="rtl"] { --ic-dir: -1; }
 .ic-arrow { transition: translate .2s var(--ease); }

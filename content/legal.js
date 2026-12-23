@@ -57,7 +57,7 @@ var LEGAL_TEXT = {
         { ul: [
           "Photos d'illustration : Unsplash (licence Unsplash), en attendant nos propres photos.",
           "Cartes : Google Maps. Recherche d'adresses : Photon (komoot), données © contributeurs OpenStreetMap. Estimation des trajets : OSRM.",
-          "Polices de caractères : Sofia Sans, Lalezar et Cairo (licence SIL Open Font License)."
+          "Polices de caractères : Hanken Grotesk, Alexandria et Cairo (licence SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. Protection des données personnelles", blocks: [
@@ -120,7 +120,7 @@ var LEGAL_TEXT = {
         { ul: [
           "الصور التوضيحية: Unsplash (ترخيص Unsplash)، في انتظار صورنا الخاصة.",
           "الخرائط: خرائط Google. البحث عن العناوين: Photon (komoot)، البيانات © المساهمون في OpenStreetMap. تقدير المسارات: OSRM.",
-          "الخطوط: Sofia Sans وLalezar وCairo (ترخيص SIL Open Font License)."
+          "الخطوط: Hanken Grotesk وAlexandria وCairo (ترخيص SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. حماية المعطيات الشخصية", blocks: [
@@ -183,7 +183,7 @@ var LEGAL_TEXT = {
         { ul: [
           "Illustration photos: Unsplash (Unsplash licence), until our own photos are added.",
           "Maps: Google Maps. Address search: Photon (komoot), data © OpenStreetMap contributors. Route estimates: OSRM.",
-          "Fonts: Sofia Sans, Lalezar and Cairo (SIL Open Font License)."
+          "Fonts: Hanken Grotesk, Alexandria and Cairo (SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. Personal data protection", blocks: [
@@ -246,7 +246,7 @@ var LEGAL_TEXT = {
         { ul: [
           "Fotos ilustrativas: Unsplash (licencia Unsplash), a la espera de nuestras propias fotos.",
           "Mapas: Google Maps. Búsqueda de direcciones: Photon (komoot), datos © colaboradores de OpenStreetMap. Estimación de trayectos: OSRM.",
-          "Tipografías: Sofia Sans, Lalezar y Cairo (licencia SIL Open Font License)."
+          "Tipografías: Hanken Grotesk, Alexandria y Cairo (licencia SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. Protección de datos personales", blocks: [
@@ -308,7 +308,7 @@ var LEGAL_TEXT = {
         { ul: [
           "Illustrationsfotos: Unsplash (Unsplash-Lizenz), bis eigene Fotos vorliegen.",
           "Karten: Google Maps. Adresssuche: Photon (komoot), Daten © OpenStreetMap-Mitwirkende. Fahrzeitschätzung: OSRM.",
-          "Schriftarten: Sofia Sans, Lalezar und Cairo (SIL Open Font License)."
+          "Schriftarten: Hanken Grotesk, Alexandria und Cairo (SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. Datenschutz", blocks: [
@@ -371,7 +371,7 @@ var LEGAL_TEXT = {
         { ul: [
           "Illustratiefoto's: Unsplash (Unsplash-licentie), tot onze eigen foto's beschikbaar zijn.",
           "Kaarten: Google Maps. Adres zoeken: Photon (komoot), gegevens © OpenStreetMap-bijdragers. Schatting van de reistijd: OSRM.",
-          "Lettertypen: Sofia Sans, Lalezar en Cairo (SIL Open Font License)."
+          "Lettertypen: Hanken Grotesk, Alexandria en Cairo (SIL Open Font License)."
         ]}
       ]},
       { id: "privacy", title: "4. Bescherming van persoonsgegevens", blocks: [
@@ -435,7 +435,7 @@ var LEGAL_TEXT = {
         { ul: [
           "Foto illustrative: Unsplash (licenza Unsplash), in attesa delle nostre foto.",
           "Mappe: Google Maps. Ricerca indirizzi: Photon (komoot), dati © contributori OpenStreetMap. Stima dei percorsi: OSRM.",
-          "Caratteri: Sofia Sans, Lalezar e Cairo (SIL Open Font License), ospitati sul sito stesso."
+          "Caratteri: Hanken Grotesk, Alexandria e Cairo (SIL Open Font License), ospitati sul sito stesso."
         ]}
       ]},
       { id: "privacy", title: "4. Protezione dei dati personali", blocks: [

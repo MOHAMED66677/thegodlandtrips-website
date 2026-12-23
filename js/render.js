@@ -306,21 +306,26 @@
     return '<a class="hero-rating" href="#reviews">' + stars(lang, st.avg) + "<span>" + reviewSummary(lang, st) + "</span></a>";
   }
 
+  // Pictures of the 3D models (images/3d, made by tools/scene3d/pictures.cjs). js/world.js brings them to life.
+  function pic3d(name, w, h, cls) { return '<img class="' + (cls || "") + '" src="' + ASSET_BASE + "images/3d/" + name + '.webp" width="' + w + '" height="' + h + '" alt="" loading="lazy" decoding="async">'; }
+
   function hero(lang) {
+    // the headline runs over two staggered parts, split at its comma
+    var h = t(lang, "hero.title").replace(/([,\u060c]) /, "$1\n").split("\n");
     return '<section class="hero" id="top">' +
-      '<canvas class="hero-scene" aria-hidden="true"></canvas>' +
-      '<div class="container hero-grid">' +
-        '<div class="hero-copy">' +
-          "<h1>" + e(lang, "hero.title") + "</h1>" +
-          '<p class="lead">' + e(lang, "hero.lead") + "</p>" + heroRating(lang) +
-        "</div>" +
-        quoteForm(lang) +
+      '<div class="hero-branches" aria-hidden="true">' + ["a", "b", "c", "d"].map(function (k) { return pic3d("flowers", 900, 900, "br br-" + k).replace(' loading="lazy"', ""); }).join("") + "</div>" +
+      '<div class="container hero-copy">' +
+        "<h1>" + h.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join(" ") + "</h1>" +
+        '<div class="hero-row"><p class="lead">' + e(lang, "hero.lead") + '</p><p class="hero-ctas"><a class="btn btn-action btn-lg" href="#quote" data-quote="transfer">' + e(lang, "hero.ctaQuote") + "</a>" +
+          '<a class="link-cta" href="#activities">' + e(lang, "services.seeActs") + icon("arrow", "flip-rtl") + "</a></p></div>" + heroRating(lang) +
       "</div>" +
+      '<div class="hero-world" data-world>' + pic3d("world", 1600, 1000, "world-pic is-day").replace(' loading="lazy"', ' fetchpriority="high"') + pic3d("world-night", 1600, 1000, "world-pic is-night") + '<canvas aria-hidden="true"></canvas></div>' +
+      '<div class="container hero-form">' + quoteForm(lang) + "</div>" +
     "</section>" +
     promiseStrip(lang);
   }
 
-  /* "From the ocean to the dunes": five stops, drawn by js/road.js.
+  /* "From the ocean to the dunes": five stops; js/world.js flies the camera of the 3D model to each one.
      Heights in metres; km = approximate distance by road from Marrakech. */
   var ROAD = [
     { id: "essaouira", name: "act.essaouira.name", desc: "act.essaouira.desc", km: 190, alt: 0 },
@@ -331,26 +336,19 @@
   ];
   function road(lang) {
     var num = function (n) { return n >= 1000 ? Math.floor(n / 1000) + "\u202f" + String(n % 1000).padStart(3, "0") : String(n); };
-    var y = function (alt) { return Math.round(74 - alt / 2260 * 62); };
     var name = function (s) { return e(lang, s.name); };
-    var d = "M100 " + y(ROAD[0].alt);
-    for (var i = 1; i < ROAD.length; i++) d += " C" + (i * 200 + 5) + " " + y(ROAD[i - 1].alt) + " " + (i * 200 - 5) + " " + y(ROAD[i].alt) + " " + (i * 200 + 100) + " " + y(ROAD[i].alt);
-    return '<section class="road" id="road" aria-labelledby="road-title">' +
-      '<div class="container">' + sectionHead(lang, "road-title", "road.title", "road.lead") + "</div>" +
-      '<div class="road-track"><div class="road-view">' +
-        '<div class="road-scene"><canvas aria-hidden="true"></canvas>' +
-        '<ol class="road-stops">' + ROAD.map(function (s) {
+    return '<section class="road" id="road" aria-labelledby="road-title"><div class="road-track"><div class="road-view container">' +
+      '<div class="road-side">' + sectionHead(lang, "road-title", "road.title", "road.lead") +
+        '<ol class="road-stops" aria-label="' + e(lang, "map.listLabel") + '">' + ROAD.map(function (s, i) {
           var a = s.id && ACTIVITIES.filter(function (x) { return x.id === s.id; })[0];
-          return '<li class="road-stop"><h3>' + name(s) + "</h3>" +
-            '<p class="road-facts"><span class="borne"><b>' + s.km + "</b> " + e(lang, "unit.km") + "</span><span>" + (s.km ? e(lang, "map.from") : e(lang, "map.center")) + "<br>" + e(lang, "road.alt", { n: num(s.alt) }) + "</span></p>" +
+          return '<li class="road-stop"><h3><button type="button"><span class="road-n">' + (s.km ? s.km + " " + e(lang, "unit.km") : "0 " + e(lang, "unit.km")) + "</span>" + name(s) + "</button></h3>" +
+            '<div class="road-more"><div><p class="road-facts">' + (s.km ? e(lang, "map.from") : e(lang, "map.center")) + " \u00b7 " + e(lang, "road.alt", { n: num(s.alt) }) + "</p>" +
             '<p class="road-desc">' + e(lang, s.desc) + "</p>" +
-            (a ? '<a class="btn btn-light" href="activity/' + esc(a.slug) + '.html">' + e(lang, "act.details") + '<span class="visually-hidden">' + (lang === "fr" ? " : " : ": ") + e(lang, "act." + a.id + ".name") + "</span>" + icon("arrow", "flip-rtl") + "</a>" : "") +
-          "</li>";
+            (a ? '<a class="link-cta" href="activity/' + esc(a.slug) + '.html">' + e(lang, "act.details") + '<span class="visually-hidden">' + (lang === "fr" ? " : " : ": ") + e(lang, "act." + a.id + ".name") + "</span>" + icon("arrow", "flip-rtl") + "</a>" : "") +
+          "</div></div></li>";
         }).join("") + "</ol></div>" +
-        '<div class="road-nav"><svg viewBox="0 0 1000 84" preserveAspectRatio="none" aria-hidden="true"><path class="road-fill" d="' + d + ' V84 H100 Z"/><path class="road-line" d="' + d + '"/></svg><span class="road-dot" aria-hidden="true"></span>' +
-          '<ol aria-label="' + e(lang, "map.listLabel") + '">' + ROAD.map(function (s) { return '<li><button type="button"><strong>' + name(s) + '</strong><small><bdi>' + num(s.alt) + " m</bdi></small></button></li>"; }).join("") + "</ol></div>" +
-      "</div></div>" +
-    "</section>";
+      '<div class="road-scene">' + pic3d("world", 1600, 1000, "world-pic is-day") + pic3d("world-night", 1600, 1000, "world-pic is-night") + '<canvas aria-hidden="true"></canvas></div>' +
+    "</div></div></section>";
   }
 
   // "Our promises" strip under the hero (each promise can be switched off in site.js)
@@ -405,19 +403,6 @@
     "</div></section>";
   }
 
-  // Flat drawings of the vehicles, in the same style as the van on the road
-  function vehicleArt(kind) {
-    var B = { sedan: "M10 62 Q10 46 24 43 L62 39 Q78 20 98 20 H136 Q152 20 170 39 L200 44 Q212 47 212 62 V70 H10 Z",
-      van: "M12 70 V24 Q12 10 26 10 H146 Q158 10 166 20 L184 42 L202 47 Q212 50 212 62 V70 Z",
-      suv: "M12 70 V44 Q12 34 22 32 L40 14 Q43 10 50 10 H134 Q142 10 148 16 L168 36 L200 41 Q212 44 212 56 V70 Z" }[kind];
-    var G = { sedan: ["M72 39 Q84 26 98 26 H108 V39 Z", "M114 26 H134 Q146 26 160 39 H114 Z"], van: ["M22 18 H66 V40 H22 Z", "M72 18 H112 V40 H72 Z", "M118 18 H144 Q153 18 160 27 L170 40 H118 Z"],
-      suv: ["M48 34 L56 18 H82 V34 Z", "M88 18 H112 V34 H88 Z", "M118 18 H132 Q138 18 142 22 L154 34 H118 Z"] }[kind] || [];
-    var r = kind === "suv" ? 17 : 14;
-    return '<svg class="veh-art" viewBox="0 0 224 92" aria-hidden="true"><path class="va-body" d="' + B + '"/>' + G.map(function (g) { return '<path class="va-glass" d="' + g + '"/>'; }).join("") +
-      (kind === "suv" ? '<path class="va-dark" d="M50 4 H132 V8 H50 Z"/>' : "") + '<path class="va-stripe" d="M' + (kind === "sedan" ? "12 54 H211" : "12 50 H" + (kind === "van" ? 206 : 211)) + ' v5 H12 Z"/><path class="va-dark" d="M6 68 H218 V74 H6 Z"/>' +
-      [54, 168].map(function (x) { return '<circle class="va-dark" cx="' + x + '" cy="74" r="' + r + '"/><circle class="va-hub" cx="' + x + '" cy="74" r="' + (r - 7) + '"/>'; }).join("") + "</svg>";
-  }
-
   function vehicles(lang) {
     if (!VEHICLES.length) return "";
     return '<div class="vehicles" id="vehicles">' +
@@ -425,7 +410,7 @@
       '<div class="vehicle-grid">' + VEHICLES.map(function (v, i) {
         return '<article class="vehicle-card">' +
           (v.image ? '<div class="vehicle-media">' + img(v.image, { sizes: "(min-width: 1200px) 380px, (min-width: 900px) 31vw, 92vw" }) + "</div>"
-                   : '<div class="vehicle-art">' + vehicleArt(v.icon) + "</div>") +
+                   : '<div class="vehicle-art" data-model="' + esc(v.icon) + '" data-live>' + pic3d(v.icon, 640, 480) + "</div>") +
           '<div class="vehicle-body"><h4>' + e(lang, "veh." + v.id + ".name") + "</h4><p>" + e(lang, "veh." + v.id + ".desc") + "</p>" +
             '<ul class="vehicle-specs">' +
               "<li>" + icon("users") + e(lang, "veh.seats", { n: v.seats }) + "</li>" +
@@ -504,7 +489,7 @@
 
   function activities(lang) {
     var filters = ["all"].concat(CATEGORIES);
-    return '<section class="section section-band" id="activities" aria-labelledby="acts-title"><div class="container">' +
+    return '<section class="section" id="activities" aria-labelledby="acts-title"><div class="container">' +
       '<div class="acts-head">' +
         sectionHead(lang, "acts-title", "acts.title", "acts.lead", "nav.activities") +
         '<div class="filters-wrap">' +
@@ -512,7 +497,7 @@
         '<div class="filters" role="group" aria-label="' + e(lang, "acts.filterLabel") + '">' + filters.map(function (f) {
           var n = f === "all" ? ACTIVITIES.length : ACTIVITIES.filter(function (a) { return a.category === f; }).length;
           return '<button type="button" data-filter="' + f + '" aria-pressed="' + (f === "all") + '">' +
-            (f === "all" ? "" : icon(CAT_ICON[f])) + "<span>" + e(lang, f === "all" ? "acts.all" : "cat." + f) + '</span><span class="count">' + n + "</span></button>";
+            '<span class="tile"' + (f === "all" ? "" : ' data-model="' + f + '"') + ">" + pic3d(f === "all" ? "world" : f, f === "all" ? 1600 : 640, f === "all" ? 1000 : 640) + '</span><span class="tile-name">' + e(lang, f === "all" ? "acts.all" : "cat." + f) + ' <span class="count">' + n + "</span></span></button>";
         }).join("") + "</div>" +
         '<button type="button" class="fil-btn fil-next" data-fdir="1" tabindex="-1" aria-label="' + e(lang, "acts.filtersNext") + '">' + icon("arrow") + "</button>" +
         "</div>" +

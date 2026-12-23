@@ -218,14 +218,17 @@ Ces deux services ne déposent pas de cookies : aucun bandeau de consentement n'
 Tout en haut de `css/base.css` :
 
 ```css
---color-primary: #2430C6;   /* bleu Majorelle : titres, liens, icônes */
---rgb-primary: 36, 48, 198;  /* la même couleur en chiffres (pour les transparences) */
---color-action:  #FFC21A;   /* safran : boutons d'action */
---color-text:    #14153A;   /* titres et paragraphes */
-...
+--color-primary: #B23F22;   /* terre cuite : liens, icônes */
+--rgb-primary: 178, 63, 34; /* la même couleur en chiffres (pour les transparences) */
+--color-action: #B23F22;    /* boutons */
+--color-bg: #FFFBF6;        /* fond blanc chaud */
+--color-text: #2A1712;      /* texte */
+--deep: #35160F;            /* sections sombres */
 ```
 
-Les couleurs sont celles des affiches de voyage de Jacques Majorelle (bleu, safran, rose des murs de la médina). Changez un code couleur ici et il est mis à jour sur tout le site. Si vous changez `--color-primary`, mettez aussi à jour `--rgb-primary` avec la même couleur (convertisseur : [htmlcolorcodes.com](https://htmlcolorcodes.com)). Gardez un texte foncé sur fond clair pour la lisibilité.
+Les couleurs sont celles des murs de Marrakech ; le vert n'est utilisé que dans la végétation des modèles 3D. Changez un code couleur ici et il est mis à jour partout. Si vous changez `--color-primary`, mettez aussi à jour `--rgb-primary` avec la même couleur (convertisseur : [htmlcolorcodes.com](https://htmlcolorcodes.com)). Gardez un texte foncé sur fond clair pour la lisibilité.
+
+**Modèles 3D** : ils sont dessinés par du code dans `tools/scene3d/` (aucun fichier acheté). Après une modification : `npm i --no-save three esbuild`, `node tools/scene3d/build.mjs` (écrit `js/scene3d.js`), puis `node tools/scene3d/pictures.cjs` (images fixes `images/3d/`, demande Playwright).
 
 ### Le logo
 

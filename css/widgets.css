@@ -1,6 +1,6 @@
 /* =========================================================
    Widgets: trip assistant, site search, favourites, reviews and their form, demo messages.
-   Each window has its own flat poster colour: search and assistant cobalt, favourites pink.
+   Each window has its own flat poster colour: search and assistant dark, favourites lilac.
    ========================================================= */
 
 /* family colours for the chips of the search and the assistant (built from the ids in content/) */
@@ -13,8 +13,8 @@
 
 /* lettering shared by the windows */
 :is(.ma-title, .srch-input, .srch-head, .srch-txt strong, .srch-chip, .favp-title, .favp-link span, .fav-pill .fav-n) { font-family: var(--font-heading); font-weight: 800; line-height: 1; letter-spacing: 0; }
-:root[lang="ar"] :is(.ma-title, .srch-input, .srch-head, .srch-txt strong, .srch-chip, .favp-title, .favp-link span, .fav-pill .fav-n) { font-weight: 400; line-height: 1.35; }
-/* saffron does not show on white: cobalt focus ring on the light areas */
+:root[lang="ar"] :is(.ma-title, .srch-input, .srch-head, .srch-txt strong, .srch-chip, .favp-title, .favp-link span, .fav-pill .fav-n) { font-weight: 600; line-height: 1.35; }
+/* saffron does not show on white: terracotta focus ring on the light areas */
 :is(.ma-log, .ma-chips, .srch-body, .favp-list, .favp-foot, .rev-form) :focus-visible { outline-color: var(--color-primary); outline-offset: 2px; }
 
 /* ---------- the two floating buttons, one above the other in the same corner ---------- */
@@ -25,7 +25,7 @@
   border-radius: var(--radius); cursor: pointer; font: 600 1rem/1 var(--font-body); box-shadow: var(--shadow);
   transition: bottom .3s var(--ease), background-color .2s;
 }
-.ma-launcher { border: 1px solid rgba(255,255,255,.55); background: var(--cat-heritage); color: #fff; }
+.ma-launcher { border: 1px solid rgba(255,255,255,.55); background: var(--deep); color: #fff; }
 .ma-launcher:hover { background: var(--color-primary-dark); }
 .ma-launcher.is-hidden { visibility: hidden; }
 .fav-pill { --rise: 78px; gap: 8px; border: 1px solid var(--on-museums); background: var(--cat-museums); color: var(--on-museums); }
@@ -53,7 +53,7 @@
 }
 .ma-panel.is-open { visibility: visible; transform: none; }
 @media (max-width: 560px) { .ma-panel { inset-inline: 0; width: auto; bottom: 0; max-height: calc(100dvh - 56px); border-width: 1px 0 0; border-end-start-radius: 0; border-end-end-radius: 0; } }
-.ma-head { display: flex; align-items: flex-start; gap: 4px; padding: 18px 10px 18px 20px; background: var(--cat-heritage); color: #fff; }
+.ma-head { display: flex; align-items: flex-start; gap: 4px; padding: 18px 10px 18px 20px; background: var(--deep); color: #fff; }
 [dir="rtl"] .ma-head { padding: 18px 20px 18px 10px; }
 .ma-head-text { display: grid; gap: 6px; flex: 1; min-width: 0; }
 .ma-title { font-size: 2.5rem; }
@@ -69,7 +69,7 @@
 .ma-msg p { margin: 0; }
 .ma-bot { align-self: flex-start; background: var(--color-band); border-start-start-radius: 0; }
 :root[data-theme="dark"] .ma-bot { background: var(--color-band-hover); }
-.ma-user { align-self: flex-end; background: var(--cat-heritage); color: #fff; font-weight: 600; border-end-end-radius: 0; }
+.ma-user { align-self: flex-end; background: var(--deep); color: #fff; font-weight: 600; border-end-end-radius: 0; }
 .ma-facts { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; }
 .ma-acts { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--color-border-hover); }
 .ma-acts a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--color-border-hover);
@@ -119,9 +119,9 @@
 .srch-panel { position: relative; display: flex; flex-direction: column; max-height: calc(100dvh - 64px); background: var(--color-surface); color: var(--color-text);
   box-shadow: var(--shadow-lg); transform: translateY(-32px); transition: transform .3s var(--ease); }
 .srch.is-open .srch-panel { transform: none; }
-.srch-bar { flex: none; padding: clamp(16px, 3vw, 40px) var(--gutter) clamp(18px, 3vw, 40px); background: var(--cat-heritage); color: #fff; }
+.srch-bar { flex: none; padding: clamp(16px, 3vw, 40px) var(--gutter) clamp(18px, 3vw, 40px); background: var(--deep); color: #fff; }
 .srch-line { display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); max-width: calc(var(--container) - 2 * var(--gutter)); margin-inline: auto; border-bottom: 2px solid #fff; }
-.srch-line:focus-within { border-color: var(--color-action); }
+.srch-line:focus-within { border-color: var(--color-sun); }
 .srch-line > svg { width: clamp(24px, 4vw, 52px); height: auto; aspect-ratio: 1; }
 .srch-input { flex: 1; min-width: 0; height: 1.35em; padding: 0; border: 0; border-radius: 0; outline: 0; appearance: none; background: transparent; color: #fff; caret-color: var(--color-action); font-size: clamp(min(15vw - 25px, 2.1rem), 7.4vw, 5.6rem); text-overflow: ellipsis; }
 .srch-input:focus-visible { outline: 0; }
@@ -144,8 +144,8 @@
 .srch-item img, .srch-ph { flex: none; width: 104px; height: 86px; border-radius: var(--radius-sm); object-fit: cover; background: var(--color-band); }
 .srch-ph { display: grid; place-items: center; color: var(--color-primary); }
 .srch-txt { display: grid; justify-items: start; gap: 6px; min-width: 0; }
-.srch-txt strong { font-size: 1.65rem; text-wrap: balance; }
-:root[lang="ar"] .srch-txt strong { font-size: 1.3rem; }
+.srch-txt strong { font-size: 1.122rem; text-wrap: balance; }
+:root[lang="ar"] .srch-txt strong { font-size: 1.118rem; }
 .srch-item:is(:hover, :focus-visible) strong { color: var(--color-primary); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .srch-txt small { font-size: .95rem; line-height: 1.4; color: var(--color-text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .srch-cat { padding: 3px 8px; border-radius: 4px; background: var(--cat); color: var(--on-cat); font-size: .85rem; font-weight: 600; line-height: 1.3; }
@@ -209,9 +209,9 @@ html:is(.srch-lock, .favp-lock), html:is(.srch-lock, .favp-lock) body { overflow
 
 /* ========================= CLIENT REVIEWS ========================= */
 /* the rating: ink stars on a flat saffron label, readable on any background */
-.stars { display: inline-flex; gap: 2px; padding: 5px 7px; border-radius: 4px; background: var(--color-action); color: var(--color-on-action); }
+.stars { display: inline-flex; gap: 2px; padding: 5px 7px; border-radius: 4px; background: var(--color-sun); color: #2A1712; }
 .stars svg { width: 18px; height: 18px; }
-.review-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin: 0 0 32px; font-size: 1.2rem; }
+.review-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin: 0 0 32px; font-size: 0.816rem; }
 .review-summary .stars svg { width: 24px; height: 24px; }
 .section-head.center + .review-summary { justify-content: center; }
 /* quotes set like headlines, separated by a line: no boxes */
@@ -259,11 +259,11 @@ html:is(.srch-lock, .favp-lock), html:is(.srch-lock, .favp-lock) body { overflow
 .rev-stars { display: flex; margin-inline-start: -6px; }
 .rev-star { display: grid; place-items: center; width: clamp(52px, 15vw, 68px); height: 60px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text); cursor: pointer; }
 .rev-star svg { width: clamp(42px, 12vw, 54px); height: auto; aspect-ratio: 1; stroke-width: 1.2; fill: transparent; transition: fill .15s; }
-.rev-star.on svg { fill: var(--color-action); }
+.rev-star.on svg { fill: var(--color-sun); }
 /* pointing at a star shows the mark it would give */
 @media (hover: hover) {
   .rev-stars:hover .rev-star svg { fill: transparent; }
-  .rev-stars .rev-star:is(:hover, :has(~ .rev-star:hover)) svg { fill: var(--color-action-hover); }
+  .rev-stars .rev-star:is(:hover, :has(~ .rev-star:hover)) svg { fill: var(--color-sun); }
 }
 .rev-star:active svg { transform: scale(.92); }
 .rev-err { margin: 6px 0 0; color: var(--color-error); font-weight: 600; }
@@ -272,7 +272,7 @@ html:is(.srch-lock, .favp-lock), html:is(.srch-lock, .favp-lock) body { overflow
 .rev-note { margin: 0; font-size: .92rem; line-height: 1.45; color: var(--color-text-muted); }
 .rev-thanks { margin: 0; font: 800 2.1rem/1.05 var(--font-heading); color: var(--color-primary); }
 .rev-thanks:focus { outline: none; }
-:root[lang="ar"] .rev-thanks { font-weight: 400; font-size: 1.6rem; line-height: 1.5; }
+:root[lang="ar"] .rev-thanks { font-weight: 600; font-size: 1.6rem; line-height: 1.5; }
 
 /* ---------- backend: spam trap, status messages, "no WhatsApp" booking ---------- */
 .hp-field { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

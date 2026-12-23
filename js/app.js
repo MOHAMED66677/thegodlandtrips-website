@@ -59,7 +59,7 @@
   }
 
   /* ---------- light / dark theme ---------- */
-  var THEME_COLORS = { light: "#141A6B", dark: "#0B0D2E" };
+  var THEME_COLORS = { light: "#FFFBF6", dark: "#1A0F0D" };
   function savedTheme() { try { var v = localStorage.getItem("theme"); return v === "dark" || v === "light" ? v : null; } catch (e) { return null; } }
   function systemTheme() { return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
   function currentTheme() { return html.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
@@ -181,7 +181,7 @@
     updateVehicleHint();
     if (currentDest) selectDest(currentDest);
     applyTheme(currentTheme(), false);
-    document.dispatchEvent(new Event("mo:render"));   // js/road.js draws its scenes
+    document.dispatchEvent(new Event("mo:render"));   // js/world.js starts the 3D scenes
   }
 
   /* ---------- Google Maps ---------- */

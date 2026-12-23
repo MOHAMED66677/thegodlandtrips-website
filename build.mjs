@@ -69,7 +69,7 @@ const CSS_ALL = CSS_FILES.map((f) => readFileSync(f, "utf8")).join("\n");
 const cssTag = `css/styles.css?v=${createHash("md5").update(CSS_ALL).digest("hex").slice(0, 8)}`;
 const template = readFileSync("index.html", "utf8")
   .replace(/(?:[ \t]*<link rel="stylesheet" href="css\/[^"]+">\s*)+/, () => `  <link rel="stylesheet" href="${cssTag}">\n`)
-  .replace(/(href|src)="((?:js|content)\/[^"?]+\.(?:css|js))"/g, (m, attr, file) => `${attr}="${file}?v=${version(file)}"`);
+  .replace(/(href|src|data-scene)="((?:js|content)\/[^"?]+\.(?:css|js))"/g, (m, attr, file) => `${attr}="${file}?v=${version(file)}"`);
 const pathFor = (l) => (l === DEFAULT_LANG ? "" : `${l}/`);
 const urlFor = (l) => `${SITE.siteUrl}/${pathFor(l)}`;
 const OG_LOCALE = { fr: "fr_FR", ar: "ar_MA", en: "en_GB", es: "es_ES", de: "de_DE", nl: "nl_NL", it: "it_IT" };
@@ -78,7 +78,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 // Start downloading the headline and text fonts at once (otherwise the browser only finds them
 // after reading the stylesheet, and the big headline is drawn twice).
-const PRELOAD_FONTS = { ar: ["lalezar-arabic", "cairo-arabic-0"], other: ["sofia-xcond-latin", "sofia-latin"] };
+const PRELOAD_FONTS = { ar: ["alexandria-arabic", "cairo-arabic-0"], other: ["hanken-latin"] };
 const fontPreload = (lang, base) => (PRELOAD_FONTS[lang] || PRELOAD_FONTS.other)
   .map((f) => `<link rel="preload" href="${base}fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join("\n  ");
 
@@ -184,7 +184,7 @@ for (const lang of LANGS) {
     .replace("<!--ICONS-->", () => iconLinks(prefix))
     .replace("<!--APP-->", () => R.renderPage(lang))
     .replace(/\s*<noscript>[\s\S]*?<\/noscript>/, "")
-    .replace(/(href|src)="(css|js|content|images)\//g, `$1="${prefix}$2/`)
+    .replace(/(href|src|data-scene)="(css|js|content|images)\//g, `$1="${prefix}$2/`)
     .replace(/(\s*)<link rel="stylesheet" href="/, (m, sp) => `${sp}${fontPreload(lang, prefix)}${sp}<link rel="stylesheet" href="`)
     .replace(/srcset="([^"]*)"/g, (m, v) => `srcset="${v.replace(/(^|, )images\//g, `$1${prefix}images/`)}"`);
 
@@ -261,7 +261,7 @@ for (const lang of LANGS) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${R.esc(L.pageTitle)} | ${R.esc(SITE.agencyName)}</title>
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#141A6B">
+  <meta name="theme-color" content="#FFFBF6">
   <link rel="canonical" href="${legalUrl(lang)}">
   ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${legalUrl(l)}">`).join("\n  ")}
   ${iconLinks(prefix)}
@@ -302,7 +302,7 @@ for (const lang of LANGS) {
       function apply(t, save) {
         html.setAttribute("data-theme", t);
         btn.setAttribute("aria-pressed", String(t === "dark"));
-        if (meta) meta.setAttribute("content", t === "dark" ? "#0B0D2E" : "#141A6B");
+        if (meta) meta.setAttribute("content", t === "dark" ? "#1A0F0D" : "#FFFBF6");
         if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
       }
       apply(html.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
@@ -337,8 +337,8 @@ const ic = (n, cls = "", s = 20) => `<svg aria-hidden="true" width="${s}" height
 // Poster lettering: how wide a title is (in em) once broken into 1, 2, 3 or 4 lines.
 // css/pages.css (.fit) uses these to draw every title as large as its space allows, whatever the language.
 const charWidth = (c) =>
-  /[\u0600-\u06ff]/.test(c) ? (/[اأإآلُِّْ]/.test(c) ? .31 : /[رزدذوؤ]/.test(c) ? .46 : /[سشصضكطظي]/.test(c) ? .78 : .56)
-  : /[\s.,:;'’iIjlt|!()]/.test(c) ? .22 : /[mwMW&]/.test(c) ? .56 : /[A-ZÀ-Þ–]/.test(c) ? .42 : .38;
+  /[\u0600-\u06ff]/.test(c) ? (/[اأإآلُِّْ]/.test(c) ? .36 : /[رزدذوؤ]/.test(c) ? .56 : /[سشصضكطظي]/.test(c) ? .95 : .68)
+  : /[\s.,:;'’iIjlt|!()]/.test(c) ? .27 : /[mwMW&]/.test(c) ? .84 : /[A-ZÀ-Þ–]/.test(c) ? .66 : .53;
 const widthOf = (txt) => [...txt].reduce((w, c) => w + charWidth(c), 0);
 const tie = (txt) => txt.replace(/ ([–:?!&])/g, "\u00a0$1");   // no line may start with a dash or a colon
 const fitStyle = (txt) => {
@@ -356,7 +356,7 @@ const PAGE_SCRIPT = `(function () {
   function apply(t, save) {
     html.setAttribute("data-theme", t);
     btn.setAttribute("aria-pressed", String(t === "dark"));
-    if (meta) meta.setAttribute("content", t === "dark" ? "#0B0D2E" : "#141A6B");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#1A0F0D" : "#FFFBF6");
     if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
   }
   apply(html.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
@@ -472,7 +472,7 @@ for (const lang of LANGS) {
   <title>${R.esc(title)}</title>
   <meta name="description" content="${R.esc(desc)}">
   ${SITE.demoMode || SITE.hideFromSearch ? '<meta name="robots" content="noindex, nofollow">' : ""}
-  <meta name="theme-color" content="#141A6B">
+  <meta name="theme-color" content="#FFFBF6">
   <link rel="canonical" href="${actUrl(lang, a)}">
   ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${actUrl(l, a)}">`).join("\n  ")}
   <link rel="alternate" hreflang="x-default" href="${actUrl(DEFAULT_LANG, a)}">
@@ -604,7 +604,7 @@ for (const lang of LANGS) {
   <title>${R.esc(title)}</title>
   <meta name="description" content="${R.esc(desc)}">
   ${SITE.demoMode || SITE.hideFromSearch ? '<meta name="robots" content="noindex, nofollow">' : ""}
-  <meta name="theme-color" content="#141A6B">
+  <meta name="theme-color" content="#FFFBF6">
   <link rel="canonical" href="${canonical}">
   ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${alt(l)}">`).join("\n  ")}
   <link rel="alternate" hreflang="x-default" href="${alt(DEFAULT_LANG)}">
@@ -787,7 +787,7 @@ if (SITE.indexNowKey && !SITE.hideFromSearch) writeFileSync(`${OUT}/${SITE.index
 cpSync("favicon.ico", `${OUT}/favicon.ico`);
 writeFileSync(`${OUT}/site.webmanifest`, JSON.stringify({
   name: SITE.agencyName, short_name: "Marrakech Odyssey", start_url: "/", display: "browser",
-  background_color: "#FFFFFF", theme_color: "#141A6B",
+  background_color: "#FFFBF6", theme_color: "#FFFBF6",
   icons: [192, 512].map((n) => ({ src: `/images/icon-${n}.png`, sizes: `${n}x${n}`, type: "image/png" })),
 }, null, 2));
 // ---------------- Trip assistant: suggested questions, instant answers (no AI, nothing sent) ----------------
@@ -886,25 +886,24 @@ const BASE = new URL(SITE.siteUrl + "/").pathname;   // "/" or "/repo-name/" on 
 const nf = (l) => `<a href="${BASE}${pathFor(l)}" lang="${l}"${R.isRtl(l) ? ' dir="rtl"' : ""}><b>${R.esc(R.t(l, "nav.home") || "")}</b></a>`;
 const face = (name, file, range) => `@font-face{font-family:"${name}";font-weight:1 1000;font-display:swap;src:url(${BASE}fonts/${file}.woff2) format("woff2")${range ? `;unicode-range:${range}` : ""}}`;
 writeFileSync(`${OUT}/404.html`, secure(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 | ${R.esc(SITE.agencyName)}</title><meta name="robots" content="noindex"><meta name="theme-color" content="#2430C6">${iconLinks(BASE).replace(/\n\s*/g, "")}
+<title>404 | ${R.esc(SITE.agencyName)}</title><meta name="robots" content="noindex"><meta name="theme-color" content="#35160F">${iconLinks(BASE).replace(/\n\s*/g, "")}
 <style>
-${face("Poster", "sofia-xcond-latin")}
-${face("Sofia Sans", "sofia-latin")}
+${face("Hanken Grotesk", "hanken-latin")}
 ${face("Cairo", "cairo-arabic-0", "U+0600-06FF")}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;background:#2430C6;color:#fff;font:500 1.0625rem/1.4 "Sofia Sans",Cairo,system-ui,sans-serif}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;background:#35160F;color:#fff;font:500 1.0625rem/1.4 "Hanken Grotesk",Cairo,system-ui,sans-serif}
 main{flex:1;display:flex;flex-direction:column}
 .logo{align-self:center;height:72px;width:auto;margin-top:28px}
-h1{flex:1 0 auto;display:grid;place-items:center;margin:0;font:800 min(66vw,60vh)/.8 Poster,"Arial Narrow",Impact,sans-serif;letter-spacing:-.01em;color:#FFC21A;padding-top:.06em}
+h1{flex:1 0 auto;display:grid;place-items:center;margin:0;font:600 min(40vw,46vh)/.9 "Hanken Grotesk",sans-serif;letter-spacing:-.05em;color:#F5B83D;padding-top:.06em}
 svg{display:block;width:100%;height:clamp(150px,26vh,280px);margin-top:calc(-1*clamp(56px,11vh,120px));position:relative}
-nav{position:relative;margin-top:-1px;padding:4px 20px 32px;background:#F6A9BC;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px}
-a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#14153A;text-decoration:none;text-align:center}
+nav{position:relative;margin-top:-1px;padding:4px 20px 32px;background:#FBE3AC;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px}
+a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#2A1712;text-decoration:none;text-align:center}
 a b{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 a:hover b{text-decoration-thickness:4px}
-a:focus-visible{outline:3px solid #14153A;outline-offset:3px;border-radius:4px}
+a:focus-visible{outline:3px solid #2A1712;outline-offset:3px;border-radius:4px}
 </style></head>
 <body><main><img class="logo" src="${BASE}images/wordmark-white.png" alt="${R.esc(SITE.agencyName)}"><h1>404</h1>
-<svg viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path fill="#141A6B" d="M0 150C150 60 250 60 400 130S700 40 850 60s230 90 350 50v150H0z"/><path fill="#F0693A" d="M0 200c180-90 330-60 520-10s420-110 680-60v130H0z"/><path fill="#F6A9BC" d="M0 236c260-60 480 0 700-20s330-50 500-10v54H0z"/></svg>
+<svg viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path fill="#7A2C1B" d="M0 150C150 60 250 60 400 130S700 40 850 60s230 90 350 50v150H0z"/><path fill="#E9825A" d="M0 200c180-90 330-60 520-10s420-110 680-60v130H0z"/><path fill="#FBE3AC" d="M0 236c260-60 480 0 700-20s330-50 500-10v54H0z"/></svg>
 <nav aria-label="${R.esc(R.t("fr", "lang.label"))}">${LANGS.map(nf).join("")}</nav></main></body></html>
 `));
 
