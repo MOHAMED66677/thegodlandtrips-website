@@ -62,7 +62,7 @@ export function bookingForm(c, a) {
   const { e, t } = c, name = t(`act.${a.id}.name`), price = c.activity(a).price;
   const priceText = price ? ` (${t("acts.from")} ${price}${SITE.pricesPerPerson ? " " + t("acts.perPerson") : ""})` : "";
   const data = { ...shared(c), id: a.id, name, price: priceText, text: texts(c, ["book.msg", "book.dateNeeded", "book.contactNeeded", "book.sending", "book.sent", "book.failed", "form.errDate", "form.errRequired", "form.errContact", "form.okWa"]) };
-  return `<div class="book" id="book"><form novalidate aria-label="${e("page.ctaTitle")}">
+  return `<div class="book"><form novalidate aria-label="${e("page.ctaTitle")}">
 <div class="q-grid">
 ${cell("b-date", e("book.date"), input("b-date", "date", 'type="date" required'), { cls: "b-date" })}
 ${cell("b-adults", e("book.adults"), `<select id="b-adults" name="adults">${options(1, 15, 2)}</select>`, { cls: "b-adults" })}

@@ -63,7 +63,10 @@
 /* Booking form: stacked in a narrow column, one bar when it has room */
 .book .q-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-top: 0; } .book .q-more .q-grid { padding-top: 1px; }
 .book :is(.b-date, .b-hotel, .b-name, .b-contact, .q-send) { grid-column: 1 / -1; } .book .q-status:not(:empty) { padding: 16px 26px; border-top: 1px solid #D9DAE2; } .book .q-site { background: #fff; color: var(--ink); } @media (hover: hover) { .book .q-site:hover { background: var(--blue); color: #fff; } }
-@container (min-width: 760px) {
-  .book .q-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr) minmax(0, .7fr) minmax(0, 1.5fr) minmax(0, auto); } .book .q-more .q-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, auto); }
-  .book :is(.b-date, .b-hotel, .b-name, .b-contact, .q-send) { grid-column: auto; } .book .q-send { padding-inline: 30px; }
+@container (min-width: 620px) {
+  .book .q-grid { grid-template-columns: 2fr 1fr 1fr; } .book .b-date { grid-column: auto; } .book .b-hotel { grid-column: 1; } .book .q-send { grid-column: 2 / -1; }
+  .book .q-more .q-grid { grid-template-columns: 1fr 1fr; } .book :is(.b-name, .b-contact) { grid-column: auto; } .book .q-more .q-send { grid-column: 1 / -1; }
 }
+
+/* The opened form makes the section taller than its photo: the photo melts into the sand colour */
+.hero-photo { -webkit-mask: linear-gradient(#000 72%, transparent); mask: linear-gradient(#000 72%, transparent); }

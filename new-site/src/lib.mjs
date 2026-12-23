@@ -24,7 +24,7 @@ export const waLink = (text) => `https://wa.me/${SITE.whatsapp}${text ? "?text="
 export function context(lang, path) {
   const folder = (l) => (l === DEFAULT_LANG ? "" : l + "/"), file = folder(lang) + path, up = "../".repeat(file.split("/").length - 1);
   const t = (key, vars) => { const s = COPY[key]?.[lang] ?? I18N[lang][key] ?? I18N[DEFAULT_LANG][key]; if (s == null) throw new Error("missing text: " + key); return s.replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : k in VARS ? VARS[k] : m)); };
-  const tidy = (p) => (LOCAL ? p : p.replace(/(^|\/)index\.html(?=$|[#?])/, "$1") || "./");
+  const tidy = (p) => (LOCAL ? p : p.replace(/(^|\/)index\.html(?=$|[#?])/, "$1").replace(/^(?=$|[#?])/, "./"));
   return {
     lang, path, file, up, t, rtl: RTL_LANGS.includes(lang), sep: lang === "fr" ? " : " : ": ",
     e: (key, vars) => esc(t(key, vars)),
@@ -53,7 +53,7 @@ export const JS = ["site", "forms", "filter"].filter((f) => existsSync(`${HERE}j
 export const cssText = () => CSS.map((f) => readFileSync(`${HERE}css/${f}.css`, "utf8")).join("\n");
 const cssVersion = createHash("md5").update(cssText()).digest("hex").slice(0, 8);
 
-const langMenu = (c) => `<details class="langs"><summary aria-label="${c.e("lang.label")}">${icon("globe", 18)}<span>${c.lang.toUpperCase()}</span></summary><ul>${LANGS.map((l) => `<li><a href="${c.link(c.path, l)}" lang="${l}" hreflang="${l}"${l === c.lang ? ' aria-current="true"' : ""}>${LANG_NAMES[l]}</a></li>`).join("")}</ul></details>`;
+const langMenu = (c) => `<details class="langs"><summary aria-label="${c.e("lang.label")}: ${c.lang.toUpperCase()}">${icon("globe", 18)}<span>${c.lang.toUpperCase()}</span></summary><ul>${LANGS.map((l) => `<li><a href="${c.link(c.path, l)}" lang="${l}" hreflang="${l}"${l === c.lang ? ' aria-current="true"' : ""}>${LANG_NAMES[l]}</a></li>`).join("")}</ul></details>`;
 const mainLinks = (c) => [["index.html#services", "nav.services"], ["activities.html", "nav.activities"], ["guides/index.html", "nav.guides"], ["index.html#faq", "nav.faq"]].map(([h, k]) => `<a href="${c.link(h)}"${h === c.path ? ' aria-current="page"' : ""}>${c.e(k)}</a>`).join("");
 
 /** The full page. onPhoto: the page opens on a full-screen photo, so the header lies on it (onPhoto: "light" = white header text, "dark" = dark text). */

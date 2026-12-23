@@ -90,7 +90,7 @@ function detail(c, a) {
   const body = `<section class="show${l.dark ? " pale" : ""}">
 <div class="show-photo">${framed(c, a, { eager: true, sizes: "(max-aspect-ratio: 3/2) 150vh, 100vw" })}</div>
 <div class="wrap show-in"><h1 class="opening${len > 30 ? " long" : len > 19 ? " mid" : ""}">${tied(v.name)}</h1><p class="show-lead">${e(`act.${a.id}.desc`)}</p>
-<div class="show-row"><p class="cost${v.price ? "" : " quote"}">${cost}</p><p>${esc(v.duration)}</p><p class="promise">${e("risk.cancel")}</p><p class="promise">${e("risk.pay")}</p><a class="btn white" href="#book">${e("page.ctaTitle")}</a></div></div>
+<div class="show-row"><p class="cost${v.price ? "" : " ask"}">${cost}</p><p>${esc(v.duration)}</p><p class="promise">${e("risk.cancel")}</p><p class="promise">${e("risk.pay")}</p><a class="btn white" href="#book">${e("page.ctaTitle")}</a></div></div>
 </section>
 
 <section class="wrap section story"><p class="story-first">${esc(first)}</p>${rest ? `<p class="lead">${esc(rest)}</p>` : ""}</section>
@@ -101,7 +101,7 @@ ${era ? `
 
 <section class="wrap section know"><div><h2>${e("page.info")}</h2><dl>${facts}</dl></div><div><h2>${e("page.included")}</h2><ul>${included.map((k) => `<li>${icon("check", 22)}${e(`inc.${k}`)}</li>`).join("")}</ul></div></section>
 
-<section class="silver section book" id="book"><div class="wrap"><div class="book-head"><h2>${e("page.ctaTitle")}</h2><p class="lead">${e("page.ctaText")}</p></div><div class="book-form">${bookingForm(c, a)}</div></div></section>
+<section class="silver section booking" id="book"><div class="wrap"><div class="book-head"><h2>${e("page.ctaTitle")}</h2><p class="lead">${e("page.ctaText")}</p></div><div class="book-form">${bookingForm(c, a)}</div></div></section>
 
 <section class="wrap section asks"><h2>${e("faq.title")}</h2><div>${ask.map((n) => `<details><summary>${e(`faq.q${n}`)}</summary><p>${e(`faq.a${n}`)}</p></details>`).join("")}</div></section>
 
