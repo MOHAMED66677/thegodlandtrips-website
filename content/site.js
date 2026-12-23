@@ -120,6 +120,8 @@ var IMAGES = {
    - slug:      address of the activity page, e.g. activity/quad-marrakech.html
    To add an activity: add one line here AND its name/description
    in the four languages in translations.js.
+   - framing:   which height of a tall photo to show at the top of its page
+                ("0%" = top, "50%" = middle, "100%" = bottom)
    --------------------------------------------------------- */
 var ACTIVITIES = [
   { id: "medina",      slug: "medina-souks-marrakech", category: "excursions", duration: "halfDay",   safety: false, price: null, place: "medina", image: "photo-1580746738099-1cb74f972feb" },
@@ -147,14 +149,14 @@ var ACTIVITIES = [
   { id: "darbacha",    slug: "dar-el-bacha-museum-marrakech", category: "museums", duration: "h1to2", safety: false, price: null, place: "medina", image: "photo-1761940546735-d72f718957a8" },
   { id: "photomuseum", slug: "maison-de-la-photographie-marrakech", category: "museums", duration: "h1to2", safety: false, price: null, place: "medina", image: "photo-1520168946106-3c394e6c8323" },
   { id: "darsisaid",   slug: "dar-si-said-museum-marrakech", category: "museums", duration: "h1to2", safety: false, price: null, place: "medina", image: "photo-1730647730681-4945bdc7a292" },
-  { id: "quad",        slug: "quad-marrakech", category: "land",       duration: "h1to2",     safety: true,  price: 27, image: "photo-1624664929003-3da28050c0bf" },
+  { id: "quad",        slug: "quad-marrakech", category: "land",       duration: "h1to2",     safety: true,  price: 27, image: "photo-1624664929003-3da28050c0bf", framing: "75%" },
   { id: "buggy",       slug: "buggy-marrakech", category: "land",       duration: "h1to2",     safety: true,  price: null, image: "photo-1519021228607-ef6e4c22d821" },
   { id: "agafay4x4",   slug: "agafay-4x4-tour", category: "land", duration: "halfDay", safety: false, price: 69, image: "photo-1673283579119-d108cbd0ed7f" },
   { id: "camel",       slug: "camel-ride-palmeraie-marrakech", category: "land", duration: "h1to2", safety: false, price: 24, image: "photo-1773681321708-8b00be66afcd" },
-  { id: "quadcamel",   slug: "quad-and-camel-palmeraie", category: "land", duration: "halfDay", safety: true, price: 35, image: "photo-1624664929003-3da28050c0bf" },
+  { id: "quadcamel",   slug: "quad-and-camel-palmeraie", category: "land", duration: "halfDay", safety: true, price: 35, image: "photo-1624664929003-3da28050c0bf", framing: "75%" },
   { id: "motocross",   slug: "motocross-marrakech", category: "land",       duration: "h1to2",     safety: true,  price: null, image: "photo-1765568562583-4252b2d854b0" },
   { id: "paintball",   slug: "paintball-marrakech", category: "land",       duration: "h1to2",     safety: true,  price: null, image: "photo-1588432892836-99b9aa3feb8a" },
-  { id: "balloon",     slug: "hot-air-balloon-marrakech", category: "air",        duration: "sunrise",   safety: true,  price: 150, image: "photo-1744669448689-c6d32c503209" },
+  { id: "balloon",     slug: "hot-air-balloon-marrakech", category: "air",        duration: "sunrise",   safety: true,  price: 150, image: "photo-1744669448689-c6d32c503209", framing: "22%" },
   { id: "paragliding", slug: "paragliding-marrakech", category: "air",        duration: "onRequest", safety: true,  price: null, image: "photo-1471247511763-88a722fc9919" },
   { id: "jetski",      slug: "jet-ski-marrakech", category: "sea",        duration: "m30to60",   safety: true,  price: null, image: "photo-1505867798796-639ec7e8cdf5" },
   { id: "aquajet",     slug: "aquajet-marrakech", category: "sea",        duration: "onRequest", safety: true,  price: null, image: "photo-1505408990643-cb9bbf4bfe2c" }
