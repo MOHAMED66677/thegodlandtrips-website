@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var html = document.documentElement;
-  var data = null, dataLang = null, open = false, topics = [];
+  var data = null, dataLang = null, open = false, topics = [], turn = 0;
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function el(tag, cls, text) {
@@ -30,11 +30,11 @@
   panel.hidden = true;
   panel.setAttribute("role", "dialog");
   panel.innerHTML =
-    '<header class="ma-head"><span class="ma-avatar" aria-hidden="true">' + CHAT + '</span>' +
+    '<header class="ma-head">' +
     '<div class="ma-head-text"><strong class="ma-title"></strong><span class="ma-sub"></span></div>' +
     '<button type="button" class="ma-icon ma-restart">' + BACK + '</button>' +
     '<button type="button" class="ma-icon ma-close">' + X + "</button></header>" +
-    '<div class="ma-log" aria-live="polite"></div>' +
+    '<div class="ma-log" aria-live="polite" tabindex="-1"></div>' +
     '<div class="ma-chips" role="group"></div>' +
     '<p class="ma-privacy"></p>';
   var log = panel.querySelector(".ma-log"), chipsBox = panel.querySelector(".ma-chips");
@@ -144,17 +144,24 @@
 
   function ask(id) {
     if (!data.nodes[id]) return;
+    var mine = ++turn, keepFocus = chipsBox.contains(document.activeElement);
     if (id !== "start") {
       userSays(data.labels[id]);
       if (data.labels[id] && topics.indexOf(data.labels[id]) < 0 && id !== "human" && id !== "practical" && id !== "visit" && id !== "planner") topics.push(data.labels[id]);
     }
+    // the tapped question disappears: keep the focus in the panel, then give it to the next questions
+    if (keepFocus) log.focus({ preventScroll: true });
     chipsBox.innerHTML = "";
-    if (calm) { botSays(id); return; }
+    function answer() {
+      botSays(id);
+      if (keepFocus && document.activeElement === log) { var c = chipsBox.querySelector(".ma-chip"); if (c) c.focus({ preventScroll: true }); }
+    }
+    if (calm) { answer(); return; }
     var typing = el("div", "ma-msg ma-bot ma-typing");
     typing.innerHTML = "<span></span><span></span><span></span>";
     log.appendChild(typing);
     scrollDown();
-    setTimeout(function () { typing.remove(); botSays(id); }, 450);
+    setTimeout(function () { if (mine !== turn) return; typing.remove(); answer(); }, 450);   // skipped after "start again"
   }
 
   function restart() {
@@ -174,7 +181,7 @@
       launcher.setAttribute("aria-expanded", "true");
       launcher.classList.add("is-hidden");
       open = true;
-      setTimeout(function () { var c = chipsBox.querySelector(".ma-chip"); if (c) c.focus({ preventScroll: true }); }, calm ? 0 : 500);
+      setTimeout(function () { var c = chipsBox.querySelector(".ma-chip"); if (open && c && !panel.contains(document.activeElement)) c.focus({ preventScroll: true }); }, calm ? 0 : 500);
     }).catch(function () {
       // the answers could not be loaded (offline...): go straight to WhatsApp
       var num = document.querySelector('a[href^="https://wa.me/"]');
@@ -187,7 +194,10 @@
     launcher.classList.remove("is-hidden");
     open = false;
     setTimeout(function () { if (!open) panel.hidden = true; }, calm ? 0 : 250);
-    if (focusBack !== false) launcher.focus();
+    if (focusBack === false) return;
+    launcher.focus();
+    // the home page hides the button over its first screen
+    if (document.activeElement !== launcher) { var s = document.querySelector(".search-btn"); if (s) s.focus({ preventScroll: true }); }
   }
 
   launcher.addEventListener("click", function () { open ? close() : openPanel(); });
@@ -197,7 +207,7 @@
     var b = ev.target.closest(".ma-chip");
     if (b) ask(b.getAttribute("data-node"));
   });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && open) close(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && open && !ev.defaultPrevented) close(); });
   // the home page can change language without reloading: refresh the labels
   new MutationObserver(function () {
     setLabel();

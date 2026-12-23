@@ -9,7 +9,8 @@ Ce guide explique comment modifier les textes, les prix, les activités, les cou
 | `content/site.js` | Nom de l'agence, WhatsApp, e-mail, adresse, liste des activités et prix |
 | `content/translations.js` | **Tous les textes** du site, en français, arabe, anglais, espagnol, allemand et néerlandais |
 | `content/legal.js` | Page légale : informations officielles de l'agence et textes juridiques |
-| `css/styles.css` | Couleurs et polices (tout en haut du fichier) |
+| `css/base.css` | Couleurs et polices (tout en haut du fichier) |
+| `DESIGN.md` | Les règles du design (couleurs, lettrage, formes) |
 
 Les autres fichiers (`index.html`, `js/`, `build.mjs`) n'ont normalement pas besoin d'être modifiés.
 
@@ -192,7 +193,7 @@ Les textes eux-mêmes (sections, paragraphes) sont dans `LEGAL_TEXT`, dans le m�
 
 ## 11. Aperçu des liens (WhatsApp, Facebook…) et référencement Google
 
-- **Aperçu des liens** : quand quelqu'un partage le site, une carte avec le logo, une photo et le titre s'affiche, dans la langue de la page (`images/og-fr.jpg`, `og-ar.jpg`, `og-en.jpg`, `og-es.jpg`, `og-de.jpg`, `og-nl.jpg`). Pour les recréer après un changement de titre ou de photo : `python brand/make_og.py`.
+- **Aperçu des liens** : quand quelqu'un partage le site, une carte avec le logo, l'illustration de l'accueil et le titre s'affiche, dans la langue de la page (`images/og-fr.jpg`, `og-ar.jpg`, `og-en.jpg`, `og-es.jpg`, `og-de.jpg`, `og-nl.jpg`). Pour les recréer après un changement de titre ou de photo : `node tools/og.cjs` (mode d'emploi en haut du fichier).
 - **Données structurées Google** : chaque page contient automatiquement une fiche « agence de voyage » (nom, contact, services, activités, FAQ) lisible par Google.
 - ⚠️ **Indispensable** : renseignez la vraie adresse du site dans `siteUrl` (`content/site.js`), par exemple `https://marrakechodyssey.com`, **puis relancez `node build.mjs`**. Sinon l'image d'aperçu ne s'affichera pas.
 - Pour vérifier une fois en ligne : [opengraph.xyz](https://www.opengraph.xyz) (aperçu des liens) et le [test des résultats enrichis Google](https://search.google.com/test/rich-results) (données structurées). WhatsApp garde l'aperçu en mémoire : un nouveau partage peut mettre quelques heures à se mettre à jour.
@@ -214,17 +215,17 @@ Ces deux services ne déposent pas de cookies : aucun bandeau de consentement n'
 
 ## 13. Changer les couleurs
 
-Tout en haut de `css/styles.css` :
+Tout en haut de `css/base.css` :
 
 ```css
---color-primary: #173059;   /* bleu nuit du logo : titres, icônes, contact */
---rgb-primary: 23, 48, 89;  /* la même couleur en chiffres (pour les transparences) */
---color-action:  #D9783A;   /* orange terre cuite du logo : boutons d'action */
---color-text:    #1A2440;   /* titres et paragraphes */
+--color-primary: #2430C6;   /* bleu Majorelle : titres, liens, icônes */
+--rgb-primary: 36, 48, 198;  /* la même couleur en chiffres (pour les transparences) */
+--color-action:  #FFC21A;   /* safran : boutons d'action */
+--color-text:    #14153A;   /* titres et paragraphes */
 ...
 ```
 
-Les couleurs reprennent celles du logo (bleu nuit, orange terre cuite, sable). Changez un code couleur ici et il est mis à jour sur tout le site. Si vous changez `--color-primary`, mettez aussi à jour `--rgb-primary` avec la même couleur (convertisseur : [htmlcolorcodes.com](https://htmlcolorcodes.com)). Gardez un texte foncé sur fond clair pour la lisibilité.
+Les couleurs sont celles des affiches de voyage de Jacques Majorelle (bleu, safran, rose des murs de la médina). Changez un code couleur ici et il est mis à jour sur tout le site. Si vous changez `--color-primary`, mettez aussi à jour `--rgb-primary` avec la même couleur (convertisseur : [htmlcolorcodes.com](https://htmlcolorcodes.com)). Gardez un texte foncé sur fond clair pour la lisibilité.
 
 ### Le logo
 
@@ -235,7 +236,7 @@ Le logo est dans `brand/my-logo/` :
 - `wordmark.png` et `wordmark-white.png` : le nom seul, dans la police de votre logo (en-tête et pied de page du site : `images/wordmark.png`, `images/wordmark-white.png`) ;
 - `icon.svg`, `icon-tiny.svg`, `app-icon.svg` : version simplifiée pour les petites tailles (onglet du navigateur, icône d'application).
 
-Si vous changez le logo d'origine, relancez `python brand/my-logo/cutout.py`, recopiez `emblem.png` dans `images/logo-emblem.png`, puis `python brand/make_og.py`.
+Si vous changez le logo d'origine, relancez `python brand/my-logo/cutout.py`, recopiez `emblem.png` dans `images/logo-emblem.png`, puis `node tools/og.cjs` (mode d'emploi en haut du fichier).
 
 ## 14. Réception des demandes de devis
 

@@ -15,8 +15,8 @@
 
   // Absolute base URL of the site (folder containing css/), used for local images
   (function () {
-    var css = document.querySelector('link[href*="css/styles.css"]');
-    if (css) R.setAssetBase(css.href.replace(/css\/styles\.css.*$/, ""));
+    var css = document.querySelector('link[href*="css/styles.css"], link[href*="css/base.css"]');
+    if (css) R.setAssetBase(css.href.replace(/css\/(styles|base)\.css.*$/, ""));
     // keep the tab icon valid after the URL changes on a language switch
     document.querySelectorAll('link[rel~="icon"]').forEach(function (l) { l.setAttribute("href", l.href); });
   })();
@@ -59,7 +59,7 @@
   }
 
   /* ---------- light / dark theme ---------- */
-  var THEME_COLORS = { light: "#173059", dark: "#0B1324" };
+  var THEME_COLORS = { light: "#141A6B", dark: "#0B0D2E" };
   function savedTheme() { try { var v = localStorage.getItem("theme"); return v === "dark" || v === "light" ? v : null; } catch (e) { return null; } }
   function systemTheme() { return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
   function currentTheme() { return html.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
@@ -130,7 +130,7 @@
     var url;
     if (html.hasAttribute("data-prerendered")) {
       // /ar/ -> /en/, / -> /es/ ... (works in a sub-folder too)
-      var base = location.pathname.replace(/(?:(?:ar|en|es)\/)?(?:index\.html)?$/, "");
+      var base = location.pathname.replace(/(?:(?:ar|en|es|de|nl|it)\/)?(?:index\.html)?$/, "");
       url = base + (lang === DEFAULT_LANG ? "" : lang + "/") + location.hash;
     } else {
       var p = new URLSearchParams(location.search);
@@ -144,6 +144,7 @@
   function setLang(lang, opts) {
     opts = opts || {};
     var state = readForm();
+    var wasOpen = $("#quote") && !$("#quote").classList.contains("is-compact");
     var alreadyRendered = opts.initial && html.hasAttribute("data-prerendered") && html.lang === lang && app.children.length;
     currentLang = lang;
     if (!alreadyRendered) app.innerHTML = R.renderPage(lang);
@@ -155,11 +156,11 @@
     if (md) md.setAttribute("content", t("meta.description"));
 
     writeForm(state);
+    if (wasOpen) expandQuote();
     afterRender();
     applyFilter(currentFilter, false);
     updateFilterArrows();
     updateCarousel();
-    setupReveal(!opts.initial);
     onScroll();
 
     if (!opts.initial) {
@@ -180,6 +181,7 @@
     updateVehicleHint();
     if (currentDest) selectDest(currentDest);
     applyTheme(currentTheme(), false);
+    document.dispatchEvent(new Event("mo:render"));   // js/road.js draws its scenes
   }
 
   /* ---------- Google Maps ---------- */
@@ -371,31 +373,12 @@
   }
 
   /* ---------- scroll effects ---------- */
-  var revealObserver = null;
-  function setupReveal(showAll) {
-    var els = app.querySelectorAll(".reveal");
-    if (revealObserver) revealObserver.disconnect();
-    if (showAll || !("IntersectionObserver" in window)) {
-      els.forEach(function (el) { el.classList.add("is-in"); });
-      return;
-    }
-    revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-in"); revealObserver.unobserve(en.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    els.forEach(function (el) { revealObserver.observe(el); });
-  }
-
   var ticking = false;
-  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function onScroll() {
     ticking = false;
-    // depth: the hero photo scrolls slower than the page (skipped when motion is reduced)
-    var hero = !calm && $(".hero");
-    if (hero && window.scrollY <= hero.offsetHeight) hero.style.setProperty("--hero-y", Math.round(window.scrollY));
     var header = $(".site-header");
     if (header) header.classList.toggle("is-top", window.scrollY < 24);
+    html.classList.toggle("at-top", window.scrollY < window.innerHeight * 0.5);
     var bar = $(".mobile-bar");
     var quote = $("#quote");
     if (bar && quote) {
@@ -412,25 +395,6 @@
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
   window.addEventListener("resize", onScroll);
-
-  /* ---------- activity cards tilt toward the mouse (computers only, not when motion is reduced) ---------- */
-  if (!calm && window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    var tilted = null;
-    var untilt = function () { if (tilted) { tilted.classList.remove("is-tilting"); tilted = null; } };
-    document.addEventListener("pointermove", function (ev) {
-      var card = ev.target.closest && ev.target.closest(".activity-card");
-      if (card !== tilted) untilt();
-      if (!card) return;
-      var r = card.getBoundingClientRect();
-      var x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
-      card.style.setProperty("--ry", ((x - .5) * 5).toFixed(2) + "deg");
-      card.style.setProperty("--rx", ((.5 - y) * 4).toFixed(2) + "deg");
-      card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
-      card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
-      card.classList.add("is-tilting"); tilted = card;
-    }, { passive: true });
-    document.addEventListener("pointerleave", untilt);
-  }
 
   /* ---------- activity filter ---------- */
   function applyFilter(f, announce) {
@@ -454,7 +418,6 @@
     cards.forEach(function (c) {
       var show = (f === "all" || c.getAttribute("data-cat") === f) && (currentDur === "all" || c.getAttribute("data-span") === currentDur);
       c.hidden = !show;
-      if (show && announce) c.classList.add("is-in");
       if (show) shown++;
     });
     var row = $("#acts-grid");
@@ -562,6 +525,19 @@
     if (text) { var more = $("#q-more"); if (more) more.open = true; }
   }
 
+  // The form starts short (service, from, to, date); this shows every field
+  function expandQuote() {
+    var card = $("#quote"), was = card && card.classList.contains("is-compact");
+    if (!was) return false;
+    card.classList.remove("is-compact");
+    var b = card.querySelector(".quote-more"); if (b) b.setAttribute("aria-expanded", "true");
+    return true;
+  }
+  function focusFirstEmpty() {
+    var el = ["#q-from", "#q-to", "#q-date", "#q-name"].map($).filter(function (x) { return x && !x.value; })[0];
+    (el || $("#q-from")).focus({ preventScroll: true });
+  }
+
   function openQuote(service, activityName, vehicle) {
     var f = $("#quote-form");
     if (!f) return;
@@ -579,10 +555,10 @@
     syncRoute();
     updateEstimate();
     clearStatus();
+    expandQuote();
     var card = $("#quote");
     card.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    var firstEmpty = ["#q-from", "#q-to", "#q-date", "#q-name"].map($).filter(function (el) { return el && !el.value; })[0];
-    (firstEmpty || $("#q-from")).focus({ preventScroll: true });
+    focusFirstEmpty();
   }
 
   function setError(input, msg) {
@@ -691,6 +667,7 @@
   }
 
   function submitQuote(mode) {
+    if (expandQuote()) { focusFirstEmpty(); return; }   // Enter pressed in the short form
     var bad = validate(mode);
     if (bad) {
       setStatus("error", t("form.errSummary"));
@@ -823,6 +800,7 @@
       $("#q-veh").focus();
       return;
     }
+    if (el.matches(".quote-more")) { expandQuote(); $("#quote").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); focusFirstEmpty(); track("quote-start-form"); return; }
     if (el.hasAttribute("data-quote")) {
       ev.preventDefault();
       openQuote(el.getAttribute("data-quote"), el.getAttribute("data-activity"), el.getAttribute("data-vehicle"));

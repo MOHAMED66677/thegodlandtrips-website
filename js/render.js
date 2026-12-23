@@ -161,7 +161,7 @@
 
   // Address field with suggestions (combobox pattern)
   function acField(lang, id, name, labelKey, phKey, ic) {
-    return '<div class="field">' +
+    return '<div class="field keep f-' + name + '">' +
       '<label for="' + id + '">' + e(lang, labelKey) + "</label>" +
       '<div class="input-wrap">' + icon(ic, "input-icon") +
       '<input id="' + id + '" name="' + name + '" type="text" required autocomplete="off" spellcheck="false" placeholder="' + e(lang, phKey) + '"' +
@@ -174,11 +174,11 @@
 
   function quoteForm(lang) {
     var services = ["transfer", "disposal", "activity"];
-    return '<div class="quote-card" id="quote">' +
+    return '<div class="quote-card is-compact" id="quote">' +
       '<div class="quote-head"><h2 id="quote-title">' + e(lang, "form.title") + "</h2>" +
       '<p class="hint">' + e(lang, "form.hint") + "</p></div>" +
       '<form id="quote-form" class="form-grid" novalidate aria-labelledby="quote-title">' +
-        '<fieldset class="service-choice"><legend>' + e(lang, "form.service") + "</legend>" +
+        '<fieldset class="service-choice keep"><legend>' + e(lang, "form.service") + "</legend>" +
           '<div class="segmented">' + services.map(function (s, i) {
             return '<input type="radio" name="service" id="svc-' + s + '" value="' + s + '"' + (i === 0 ? " checked" : "") + '>' +
               '<label for="svc-' + s + '">' + icon(SVC_ICON[s]) + "<span>" + e(lang, "svc." + s) + "</span></label>";
@@ -186,20 +186,22 @@
         acField(lang, "q-from", "from", "form.from", "form.fromPh", "pin") +
         acField(lang, "q-to", "to", "form.to", "form.toPh", "flag") +
         '<datalist id="acts-list">' + ACTIVITIES.map(function (a) { return '<option value="' + e(lang, "act." + a.id + ".name") + '">'; }).join("") + "</datalist>" +
-        field(lang, "q-date", "date", "form.date", 'type="date" required', "half") +
-        field(lang, "q-time", "time", "form.time", 'type="time" step="300"', "half") +
+        field(lang, "q-date", "date", "form.date", 'type="date" required', "half keep f-date") +
+        field(lang, "q-time", "time", "form.time", 'type="time" step="300"', "half f-time") +
+        // short version of the form: this button opens the other fields (js/app.js)
+        '<button type="button" class="btn btn-action quote-more keep" aria-expanded="false" aria-controls="quote-form">' + e(lang, "hero.ctaQuote") + "</button>" +
         // flight number: only shown for airport transfers
-        '<div class="field" id="q-flight-field">' +
+        '<div class="field f-flight" id="q-flight-field">' +
           '<label for="q-flight">' + e(lang, "form.flight") + "</label>" +
           '<div class="input-wrap">' + icon("plane", "input-icon") +
           '<input id="q-flight" name="flight" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="10" placeholder="' + e(lang, "form.flightPh") + '" aria-describedby="q-flight-hint q-flight-err"></div>' +
           '<small class="field-hint" id="q-flight-hint">' + e(lang, "form.flightHint") + "</small>" +
           '<span class="field-error" id="q-flight-err" aria-live="polite"></span></div>' +
-        field(lang, "q-pax", "passengers", "form.passengers", 'type="number" inputmode="numeric" min="1" max="60" value="2" required', "", "users") +
+        field(lang, "q-pax", "passengers", "form.passengers", 'type="number" inputmode="numeric" min="1" max="60" value="2" required', "f-pax", "users") +
         // return ride
-        '<div class="field check-field"><label class="check" for="q-return"><input type="checkbox" id="q-return" name="returnTrip" value="yes" aria-controls="q-return-fields">' +
+        '<div class="field check-field f-return"><label class="check" for="q-return"><input type="checkbox" id="q-return" name="returnTrip" value="yes" aria-controls="q-return-fields">' +
           "<span>" + e(lang, "form.return") + "</span></label></div>" +
-        '<div class="field sub-grid" id="q-return-fields" hidden>' +
+        '<div class="field sub-grid f-returns" id="q-return-fields" hidden>' +
           field(lang, "q-rdate", "returnDate", "form.returnDate", 'type="date"', "half") +
           field(lang, "q-rtime", "returnTime", "form.returnTime", 'type="time" step="300"', "half") +
         "</div>" +
@@ -217,8 +219,8 @@
           '<p class="veh-hint" id="q-veh-hint" aria-live="polite" hidden><span></span> <button type="button" class="link-cta" id="q-veh-switch"></button></p>' +
           "</div>" : "") +
         "</div></details>" +
-        field(lang, "q-name", "name", "form.name", 'type="text" required autocomplete="name" placeholder="' + e(lang, "form.namePh") + '"', "half") +
-        '<div class="field half">' +
+        field(lang, "q-name", "name", "form.name", 'type="text" required autocomplete="name" placeholder="' + e(lang, "form.namePh") + '"', "half f-name") +
+        '<div class="field half f-contact">' +
           '<label for="q-contact">' + e(lang, "form.contact") + "</label>" +
           '<div class="input-wrap"><input id="q-contact" name="contact" type="text" autocomplete="email" dir="ltr" placeholder="' + e(lang, "form.contactPh") + '" aria-describedby="' + (SITE.email || SITE.formEndpoint ? "q-contact-hint " : "") + 'q-contact-err"></div>' +
           (SITE.email || SITE.formEndpoint ? '<small class="field-hint" id="q-contact-hint">' + e(lang, "form.contactHint") + "</small>" : "") +
@@ -270,7 +272,7 @@
     var meta = [r.country ? intlName(lang, "region", String(r.country).toUpperCase()) : "", reviewDate(lang, r.date)].filter(Boolean).join(" · ");
     var other = r.lang && r.lang !== lang;
     var act = r.activity && opts.showActivity !== false && ACTIVITIES.some(function (a) { return a.id === r.activity; });
-    return '<figure class="review-card' + (opts.reveal === false ? "" : " reveal") + '" style="--d:' + Math.min(i, 3) * 80 + 'ms">' +
+    return '<figure class="review-card' + (opts.reveal === false ? "" : "") + '">' +
       '<div class="review-top">' + stars(lang, r.rating) + (r.source ? '<span class="review-src">' + esc(r.source) + "</span>" : "") + "</div>" +
       "<blockquote" + (r.lang ? ' lang="' + esc(r.lang) + '" dir="' + (RTL_LANGS.indexOf(r.lang) !== -1 ? "rtl" : "auto") + '"' : "") + "><p>" + esc(r.text) + "</p></blockquote>" +
       (other ? '<p class="review-lang">' + e(lang, "reviews.written", { lang: intlName(lang, "language", r.lang) }) + "</p>" : "") +
@@ -285,13 +287,13 @@
     var st = reviewStats();
     // no reviews yet: invite travellers to send one (never invented reviews)
     if (!st) return '<section class="section" id="reviews" aria-labelledby="reviews-title"><div class="container rev-invite">' +
-      '<div class="section-head reveal center"><h2 id="reviews-title">' + e(lang, "rev.homeTitle") + "</h2><p>" + e(lang, "rev.homeLead") + "</p></div>" +
-      liveReviews(lang, "all") + '<div class="rev-card reveal">' + reviewForm(lang, SITE.agencyName, "agency") + "</div></div></section>";
+      '<div class="section-head center"><h2 id="reviews-title">' + e(lang, "rev.homeTitle") + "</h2><p>" + e(lang, "rev.homeLead") + "</p></div>" +
+      liveReviews(lang, "all") + '<div class="rev-card">' + reviewForm(lang, SITE.agencyName, "agency") + "</div></div></section>";
     return '<section class="section" id="reviews" aria-labelledby="reviews-title"><div class="container">' +
       sectionHead(lang, "reviews-title", "reviews.title", "reviews.lead", "reviews.kicker", "center") +
-      '<div class="review-summary reveal">' + stars(lang, st.avg) + "<strong>" + reviewSummary(lang, st) + "</strong></div>" +
+      '<div class="review-summary">' + stars(lang, st.avg) + "<strong>" + reviewSummary(lang, st) + "</strong></div>" +
       '<div class="review-grid">' + REVIEWS.slice(0, 6).map(function (r, i) { return reviewCard(lang, r, i); }).join("") + "</div>" +
-      ((SITE.googleReviewUrl || SITE.googleBusinessUrl) ? '<div class="review-ctas reveal">' +
+      ((SITE.googleReviewUrl || SITE.googleBusinessUrl) ? '<div class="review-ctas">' +
         (SITE.googleReviewUrl ? '<a class="btn btn-action" href="' + esc(SITE.googleReviewUrl) + '" target="_blank" rel="noopener">' + icon("star") + e(lang, "reviews.leave") + "</a>" : "") +
         (SITE.googleBusinessUrl ? '<a class="btn btn-quiet" href="' + esc(SITE.googleBusinessUrl) + '" target="_blank" rel="noopener">' + e(lang, "reviews.seeAll") + "</a>" : "") +
       "</div>" : "") +
@@ -306,20 +308,49 @@
 
   function hero(lang) {
     return '<section class="hero" id="top">' +
-      '<div class="hero-media">' + img(IMAGES.hero, { eager: true, sizes: "100vw", widths: [800, 1200, 1600, 2000], w: 2000, h: 1333 }) + "</div>" +
+      '<canvas class="hero-scene" aria-hidden="true"></canvas>' +
       '<div class="container hero-grid">' +
         '<div class="hero-copy">' +
           "<h1>" + e(lang, "hero.title") + "</h1>" +
-          '<p class="lead">' + e(lang, "hero.lead") + "</p>" +
-          '<div class="hero-ctas">' +
-            '<a class="btn btn-action btn-lg" href="#quote" data-quote="transfer">' + e(lang, "hero.ctaQuote") + "</a>" +
-            '<a class="btn btn-glass btn-lg" href="#activities">' + e(lang, "hero.ctaActivities") + icon("arrow", "flip-rtl") + "</a>" +
-          "</div>" + heroRating(lang) +
+          '<p class="lead">' + e(lang, "hero.lead") + "</p>" + heroRating(lang) +
         "</div>" +
         quoteForm(lang) +
       "</div>" +
     "</section>" +
     promiseStrip(lang);
+  }
+
+  /* "From the ocean to the dunes": five stops, drawn by js/road.js.
+     Heights in metres; km = approximate distance by road from Marrakech. */
+  var ROAD = [
+    { id: "essaouira", name: "act.essaouira.name", desc: "act.essaouira.desc", km: 190, alt: 0 },
+    { id: "medina", name: "road.marrakech", desc: "act.medina.desc", km: 0, alt: 466 },
+    { name: "road.tichkaName", desc: "road.tichka", km: 100, alt: 2260 },
+    { id: "aitbenhaddou", name: "road.abh", desc: "act.aitbenhaddou.desc", km: 185, alt: 1300 },
+    { id: "merzouga", name: "road.merzouga", desc: "act.merzouga.desc", km: 550, alt: 700 }
+  ];
+  function road(lang) {
+    var num = function (n) { return n >= 1000 ? Math.floor(n / 1000) + "\u202f" + String(n % 1000).padStart(3, "0") : String(n); };
+    var y = function (alt) { return Math.round(74 - alt / 2260 * 62); };
+    var name = function (s) { return e(lang, s.name); };
+    var d = "M100 " + y(ROAD[0].alt);
+    for (var i = 1; i < ROAD.length; i++) d += " C" + (i * 200 + 5) + " " + y(ROAD[i - 1].alt) + " " + (i * 200 - 5) + " " + y(ROAD[i].alt) + " " + (i * 200 + 100) + " " + y(ROAD[i].alt);
+    return '<section class="road" id="road" aria-labelledby="road-title">' +
+      '<div class="container">' + sectionHead(lang, "road-title", "road.title", "road.lead") + "</div>" +
+      '<div class="road-track"><div class="road-view">' +
+        '<div class="road-scene"><canvas aria-hidden="true"></canvas>' +
+        '<ol class="road-stops">' + ROAD.map(function (s) {
+          var a = s.id && ACTIVITIES.filter(function (x) { return x.id === s.id; })[0];
+          return '<li class="road-stop"><h3>' + name(s) + "</h3>" +
+            '<p class="road-facts"><span class="borne"><b>' + s.km + "</b> " + e(lang, "unit.km") + "</span><span>" + (s.km ? e(lang, "map.from") : e(lang, "map.center")) + "<br>" + e(lang, "road.alt", { n: num(s.alt) }) + "</span></p>" +
+            '<p class="road-desc">' + e(lang, s.desc) + "</p>" +
+            (a ? '<a class="btn btn-light" href="activity/' + esc(a.slug) + '.html">' + e(lang, "act.details") + '<span class="visually-hidden">' + (lang === "fr" ? " : " : ": ") + e(lang, "act." + a.id + ".name") + "</span>" + icon("arrow", "flip-rtl") + "</a>" : "") +
+          "</li>";
+        }).join("") + "</ol></div>" +
+        '<div class="road-nav"><svg viewBox="0 0 1000 84" preserveAspectRatio="none" aria-hidden="true"><path class="road-fill" d="' + d + ' V84 H100 Z"/><path class="road-line" d="' + d + '"/></svg><span class="road-dot" aria-hidden="true"></span>' +
+          '<ol aria-label="' + e(lang, "map.listLabel") + '">' + ROAD.map(function (s) { return '<li><button type="button"><strong>' + name(s) + '</strong><small><bdi>' + num(s.alt) + " m</bdi></small></button></li>"; }).join("") + "</ol></div>" +
+      "</div></div>" +
+    "</section>";
   }
 
   // "Our promises" strip under the hero (each promise can be switched off in site.js)
@@ -342,7 +373,7 @@
   }
 
   function sectionHead(lang, id, titleKey, leadKey, eyebrowKey, cls) {
-    return '<div class="section-head reveal' + (cls ? " " + cls : "") + '">' +
+    return '<div class="section-head' + (cls ? " " + cls : "") + '">' +
       '<h2 id="' + id + '">' + e(lang, titleKey) + "</h2>" +
       (leadKey ? "<p>" + e(lang, leadKey) + "</p>" : "") + "</div>";
   }
@@ -355,12 +386,11 @@
     ];
     return '<section class="section" id="services" aria-labelledby="services-title"><div class="container">' +
       sectionHead(lang, "services-title", "services.title", "services.lead", "nav.services") +
-      '<div class="service-grid">' + items.map(function (it, i) {
+      '<div class="service-rows">' + items.map(function (it) {
         var p = "services." + it.key;
-        return '<article class="service-card reveal" style="--d:' + i * 90 + 'ms">' +
-          '<div class="service-media">' + img(it.image) + '<span class="service-icon">' + icon(it.icon) + "</span></div>" +
+        return '<article class="service-row">' +
+          "<h3>" + e(lang, p + ".title") + "</h3>" +
           '<div class="service-body">' +
-            "<h3>" + e(lang, p + ".title") + "</h3>" +
             (SITE.showPrices && SITE.prices && SITE.prices[it.key] ? '<p class="price service-price">' + e(lang, "acts.from") + " <strong>" + esc(SITE.prices[it.key]) + " " + esc(SITE.currency) + "</strong></p>" : "") +
             "<p>" + e(lang, p + ".desc") + "</p>" +
             "<ul>" + [1, 2, 3].map(function (n) { return "<li>" + icon("check") + "<span>" + e(lang, p + ".b" + n) + "</span></li>"; }).join("") + "</ul>" +
@@ -368,20 +398,34 @@
               ? '<a class="link-cta" href="#activities">' + e(lang, "services.seeActs") + icon("arrow", "flip-rtl") + "</a>"
               : '<a class="link-cta" href="#quote" data-quote="' + it.service + '">' + e(lang, "services.cta") + icon("arrow", "flip-rtl") + "</a>") +
           "</div>" +
+          '<div class="service-media">' + img(it.image, { sizes: "(min-width: 900px) 420px, 92vw" }) + "</div>" +
         "</article>";
       }).join("") + "</div>" +
       vehicles(lang) +
     "</div></section>";
   }
 
+  // Flat drawings of the vehicles, in the same style as the van on the road
+  function vehicleArt(kind) {
+    var B = { sedan: "M10 62 Q10 46 24 43 L62 39 Q78 20 98 20 H136 Q152 20 170 39 L200 44 Q212 47 212 62 V70 H10 Z",
+      van: "M12 70 V24 Q12 10 26 10 H146 Q158 10 166 20 L184 42 L202 47 Q212 50 212 62 V70 Z",
+      suv: "M12 70 V44 Q12 34 22 32 L40 14 Q43 10 50 10 H134 Q142 10 148 16 L168 36 L200 41 Q212 44 212 56 V70 Z" }[kind];
+    var G = { sedan: ["M72 39 Q84 26 98 26 H108 V39 Z", "M114 26 H134 Q146 26 160 39 H114 Z"], van: ["M22 18 H66 V40 H22 Z", "M72 18 H112 V40 H72 Z", "M118 18 H144 Q153 18 160 27 L170 40 H118 Z"],
+      suv: ["M48 34 L56 18 H82 V34 Z", "M88 18 H112 V34 H88 Z", "M118 18 H132 Q138 18 142 22 L154 34 H118 Z"] }[kind] || [];
+    var r = kind === "suv" ? 17 : 14;
+    return '<svg class="veh-art" viewBox="0 0 224 92" aria-hidden="true"><path class="va-body" d="' + B + '"/>' + G.map(function (g) { return '<path class="va-glass" d="' + g + '"/>'; }).join("") +
+      (kind === "suv" ? '<path class="va-dark" d="M50 4 H132 V8 H50 Z"/>' : "") + '<path class="va-stripe" d="M' + (kind === "sedan" ? "12 54 H211" : "12 50 H" + (kind === "van" ? 206 : 211)) + ' v5 H12 Z"/><path class="va-dark" d="M6 68 H218 V74 H6 Z"/>' +
+      [54, 168].map(function (x) { return '<circle class="va-dark" cx="' + x + '" cy="74" r="' + r + '"/><circle class="va-hub" cx="' + x + '" cy="74" r="' + (r - 7) + '"/>'; }).join("") + "</svg>";
+  }
+
   function vehicles(lang) {
     if (!VEHICLES.length) return "";
     return '<div class="vehicles" id="vehicles">' +
-      '<div class="section-head reveal vehicles-head"><h3 class="h2-like">' + e(lang, "vehicles.title") + "</h3><p>" + e(lang, "vehicles.lead") + "</p></div>" +
+      '<div class="section-head vehicles-head"><h3 class="h2-like">' + e(lang, "vehicles.title") + "</h3><p>" + e(lang, "vehicles.lead") + "</p></div>" +
       '<div class="vehicle-grid">' + VEHICLES.map(function (v, i) {
-        return '<article class="vehicle-card reveal" style="--d:' + i * 90 + 'ms">' +
+        return '<article class="vehicle-card">' +
           (v.image ? '<div class="vehicle-media">' + img(v.image, { sizes: "(min-width: 1200px) 380px, (min-width: 900px) 31vw, 92vw" }) + "</div>"
-                   : '<div class="vehicle-art" aria-hidden="true">' + icon(v.icon, "vehicle-icon") + "</div>") +
+                   : '<div class="vehicle-art">' + vehicleArt(v.icon) + "</div>") +
           '<div class="vehicle-body"><h4>' + e(lang, "veh." + v.id + ".name") + "</h4><p>" + e(lang, "veh." + v.id + ".desc") + "</p>" +
             '<ul class="vehicle-specs">' +
               "<li>" + icon("users") + e(lang, "veh.seats", { n: v.seats }) + "</li>" +
@@ -446,12 +490,24 @@
       "</div></article>";
   }
 
+  // The first posters show a bit of every family; the order inside a family is the one of site.js
+  function mixed() {
+    var turn = ["excursions", "heritage", "excursions", "land", "excursions", "air", "museums", "land", "sea"], left = {}, out = [], i = 0;
+    ACTIVITIES.forEach(function (a) { (left[a.category] = left[a.category] || []).push(a); });
+    while (out.length < ACTIVITIES.length) {
+      var c = turn[i++ % turn.length], a = left[c] && left[c].shift();
+      if (a) out.push(a);
+      else if (i > 2000) return ACTIVITIES;      // a family missing from "turn": keep the original order
+    }
+    return out;
+  }
+
   function activities(lang) {
     var filters = ["all"].concat(CATEGORIES);
     return '<section class="section section-band" id="activities" aria-labelledby="acts-title"><div class="container">' +
       '<div class="acts-head">' +
         sectionHead(lang, "acts-title", "acts.title", "acts.lead", "nav.activities") +
-        '<div class="filters-wrap reveal">' +
+        '<div class="filters-wrap">' +
         '<button type="button" class="fil-btn fil-prev" data-fdir="-1" tabindex="-1" aria-label="' + e(lang, "acts.filtersPrev") + '">' + icon("arrow") + "</button>" +
         '<div class="filters" role="group" aria-label="' + e(lang, "acts.filterLabel") + '">' + filters.map(function (f) {
           var n = f === "all" ? ACTIVITIES.length : ACTIVITIES.filter(function (a) { return a.category === f; }).length;
@@ -461,7 +517,7 @@
         '<button type="button" class="fil-btn fil-next" data-fdir="1" tabindex="-1" aria-label="' + e(lang, "acts.filtersNext") + '">' + icon("arrow") + "</button>" +
         "</div>" +
       "</div>" +
-      '<div class="acts-tools reveal">' +
+      '<div class="acts-tools">' +
         '<button type="button" class="search-bar" data-search-open>' + SEARCH_SVG + '<span>' + e(lang, "search.placeholder") + "</span></button>" +
         '<div class="dur-tabs" role="group" aria-label="' + e(lang, "acts.durLabel") + '">' + [["all", "durAll", null], ["day", "durDay", "clock"], ["multi", "durMulti", "calendar"]].map(function (d) {
           var n = d[0] === "all" ? ACTIVITIES.length : ACTIVITIES.filter(function (a) { return spanOf(a) === d[0]; }).length;
@@ -471,9 +527,9 @@
       "</div>" +
       '<p class="visually-hidden" aria-live="polite" id="acts-count"></p>' +
       // one horizontal row you can scroll (arrows on wide screens, swipe on phones)
-      '<div class="acts-carousel reveal">' +
+      '<div class="acts-carousel">' +
         '<div class="activity-grid acts-row" id="acts-grid" role="region" tabindex="0" aria-label="' + e(lang, "acts.title") + '">' +
-          ACTIVITIES.map(function (a, i) { return activityCard(lang, a, i); }).join("") + "</div>" +
+          mixed().map(function (a, i) { return activityCard(lang, a, i); }).join("") + "</div>" +
         '<button type="button" class="car-btn car-prev" data-dir="-1" aria-controls="acts-grid" aria-label="' + e(lang, "acts.prev") + '">' + icon("arrow") + "</button>" +
         '<button type="button" class="car-btn car-next" data-dir="1" aria-controls="acts-grid" aria-label="' + e(lang, "acts.next") + '">' + icon("arrow") + "</button>" +
       "</div>" +
@@ -486,13 +542,13 @@
     return '<section class="section" id="map" aria-labelledby="map-title"><div class="container">' +
       sectionHead(lang, "map-title", "map.title", "map.lead", "map.kicker") +
       '<div class="map-layout">' +
-        '<div class="map-frame reveal">' +
+        '<div class="map-frame">' +
           '<iframe id="map-iframe" title="' + e(lang, "map.iframeTitle", { name: destName(lang, d0) }) + '" src="' + esc(mapsEmbed(d0, lang)) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' +
         "</div>" +
-        '<div class="map-side reveal">' +
+        '<div class="map-side">' +
           '<ul class="dest-list" aria-label="' + e(lang, "map.listLabel") + '">' + DESTINATIONS.map(function (d, i) {
             return '<li><button type="button" class="dest" data-dest="' + esc(d.id) + '" aria-pressed="' + (i === 0) + '">' +
-              '<span class="dest-icon">' + icon(d.id === "airport" ? "plane" : "pin") + "</span>" +
+              '<span class="borne dest-icon"><b>' + d.km + "</b> " + e(lang, "unit.km") + "</span>" +
               '<span class="dest-text"><strong>' + esc(destName(lang, d)) + "</strong><small>" + esc(destMeta(lang, d)) + "</small></span>" +
               icon("arrow", "dest-arrow flip-rtl") + "</button></li>";
           }).join("") + "</ul>" +
@@ -505,12 +561,12 @@
   function why(lang) {
     var items = [["punctual", "clock"], ["drivers", "users"], ["support", "headset"]];
     return '<section class="section section-band" id="why" aria-labelledby="why-title"><div class="container why-layout">' +
-      '<div class="why-media reveal">' + img(IMAGES.why, { sizes: "(min-width: 1200px) 540px, (min-width: 960px) 45vw, 92vw", widths: [480, 800, 1200, 1600], w: 1200, h: 1500 }) +
+      '<div class="why-media">' + img(IMAGES.why, { sizes: "(min-width: 1200px) 540px, (min-width: 960px) 45vw, 92vw", widths: [480, 800, 1200, 1600], w: 1200, h: 1500 }) +
         '<span class="why-badge">' + icon("compass") + e(lang, "why.badge") + "</span></div>" +
       '<div class="why-content">' +
         sectionHead(lang, "why-title", "why.title", "why.lead", "nav.why") +
         '<ul class="why-list">' + items.map(function (it, i) {
-          return '<li class="reveal" style="--d:' + i * 90 + 'ms"><span class="icon-tile">' + icon(it[1]) + "</span>" +
+          return '<li >' + icon(it[1]) +
             "<div><h3>" + e(lang, "why." + it[0] + ".title") + "</h3><p>" + e(lang, "why." + it[0] + ".desc") + "</p></div></li>";
         }).join("") + "</ul>" +
       "</div>" +
@@ -518,11 +574,10 @@
   }
 
   function how(lang) {
-    var ic = ["mail", "check", "car"];
     return '<section class="section" id="how" aria-labelledby="how-title"><div class="container">' +
       sectionHead(lang, "how-title", "how.title", "how.lead", null, "center") +
       '<ol class="steps">' + [1, 2, 3].map(function (n) {
-        return '<li class="reveal" style="--d:' + (n - 1) * 110 + 'ms"><span class="step-num">' + icon(ic[n - 1]) + '<b>' + n + "</b></span>" +
+        return '<li ><span class="borne step-num"><b>' + n + "</b></span>" +
           "<h3>" + e(lang, "how.s" + n + ".title") + "</h3><p>" + e(lang, "how.s" + n + ".desc") + "</p></li>";
       }).join("") + "</ol>" +
     "</div></section>";
@@ -541,7 +596,7 @@
     return '<section class="section section-band" id="faq" aria-labelledby="faq-title"><div class="container faq-layout">' +
       sectionHead(lang, "faq-title", "faq.title", "faq.lead", "faq.kicker") +
       '<div class="faq-list">' + items.map(function (i) {
-        return '<details class="faq-item reveal" style="--d:' + Math.min(i - 1, 4) * 60 + 'ms"' + (i === 1 ? " open" : "") + ">" +
+        return '<details class="faq-item"' + (i === 1 ? " open" : "") + ">" +
           "<summary><span>" + e(lang, "faq.q" + i) + "</span>" + icon("plus", "faq-icon") + "</summary>" +
           '<div class="faq-answer"><p>' + e(lang, "faq.a" + i) + "</p></div></details>";
       }).join("") + "</div>" +
@@ -552,14 +607,14 @@
     return '<section class="section contact" id="contact" aria-labelledby="contact-title">' +
       '<div class="contact-media">' + img(IMAGES.contact, { sizes: "100vw", widths: [800, 1200, 1600, 2000], w: 2000, h: 1333 }) + "</div>" +
       '<div class="container contact-inner">' +
-        '<div class="section-head reveal center">' +
+        '<div class="section-head center">' +
           '<h2 id="contact-title">' + e(lang, "contact.title") + "</h2><p>" + e(lang, "contact.lead") + "</p>" +
           '<div class="contact-ctas">' +
             '<a class="btn btn-action btn-lg" href="#quote" data-quote="transfer">' + e(lang, "hero.ctaQuote") + "</a>" +
             '<a class="btn btn-glass btn-lg" href="' + esc(waLink()) + '" target="_blank" rel="noopener">' + icon("whatsapp") + e(lang, "contact.whatsapp") + "</a>" +
           "</div>" +
         "</div>" +
-        '<div class="contact-grid reveal">' +
+        '<div class="contact-grid">' +
           '<a class="contact-item" href="' + esc(waLink()) + '" target="_blank" rel="noopener">' + icon("whatsapp") +
             "<span><small>" + e(lang, "contact.whatsapp") + '</small><strong dir="ltr">' + esc(SITE.whatsappDisplay) + "</strong></span></a>" +
           (SITE.email ? '<a class="contact-item" href="mailto:' + esc(SITE.email) + '">' + icon("mail") +
@@ -580,14 +635,14 @@
     if (!GUIDE_CARDS || !GUIDE_CARDS.list[lang] || !GUIDE_CARDS.list[lang].length) return "";
     var ui = GUIDE_CARDS.ui[lang];
     return '<section class="section guides-home" id="guides" aria-labelledby="guides-title"><div class="container">' +
-      '<div class="section-head reveal"><h2 id="guides-title">' + esc(ui.home) + "</h2><p>" + esc(ui.homeLead) + "</p></div>" +
+      '<div class="section-head"><h2 id="guides-title">' + esc(ui.home) + "</h2><p>" + esc(ui.homeLead) + "</p></div>" +
       '<div class="guide-grid">' + GUIDE_CARDS.list[lang].slice(0, 3).map(function (g, i) {
-        return '<article class="guide-card reveal" style="--d:' + i * 80 + 'ms">' +
+        return '<article class="guide-card">' +
           '<a class="guide-media" href="guides/' + esc(g.slug) + '.html" tabindex="-1" aria-hidden="true">' + img(g.image, { sizes: "(min-width: 1200px) 380px, (min-width: 960px) 31vw, 92vw" }) + "</a>" +
           '<div class="guide-body"><h3><a href="guides/' + esc(g.slug) + '.html">' + esc(g.t) + "</a></h3><p>" + esc(g.d) + "</p>" +
           '<a class="map-link" href="guides/' + esc(g.slug) + '.html">' + icon("arrow", "flip-rtl") + esc(ui.read) + "</a></div></article>";
       }).join("") + "</div>" +
-      '<p class="guides-all reveal"><a class="btn btn-quiet" href="guides/">' + esc(ui.all) + icon("arrow", "flip-rtl") + "</a></p>" +
+      '<p class="guides-all"><a class="btn btn-quiet" href="guides/">' + esc(ui.all) + icon("arrow", "flip-rtl") + "</a></p>" +
     "</div></section>";
   }
 
@@ -620,7 +675,7 @@
 
   function renderPage(lang) {
     return header(lang) +
-      '<main id="main">' + hero(lang) + services(lang) + activities(lang) + mapSection(lang) + why(lang) + reviews(lang) + how(lang) + guidesTeaser(lang) + faq(lang) + contact(lang) + "</main>" +
+      '<main id="main">' + hero(lang) + services(lang) + activities(lang) + road(lang) + mapSection(lang) + why(lang) + reviews(lang) + how(lang) + guidesTeaser(lang) + faq(lang) + contact(lang) + "</main>" +
       footer(lang);
   }
 
