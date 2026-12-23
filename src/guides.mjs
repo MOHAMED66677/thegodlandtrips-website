@@ -1,4 +1,4 @@
-// Travel guides: the list (guides/index.html) and one article per guide. Texts come from ../content/guides.js.
+// Travel guides: the list (guides/index.html) and one article per guide. Texts come from content/guides.js.
 import { ACTIVITIES, GUIDES, GUIDE_UI, IMAGES, SITE, esc, icon, page, photo } from "./lib.mjs";
 
 const DATE = "2026-11-22";   // last time the articles were revised

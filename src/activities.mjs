@@ -1,5 +1,6 @@
 // The list of activities and one page per activity.
 import { existsSync } from "node:fs";
+import { reviews } from "./reviews.mjs";
 import { HERE, SITE, ACTIVITIES, CATEGORIES, DESTINATIONS, ITINERARIES, I18N, LANGS, esc, photo, icon, page, waLink } from "./lib.mjs";
 // The booking form is written in forms.mjs.
 const { bookingForm } = existsSync(HERE + "src/forms.mjs") ? await import("./forms.mjs") : { bookingForm: () => "" };
@@ -105,6 +106,7 @@ ${era ? `
 
 <section class="wrap section asks"><h2>${e("faq.title")}</h2><div>${ask.map((n) => `<details><summary>${e(`faq.q${n}`)}</summary><p>${e(`faq.a${n}`)}</p></details>`).join("")}</div></section>
 
+${reviews(c, a)}
 <section class="wrap more"><div class="more-head"><h2>${e("page.others")}</h2><a class="go" href="${c.link("activities.html")}"><span>${e("acts.allLink")}</span>${icon("arrow", 22)}</a></div>
 <ul class="grid">${next.map((x) => card(c, x, "", "", "(min-width: 900px) 31vw, 94vw")).join("")}</ul></section>`;
 

@@ -1,9 +1,10 @@
 // Home page. Each section fills the screen and says one thing.
-import { ACTIVITIES, CATEGORIES, GUIDES, GUIDE_UI, IMAGES, REVIEWS, SITE, VEHICLES, HERE, esc, icon, page, photo } from "./lib.mjs";
+import { ACTIVITIES, CATEGORIES, GUIDES, GUIDE_UI, IMAGES, SITE, VEHICLES, HERE, esc, icon, page, photo } from "./lib.mjs";
 import { existsSync } from "node:fs";
+import { reviews } from "./reviews.mjs";
 const { quoteForm } = existsSync(HERE + "src/forms.mjs") ? await import("./forms.mjs") : { quoteForm: () => '<div id="quote" style="background:#fff;height:140px"></div>' };
 
-const HERO = "photo-1697723831958-63bbdbe09962", KOUTOUBIA = "photo-1597212618440-806262de4f6b", AIT = "photo-1737927427538-9f9b4ea4ab02";
+const { hero: HERO, transfer: KOUTOUBIA, why: AIT } = IMAGES;
 const SHOWN = ["merzouga", "agafay", "medina", "essaouira", "ouzoud", "balloon", "aitbenhaddou", "bahia", "majorelle", "atlas"];   // the row of activities
 const PROMISES = [["freeWaitingMinutes", "wait"], ["nameSign", "sign"], ["freeChildSeats", "seats"], ["freeCancellationHours", "cancel"]].filter(([k]) => SITE.promises[k]);
 // fine line drawings, one per promise
@@ -54,16 +55,16 @@ function render(c) {
 </section>
 
 <section class="cars" id="vehicles">
-  <div class="cars-photo">${photo(c, "photo-1678976769979-e5ad2c17d305", { sizes: "(min-width: 960px) 50vw, 100vw" })}</div>
+  <div class="cars-photo">${photo(c, IMAGES.disposal, { sizes: "(min-width: 960px) 50vw, 100vw" })}</div>
   <div class="cars-text"><h2>${lines("vehicles.short")}</h2><p class="lead">${e("vehicles.lead")}</p>
-    <ul>${VEHICLES.map((v) => `<li data-rise><h3>${e(`veh.${v.id}.name`)}</h3><p>${e(`veh.${v.id}.desc`)}</p><p class="cars-facts"><span>${e("veh.seats", { n: v.seats })}</span><span>${e("veh.bags", { n: v.bags })}</span></p>${go("#quote", "veh.choose", ` data-quote="transfer" data-vehicle="${v.id}"`)}</li>`).join("")}</ul></div>
+    <ul>${VEHICLES.map((v) => `<li data-rise>${v.image ? photo(c, v.image, { sizes: "(min-width: 960px) 40vw, 92vw", alt: t(`veh.${v.id}.name`) }) : ""}<h3>${e(`veh.${v.id}.name`)}</h3><p>${e(`veh.${v.id}.desc`)}</p><p class="cars-facts"><span>${e("veh.seats", { n: v.seats })}</span><span>${e("veh.bags", { n: v.bags })}</span></p>${go("#quote", "veh.choose", ` data-quote="transfer" data-vehicle="${v.id}"`)}</li>`).join("")}</ul></div>
 </section>
 
 <section class="how">
   ${photo(c, AIT, { alt: "Aït Ben Haddou" })}
   <div class="wrap how-in"><h2>${e("how.title")}</h2><ol>${[1, 2, 3].map((n) => `<li data-rise><h3>${e(`how.s${n}.title`)}</h3><p>${e(`how.s${n}.desc`)}</p></li>`).join("")}</ol></div>
 </section>
-${REVIEWS.length ? `<section class="says section"><div class="wrap"><h2>${e("reviews.title")}</h2><ul>${REVIEWS.slice(0, 6).map((r) => `<li><blockquote lang="${esc(r.lang)}">${esc(r.text)}</blockquote><p>${esc(r.name)} · ${r.rating}/5${r.source ? ` · ${esc(r.source)}` : ""}</p></li>`).join("")}</ul></div></section>` : ""}
+${reviews(c)}
 <section class="reads section wrap"><div class="reads-head"><h2>${esc(ui.home)}</h2>${`<a class="go" href="${c.link("guides/index.html")}"><span>${esc(ui.all)}</span>${icon("arrow", 22)}</a>`}</div>
   <ul>${GUIDES.slice(0, 3).map((g) => `<li data-rise><a href="${c.link(`guides/${g.slug}.html`)}">${photo(c, g.image, { sizes: "(min-width: 960px) 31vw, 92vw" })}<h3>${esc(g[c.lang].t)}</h3></a></li>`).join("")}</ul>
 </section>

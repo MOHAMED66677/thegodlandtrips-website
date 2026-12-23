@@ -22,7 +22,7 @@ const trap = '<div class="hush" aria-hidden="true"><label>Website<input type="te
 export function quoteForm(c) {
   const { e, t } = c;
   const data = { ...shared(c), sep: c.sep, geo: GEOCODER_URL,
-    text: { ...texts(c, ["msg.intro", "msg.return", "form.service", "form.from", "form.to", "form.date", "form.flight", "form.passengers", "form.bags", "form.kids", "form.vehicle", "form.name", "form.contact", "form.errRequired", "form.errDate", "form.errFlight", "form.errReturn", "form.errContact", "form.errSummary", "form.okWa", "ac.searching", "ac.none", "ac.attrib", "veh.hint", "veh.hintPax", "veh.hintMax", "veh.hintBtn"]) },
+    text: { ...texts(c, ["msg.intro", "msg.return", "form.service", "form.from", "form.to", "form.date", "form.flight", "form.passengers", "form.bags", "form.kids", "form.vehicle", "form.name", "form.contact", "form.errRequired", "form.errDate", "form.errFlight", "form.errReturn", "form.errContact", "form.errSummary", "form.okWa", "form.okEmail", "form.sending", "form.errSend", "ac.searching", "ac.none", "ac.attrib", "veh.hint", "veh.hintPax", "veh.hintMax", "veh.hintBtn"]) },
     services: { transfer: { name: t("svc.transfer"), to: t("form.to"), ph: t("form.toPh") }, disposal: { name: t("svc.disposal"), to: `${t("form.to")} (${COPY.optional[c.lang]})`, ph: "" }, activity: { name: t("svc.activity"), to: t("svc.activity"), ph: COPY.activityPh[c.lang] } },
     vehicles: VEHICLES.map((v) => ({ id: v.id, seats: v.seats, bags: v.bags, name: t(`veh.${v.id}.name`) })),
     places: [...DESTINATIONS.map((d) => t(I18N.en[`dest.${d.id}`] ? `dest.${d.id}` : `act.${d.id}.name`)), ...PLACES.map((p) => p.name)],
@@ -53,7 +53,7 @@ ${cell("q-vehicle", e("form.vehicle"), `<select id="q-vehicle" name="vehicle"><o
 </div></details>
 <p class="q-advice" role="status"></p>
 <div class="q-foot"><div><p class="q-status" role="status"></p><p class="q-privacy">${e("form.privacy")} <a href="${c.link("legal.html#privacy")}">${e("form.privacyMore")}</a></p></div>
-<button class="q-send" type="submit">${icon("whatsapp", 24)}<span>${e("form.sendWa")}</span></button><noscript><a class="q-send" href="${esc(waLink())}">${icon("whatsapp", 24)}<span>WhatsApp</span></a></noscript></div>
+<div class="q-ways"><button class="q-send" type="submit">${icon("whatsapp", 24)}<span>${e("form.sendWa")}</span></button>${API ? `<button class="q-send q-site" type="submit" data-site>${e("book.noWa")}</button>` : ""}</div><noscript><a class="q-send" href="${esc(waLink())}">${icon("whatsapp", 24)}<span>WhatsApp</span></a></noscript></div>
 </div></div>
 </form>${json(data)}</div>`;
 }

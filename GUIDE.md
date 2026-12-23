@@ -7,12 +7,13 @@ Ce guide explique comment modifier les textes, les prix, les activités, les cou
 | Fichier | Ce qu'il contient |
 |---|---|
 | `content/site.js` | Nom de l'agence, WhatsApp, e-mail, adresse, liste des activités et prix |
-| `content/translations.js` | **Tous les textes** du site, en français, arabe, anglais, espagnol, allemand et néerlandais |
+| `content/translations.js` | **Tous les textes** du site, dans les sept langues |
+| `src/copy.mjs` | Les titres courts de la page d'accueil, dans les sept langues |
 | `content/legal.js` | Page légale : informations officielles de l'agence et textes juridiques |
 | `css/base.css` | Couleurs et polices (tout en haut du fichier) |
 | `DESIGN.md` | Les règles du design (couleurs, lettrage, formes) |
 
-Les autres fichiers (`index.html`, `js/`, `build.mjs`) n'ont normalement pas besoin d'être modifiés.
+Les autres fichiers (`src/`, `js/`, `build.mjs`) n'ont normalement pas besoin d'être modifiés.
 
 ## 1. Coordonnées de l'agence
 
@@ -32,7 +33,7 @@ siteUrl: "https://www.votre-agence.ma",
 Ouvrez `content/translations.js`. Chaque texte a une clé, par exemple :
 
 ```js
-"hero.title": "Votre séjour au Maroc, sans souci de transport",
+"services.title": "Nos services",
 ```
 
 Changez le texte entre guillemets **dans chacune des sept langues** (sections `fr`, `ar`, `en`, `es`, `de`, `nl`, `it`). Ne modifiez pas la clé à gauche.
@@ -68,59 +69,23 @@ Pour une **nouvelle durée**, ajoutez une clé `"dur.xxx"` dans les sept langues
 
 ## 4. Photos
 
-Les photos actuelles sont des **photos d'exemple** gratuites (licence Unsplash, utilisation commerciale autorisée). Remplacez-les par les vraies photos de l'agence (véhicules, chauffeurs, excursions) : elles inspirent davantage confiance.
+Les photos actuelles sont des **photos d'exemple** gratuites (licence Unsplash, utilisation commerciale autorisée). Les vraies photos de l'agence (véhicules, chauffeurs, excursions) inspirent davantage confiance.
 
-1. Placez vos photos dans le dossier `images/` (format JPG, environ **1600 px de large** pour la grande photo d'accueil, **1000 px** pour les autres, moins de 300 Ko chacune ; [squoosh.app](https://squoosh.app) permet de les alléger).
-2. Dans `content/site.js`, remplacez l'identifiant par le chemin du fichier :
+Chaque photo a un identifiant (`photo-…` ou `photo-own-…`) et plusieurs tailles dans `images/photos/`. L'identifiant d'une activité est dans `content/site.js` (`image`). Les grandes photos de l'accueil sont dans la liste `IMAGES`.
 
-```js
-var IMAGES = {
-  hero: "images/accueil.jpg",          // grande photo d'accueil
-  transfer: "images/transfert.jpg",    // carte « Transfert aéroport »
-  disposal: "images/chauffeur.jpg",    // carte « Mise à disposition »
-  activities: "images/excursions.jpg", // carte « Excursions et activités »
-  why: "images/route-atlas.jpg",       // section « Pourquoi nous »
-  contact: "images/contact.jpg"        // fond de la section contact
-};
-```
+Pour ajouter **vos** photos, suivez `mes-photos/LISEZ-MOI.md` : déposez-les dans `mes-photos/`, puis lancez `python tools/photos.py` (il faut Pillow : `pip install pillow`). Le script prépare toutes les tailles. Préférez des photos horizontales, larges et lumineuses.
 
-et pour chaque activité : `image: "images/quad.jpg"`.
+Pour une photo Unsplash, mettez son identifiant dans `content/site.js`, puis lancez le même script.
 
-Conseil : préférez des photos **horizontales**, lumineuses, avec des personnes en situation.
+## 5. Lieux et adresses
 
-**Photos d'exemple hébergées sur le site.** Les photos Unsplash (identifiants `photo-…`) ne sont pas chargées depuis Unsplash : le site utilise des copies légères au format WebP, en plusieurs tailles, rangées dans `images/photos/`. Le téléphone du visiteur télécharge seulement la taille dont il a besoin. Si vous changez un identifiant `photo-…` dans `site.js`, lancez une fois :
-
-```
-python tools/photos.py
-```
-
-(il faut Pillow : `pip install pillow`). Le script télécharge les nouvelles photos et supprime celles qui ne servent plus. Sans cette étape, `node build.mjs` s'arrête et indique la photo manquante.
-
-## 5. Google Maps
-
-Le site utilise Google Maps **sans clé API ni compte de facturation** :
-
-- **Section « Où allons-nous ? »** : une carte Google interactive et la liste des destinations. Un clic sur une destination déplace la carte. Les destinations se modifient dans `content/site.js`, liste `DESTINATIONS` :
+- **Page d'une activité** : ajoutez `place: "<id de la destination>"` à l'activité pour afficher la distance, le temps de trajet et le lien « Ouvrir dans Google Maps ». Les destinations sont dans `content/site.js`, liste `DESTINATIONS` :
 
 ```js
 { id: "ouzoud", lat: 32.0154, lng: -6.7190, zoom: 12, km: 150, minutes: 165 },
 ```
 
-  - `lat` / `lng` : position GPS. Dans Google Maps, faites un clic droit sur le lieu : les coordonnées s'affichent, cliquez dessus pour les copier.
-  - `km` / `minutes` : distance et temps de trajet depuis Marrakech (**valeurs indicatives à vérifier par l'agence**).
-  - Le nom vient de `translations.js` (`act.<id>.name`, ou `dest.<id>` pour un lieu qui n'est pas une activité, comme l'aéroport).
-- **Bouton « Voir sur la carte »** sur une fiche d'activité : ajoutez `place: "<id de la destination>"` à l'activité dans `ACTIVITIES`.
-- **Formulaire de devis** : dès que le départ et la destination sont remplis, un lien « Voir l'itinéraire sur Google Maps » apparaît, et le lien de l'itinéraire est ajouté au message WhatsApp ou à l'e-mail envoyé à l'agence.
-- **Adresse** : dans la section contact, elle s'ouvre dans Google Maps.
-- **Avis Google** : si l'agence a une fiche Google Business Profile, copiez son lien (Google Maps > votre fiche > Partager) dans `googleBusinessUrl`. Un bouton « Avis Google » apparaît alors dans la section contact, et l'adresse ouvre votre fiche.
-
-**Suggestions d'adresses et distance estimée (gratuit, sans clé)** : dans le formulaire, les champs « Départ » et « Destination » proposent des adresses pendant la saisie :
-
-- d'abord les lieux fréquents (destinations de la carte + liste `PLACES` dans `content/site.js` : gare, Guéliz, Hivernage…). Ajoutez-y les hôtels ou lieux de prise en charge habituels de l'agence ;
-- puis toutes les adresses du Maroc, via **Photon / OpenStreetMap** (service gratuit) ;
-- quand les deux adresses sont choisies dans la liste, le formulaire affiche la **distance et le temps de trajet estimés** (service gratuit **OSRM**), qui sont aussi ajoutés au message WhatsApp/e-mail. Si ce service ne répond pas, une estimation à vol d'oiseau est utilisée.
-
-Ces services publics sont gratuits mais prévus pour un usage modéré : c'est largement suffisant pour une agence. Si le site devient très fréquenté, l'agence pourra passer à un service payant (Google, Mapbox…) en changeant `GEOCODER_URL` / `ROUTER_URL`.
+- **Formulaire de devis** : les champs « Départ » et « Destination » proposent d'abord vos lieux fréquents (destinations et liste `PLACES`), puis les adresses du Maroc via **Photon / OpenStreetMap** (gratuit, sans clé, pour un usage modéré).
 
 ## 6. Engagements, véhicules et prix
 
@@ -204,31 +169,24 @@ Les textes eux-mêmes (sections, paragraphes) sont dans `LEGAL_TEXT`, dans le m�
 
 Aucune statistique n'est activée par défaut. Pour en avoir, choisissez **un** service :
 
-**GoatCounter** (recommandé : il compte aussi les clics WhatsApp et les demandes de devis)
-1. Créez un compte sur [goatcounter.com](https://www.goatcounter.com), avec un code, par exemple `marrakechodyssey`.
-2. Mettez ce code dans `goatcounterCode` (`content/site.js`), puis relancez `node build.mjs`.
-3. Les visites et les actions apparaissent dans votre tableau de bord GoatCounter : `whatsapp-click`, `quote-sent-whatsapp-transfer`, `quote-sent-email-activity`, `quote-start-…`, `map-view-…`, `route-open-google`, `language-ar`…
+**GoatCounter** : créez un compte sur [goatcounter.com](https://www.goatcounter.com), puis mettez votre code dans `goatcounterCode` (`content/site.js`). Il compte les visites de chaque page.
 
-**Cloudflare Web Analytics** (visites et pays uniquement, sans les clics) : créez le site dans le tableau de bord Cloudflare, puis copiez le jeton dans `cloudflareAnalyticsToken`.
+**Cloudflare Web Analytics** : créez le site dans le tableau de bord Cloudflare, puis copiez le jeton dans `cloudflareAnalyticsToken`.
 
-Ces deux services ne déposent pas de cookies : aucun bandeau de consentement n'est nécessaire, et une mention s'ajoute automatiquement en bas de page. Vérifiez les conditions d'utilisation actuelles du service choisi.
+Ces deux services ne déposent pas de cookies : aucun bandeau de consentement n'est nécessaire. Vérifiez les conditions d'utilisation actuelles du service choisi.
 
 ## 13. Changer les couleurs
 
 Tout en haut de `css/base.css` :
 
 ```css
---color-primary: #B23F22;   /* terre cuite : liens, icônes */
---rgb-primary: 178, 63, 34; /* la même couleur en chiffres (pour les transparences) */
---color-action: #B23F22;    /* boutons */
---color-bg: #FFFBF6;        /* fond blanc chaud */
---color-text: #2A1712;      /* texte */
---deep: #35160F;            /* sections sombres */
+--blue: #1B22D6;    /* liens, boutons, bas de page */
+--brown: #2E1A10;   /* sections sombres */
+--silver: #E6E9F0;  /* sections claires */
+--ink: #23130B;     /* texte et boutons foncés */
 ```
 
-Les couleurs sont celles des murs de Marrakech ; le vert n'est utilisé que dans la végétation des modèles 3D. Changez un code couleur ici et il est mis à jour partout. Si vous changez `--color-primary`, mettez aussi à jour `--rgb-primary` avec la même couleur (convertisseur : [htmlcolorcodes.com](https://htmlcolorcodes.com)). Gardez un texte foncé sur fond clair pour la lisibilité.
-
-**Modèles 3D** : ils sont dessinés par du code dans `tools/scene3d/` (aucun fichier acheté). Après une modification : `npm i --no-save three esbuild`, `node tools/scene3d/build.mjs` (écrit `js/scene3d.js`), puis `node tools/scene3d/pictures.cjs` (images fixes `images/3d/`, demande Playwright).
+Changez un code couleur ici et il est mis à jour partout. Gardez un bon contraste entre le texte et le fond.
 
 ### Le logo
 
@@ -243,32 +201,16 @@ Si vous changez le logo d'origine, relancez `python brand/my-logo/cutout.py`, re
 
 ## 14. Réception des demandes de devis
 
-Le formulaire propose deux boutons :
+- **Envoyer sur WhatsApp** : ouvre WhatsApp chez le visiteur avec la demande déjà rédigée. Une copie arrive dans votre back-office.
+- **Pas de WhatsApp ?** : la demande part directement dans votre back-office (`backend/README.md`), qui vous prévient par e-mail.
 
-- **Envoyer sur WhatsApp** : ouvre WhatsApp chez le visiteur avec la demande déjà rédigée, adressée au numéro de l'agence. Rien à configurer.
-- **Envoyer par e-mail** : par défaut, ouvre la messagerie du visiteur avec la demande pré-remplie.
-  Pour recevoir l'e-mail **directement**, sans que le visiteur ait à appuyer sur « Envoyer » dans sa messagerie :
-  1. Créez un formulaire gratuit sur [Formspree](https://formspree.io) avec l'adresse e-mail de l'agence.
-  2. Copiez l'adresse fournie (ex. `https://formspree.io/f/abcdwxyz`) dans `formEndpoint` (dans `content/site.js`).
-  (Avec Web3Forms : `formEndpoint: "https://api.web3forms.com/submit"` et la clé dans `formAccessKey`.)
-
-Seules les informations utiles sont demandées (service, trajet, date, passagers, nom, contact), et une mention de confidentialité est affichée.
+Le bouton sans WhatsApp n'apparaît que si `apiUrl` est rempli dans `content/site.js`.
 
 ## 15. Voir le site et le mettre en ligne
 
-**Voir le site en local :** double-cliquez sur `index.html`.
+**Voir le site sur votre ordinateur :** double-cliquez sur `START-WINDOWS.bat` ou `START-MAC.command` (ou lancez `node start.mjs`). Cette copie n'envoie rien à votre vrai back-office.
 
-**Préparer la mise en ligne** (une fois Node.js installé) :
-
-```bash
-node build.mjs
-```
-
-Cette commande crée un dossier `dist/` contenant une page par langue (`/`, `/ar/`, `/en/`, `/es/`), avec un titre et une description propres à chaque langue pour les moteurs de recherche, ainsi qu'un `sitemap.xml`.
-
-**Mettre en ligne :** envoyez le contenu du dossier `dist/` sur votre hébergeur. Avec Netlify, il suffit de glisser-déposer le dossier sur [app.netlify.com/drop](https://app.netlify.com/drop).
-
-⚠️ Relancez `node build.mjs` après **chaque** modification, avant de remettre le site en ligne.
+**Mettre en ligne :** chaque envoi sur la branche `main` de GitHub publie le site automatiquement. Avant, `node tests/check.mjs` vérifie toutes les pages.
 
 ## 16. Avis clients
 
@@ -293,9 +235,9 @@ var REVIEWS = [
 - `activity` (facultatif) : l'avis s'affiche aussi sur la page de cette activité
 - `source` (facultatif) : Google, TripAdvisor ou WhatsApp
 
-Les 6 avis les plus récents s'affichent sur l'accueil (à faire glisser sur téléphone). À partir de **3 avis**, la note moyenne s'affiche aussi sous les boutons de l'accueil.
+Les 6 avis les plus récents s'affichent sur l'accueil. Les avis envoyés depuis le site et **approuvés dans le back-office** s'ajoutent tout seuls, avec la note moyenne.
 
-**Bouton « Laisser un avis »** : dans votre fiche Google Business Profile, cliquez sur « Demander des avis », copiez le lien (`g.page/r/…/review`) et collez-le dans `googleReviewUrl`. Si `googleBusinessUrl` est rempli, un bouton « Voir tous les avis sur Google » s'affiche aussi.
+**« Laisser un avis »** : le formulaire est sur l'accueil et sur chaque page d'activité. L'avis attend votre validation dans le back-office avant d'apparaître.
 
 ### Message à envoyer au client après le trajet
 
@@ -351,16 +293,3 @@ Pour **ajouter un guide**, copiez un bloc `{ id: …, slug: …, … }` dans `GU
 - [ ] Les sept langues ont été relues par un locuteur natif
 - [ ] Une demande test a été envoyée par WhatsApp **et** par e-mail
 - [ ] Le site a été testé sur un téléphone
-
-## Assistant « Une question ? »
-
-Le bouton « Une question ? » (en bas à droite de toutes les pages) ouvre un petit assistant : le visiteur touche des questions proposées et reçoit une réponse immédiate. Il n'y a pas d'intelligence artificielle et rien n'est envoyé ni enregistré.
-
-- Les réponses viennent du site lui-même : la FAQ (`faq.q1`, `faq.a1`… dans `content/translations.js`), les points clés des guides (`content/guides.js`) et la liste des activités (`content/site.js`). Si vous modifiez une réponse de la FAQ, l'assistant la reprend automatiquement.
-- Les textes propres à l'assistant (bonjour, boutons, journée historique, musées) sont dans `content/assistant.js`, dans les sept langues.
-- À la fin, le bouton « Écrire sur WhatsApp » ouvre WhatsApp avec un message déjà écrit qui reprend les sujets consultés.
-- `node build.mjs` crée un petit fichier par langue (`dist/assistant/fr.json`…), téléchargé seulement quand le visiteur ouvre l'assistant.
-
-## Recherche
-
-La loupe en haut de chaque page, et la barre « Rechercher une activité, un lieu… » au-dessus des activités, ouvrent la recherche. Elle trouve les activités, les services (transfert, chauffeur) et les guides de voyage, sans tenir compte des accents ni des majuscules, et comprend aussi les mots des autres langues (« waterfall » trouve Ouzoud sur la page française). `node build.mjs` crée un petit fichier par langue (`dist/search/fr.json`…), téléchargé seulement à l'ouverture de la recherche. Les textes de la recherche sont dans `content/translations.js` (`search.*`). Raccourci clavier : « / ».

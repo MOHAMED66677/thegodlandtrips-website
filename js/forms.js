@@ -136,7 +136,7 @@
     function match(list, s, n) { return list.filter(function (x) { return plain(x.name).indexOf(s) >= 0; }).slice(0, s ? n : Math.max(6, n)); }
     function places(s) { return match(data.places.map(function (n) { return { name: n }; }), s, 4); }
 
-    function validate() {
+    function validate(site) {
       var bad = null, d = f.date.value, need = T["form.errRequired"], c = f.contact.value.trim(), n = parseInt(f.pax.value, 10), transfer = service() === "transfer", back = transfer && f.back.checked, rd = f.rdate.value, fl = f.flight.value.trim();
       function check(input, msg) { setError(input, msg); if (msg && !bad) bad = input; }
       check(f.from, f.from.value.trim() ? "" : need);
@@ -146,7 +146,7 @@
       check(f.rdate, !back ? "" : !rd ? need : d && (rd < d || rd === d && f.time.value && f.rtime.value && f.rtime.value <= f.time.value) ? T["form.errReturn"] : "");
       check(f.pax, n >= 1 && n <= 60 ? "" : need);
       check(f.name, f.name.value.trim() ? "" : need);
-      check(f.contact, c && !EMAIL.test(c) && !isPhone(c) ? T["form.errContact"] : "");
+      check(f.contact, site && !c ? need : c && !EMAIL.test(c) && !isPhone(c) ? T["form.errContact"] : "");
       return bad;
     }
     function message() {
@@ -164,9 +164,12 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!box.classList.contains("open")) { open(); return; }   // Enter in the short bar
-      var bad = validate(); if (bad) { q.say(T["form.errSummary"], true); bad.focus(); return; }
+      var send = e.submitter, site = !!(send && send.hasAttribute("data-site")), bad = validate(site); if (bad) { q.say(T["form.errSummary"], true); bad.focus(); return; }
       var text = message(), s = service();
-      q.whatsapp(text, { kind: "quote", channel: "whatsapp", subject: s, subject_name: data.services[s].name, name: f.name.value.trim(), contact: f.contact.value.trim(), date: f.date.value, adults: f.pax.value, details: text, lang: data.lang });
+      var body = { kind: "quote", channel: site ? "site" : "whatsapp", subject: s, subject_name: data.services[s].name, name: f.name.value.trim(), contact: f.contact.value.trim(), date: f.date.value, adults: f.pax.value, details: text, lang: data.lang };
+      if (!site) { q.whatsapp(text, body); return; }
+      send.disabled = true; q.say(T["form.sending"]);
+      q.post(body).then(function () { q.say(T["form.okEmail"]); }, function () { q.say(T["form.errSend"], true); }).then(function () { send.disabled = false; });
     });
 
     // Any [data-quote] element, and plain links to #quote on this page, open the form

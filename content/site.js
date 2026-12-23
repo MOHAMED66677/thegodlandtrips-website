@@ -100,12 +100,12 @@ var SITE = {
      (temporary placeholders, free licence: unsplash.com/license)
    --------------------------------------------------------- */
 var IMAGES = {
-  hero:       "photo-1597212618440-806262de4f6b", // Koutoubia & Atlas
-  transfer:   "photo-1532968899863-5b52ef155913",
-  disposal:   "photo-1614091199036-e934784dbf0f",
-  activities: "photo-1750008415039-65c10dcbb4a5",
-  why:        "photo-1678976769979-e5ad2c17d305",
-  contact:    "photo-1771148886150-fe1784951a68"
+  hero:     "photo-1697723831958-63bbdbe09962", // home: the opening photo (camel caravan)
+  transfer: "photo-1597212618440-806262de4f6b", // home: "Your driver is already there" (Koutoubia & Atlas)
+  contact:  "photo-1771148886150-fe1784951a68", // home: next to "Our services" (lanterns)
+  disposal: "photo-1678976769979-e5ad2c17d305", // home: next to the vehicles (mountain road)
+  why:      "photo-1737927427538-9f9b4ea4ab02", // home: "How it works" (Ait Ben Haddou)
+  drive:    "photo-1614091199036-e934784dbf0f"  // airport guide: at the wheel
 };
 
 /* ---------------------------------------------------------

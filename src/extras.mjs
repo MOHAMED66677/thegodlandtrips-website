@@ -1,9 +1,9 @@
 // Files beside the pages: "page not found", sitemap, robots, security and cache headers, search-engine key.
-import { ACTIVITIES, DESTINATIONS, GUIDES, I18N, LANGS, LANG_NAMES, RTL_LANGS, ROOT, SITE, VEHICLES, cssText, esc } from "./lib.mjs";
+import { ACTIVITIES, DESTINATIONS, GUIDES, I18N, IMAGES, LANGS, LANG_NAMES, RTL_LANGS, ROOT, SITE, VEHICLES, cssText, esc } from "./lib.mjs";
 import { existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 
-const hidden = SITE.hideFromSearch || SITE.demoMode, SUNSET = ACTIVITIES.map((a) => a.image).find((id) => id.startsWith("photo-1662009867642"));
+const hidden = SITE.hideFromSearch || SITE.demoMode, SUNSET = ACTIVITIES.map((a) => a.image).find((id) => id.startsWith("photo-1662009867642")) || IMAGES.hero;
 
 export default function ({ write, pages, DEFAULT_LANG }) {
   const url = (l, path) => `${SITE.siteUrl}/${l === DEFAULT_LANG ? "" : l + "/"}${path}`.replace(/index\.html$/, "");
@@ -38,7 +38,9 @@ ${listed.flatMap((p) => LANGS.map((l) => `<url><loc>${url(l, p)}</loc><lastmod>$
 </urlset>
 `);
   write("robots.txt", hidden ? "# Hidden from search engines until the official launch (hideFromSearch)\nUser-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nSitemap: ${SITE.siteUrl}/sitemap.xml\n`);
-  if (SITE.indexNowKey && !hidden) write(`${SITE.indexNowKey}.txt`, SITE.indexNowKey);   // see ../tools/indexnow.mjs
+  if (SITE.indexNowKey && !hidden) write(`${SITE.indexNowKey}.txt`, SITE.indexNowKey);   // see tools/indexnow.mjs
+
+  write("site.webmanifest", JSON.stringify({ name: SITE.agencyName, short_name: "Marrakech Odyssey", start_url: base, display: "browser", background_color: "#FFFFFF", theme_color: "#FFFFFF", icons: [192, 512].map((n) => ({ src: `${base}images/icon-${n}.png`, sizes: `${n}x${n}`, type: "image/png" })) }, null, 2));
 
   // Read by Netlify; GitHub Pages ignores it.
   write("_headers", `/*

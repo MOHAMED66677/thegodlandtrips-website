@@ -5,13 +5,13 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { COPY } from "./copy.mjs";
 const require = createRequire(import.meta.url);
-export const HERE = fileURLToPath(new URL("../", import.meta.url)), ROOT = fileURLToPath(new URL("../../", import.meta.url));
+export const HERE = fileURLToPath(new URL("../", import.meta.url)), ROOT = HERE;
 // All words, prices, activities and contact details stay in the shared content folder.
-export const { SITE, IMAGES, ACTIVITIES, CATEGORIES, DESTINATIONS, PLACES, VEHICLES, REVIEWS, GEOCODER_URL } = require("../../content/site.js");
-export const { I18N, LANGS, DEFAULT_LANG, LANG_NAMES, RTL_LANGS } = require("../../content/translations.js");
-export const { GUIDES, GUIDE_UI } = require("../../content/guides.js");
-export const { ITINERARIES } = require("../../content/itineraries.js");
-export const { LEGAL_INFO, LEGAL_TEXT, LEGAL_STORED } = require("../../content/legal.js");
+export const { SITE, IMAGES, ACTIVITIES, CATEGORIES, DESTINATIONS, PLACES, VEHICLES, REVIEWS, GEOCODER_URL } = require("../content/site.js");
+export const { I18N, LANGS, DEFAULT_LANG, LANG_NAMES, RTL_LANGS } = require("../content/translations.js");
+export const { GUIDES, GUIDE_UI } = require("../content/guides.js");
+export const { ITINERARIES } = require("../content/itineraries.js");
+export const { LEGAL_INFO, LEGAL_TEXT, LEGAL_STORED } = require("../content/legal.js");
 // Local copy (node start.mjs): requests are never sent to the live back office, links work from disk too.
 export const LOCAL = process.env.LOCAL === "1";
 export const API = LOCAL ? "" : SITE.apiUrl.replace(/\/$/, "");
@@ -47,9 +47,12 @@ const I = {
 };
 export const icon = (name, size = 20, cls = "") => `<svg class="ic${cls ? " " + cls : ""}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name]}</svg>`;
 
+// Visitor statistics, only when a code is filled in in content/site.js
+const STATS = LOCAL ? null : SITE.goatcounterCode ? { tag: `<script src="https://gc.zgo.at/count.js" data-goatcounter="https://${SITE.goatcounterCode}.goatcounter.com/count" async></script>`, from: "https://gc.zgo.at", to: `https://${SITE.goatcounterCode}.goatcounter.com` }
+  : SITE.cloudflareAnalyticsToken ? { tag: `<script src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="${esc(JSON.stringify({ token: SITE.cloudflareAnalyticsToken }))}" defer></script>`, from: "https://static.cloudflareinsights.com", to: "https://cloudflareinsights.com" } : null;
 const version = (f) => createHash("md5").update(readFileSync(HERE + f)).digest("hex").slice(0, 8);
-export const CSS = ["base", "home", "forms", "pages", "articles"].filter((f) => existsSync(`${HERE}css/${f}.css`));
-export const JS = ["site", "forms", "filter"].filter((f) => existsSync(`${HERE}js/${f}.js`));
+export const CSS = ["base", "home", "forms", "pages", "articles", "reviews"].filter((f) => existsSync(`${HERE}css/${f}.css`));
+export const JS = ["site", "forms", "filter", "reviews"].filter((f) => existsSync(`${HERE}js/${f}.js`));
 export const cssText = () => CSS.map((f) => readFileSync(`${HERE}css/${f}.css`, "utf8")).join("\n");
 const cssVersion = createHash("md5").update(cssText()).digest("hex").slice(0, 8);
 
@@ -64,17 +67,17 @@ export function page(c, { title, description, body, cls = "", onPhoto = "", imag
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${LOCAL ? "" : `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${API} https://photon.komoot.io; manifest-src 'self'; base-uri 'none'; form-action 'none'">\n`}<title>${esc(title)}</title>
+${LOCAL ? "" : `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'${STATS ? " " + STATS.from : ""}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${API} https://photon.komoot.io${STATS ? " " + STATS.to : ""}; manifest-src 'self'; base-uri 'none'; form-action 'none'">\n`}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex || SITE.hideFromSearch ? '<meta name="robots" content="noindex, follow">\n' : ""}<link rel="canonical" href="${c.absolute()}">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${c.absolute(l)}">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="${c.absolute("en")}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(SITE.agencyName)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${c.absolute()}"><meta property="og:image" content="${og}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="${c.up}favicon.ico" sizes="any"><link rel="icon" href="${c.up}images/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${c.up}images/apple-touch-icon.png">
+<link rel="icon" href="${c.up}favicon.ico" sizes="any"><link rel="icon" href="${c.up}images/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${c.up}images/apple-touch-icon.png">${LOCAL ? "" : `<link rel="manifest" href="${c.up}site.webmanifest">`}
 ${head.map((f) => `<link rel="preload" href="${c.up}fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join("\n")}
 <link rel="stylesheet" href="${c.up}css/site.css?v=${cssVersion}">
-${JS.map((f) => `<script src="${c.up}js/${f}.js?v=${version(`js/${f}.js`)}" defer></script>`).join("\n")}
+${JS.map((f) => `<script src="${c.up}js/${f}.js?v=${version(`js/${f}.js`)}" defer></script>`).join("\n")}${STATS ? "\n" + STATS.tag : ""}
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>\n` : ""}</head>
 <body class="${cls}${onPhoto ? ` on-photo on-${onPhoto}` : ""}">
 <a class="skip" href="#main">${c.e("skip")}</a>

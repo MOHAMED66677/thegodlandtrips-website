@@ -1,15 +1,9 @@
-// Legal notice and privacy: the texts and facts come from ../content/legal.js, filled in like the first site did.
+// Legal notice and privacy: the texts and facts come from content/legal.js, filled in like the first site did.
 import { LEGAL_INFO, LEGAL_STORED, LEGAL_TEXT, SITE, esc, page } from "./lib.mjs";
 
 const AND = { fr: " et ", ar: " و ", en: " and ", es: " y ", de: " und ", nl: " en ", it: " e " };
 const P = SITE.promises || {}, starting = LEGAL_INFO.status !== "company";   // "starting": two people setting up the business
 const clean = (v) => String(v || "").trim().replace(/\.\s*$/, "").replace(/\{wait\}/g, P.freeWaitingMinutes || "").replace(/\{cancel\}/g, P.freeCancellationHours || "");
-const fonts = (s) => s.replace("Alexandria", s.includes("وAlexandria") ? "Instrument Serif وAmiri" : "Instrument Serif, Amiri");   // the fonts this design really uses
-
-// This design has no built-in map, no drive-time estimate and stores no preferences: the texts must not say otherwise.
-const MAP = [["la carte intégrée et les", "les"], ["الخريطة المدمجة وروابط", "روابط"], ["the embedded map and the", "the"], ["el mapa integrado y los", "los"], ["Die eingebettete Karte und die", "Die"], ["de ingesloten kaart en de", "de"], ["la mappa integrata e i", "i"]];
-const honest = (s) => MAP.reduce((x, [a, b]) => x.replace(a, b), s.replace(/\.[^.]*: OSRM\.$/, ".").replace(/;[^;]*OSRM[^;]*$/, ".").replace(/[,،][^,،]*OSRM[^,،]*$/, "."));
-const trim = (b) => (b.ul?.some((x) => /Photon/.test(x) && x.length > 150) ? { ul: b.ul.slice(0, -1) } : b);
 
 function render(c) {
   const { lang, sep } = c, L = LEGAL_TEXT[lang], S = L.starting;
@@ -23,7 +17,7 @@ function render(c) {
     retention: LEGAL_INFO.retention[lang], payment: LEGAL_INFO.payment[lang], cancellation: LEGAL_INFO.cancellation[lang], waiting: LEGAL_INFO.waiting[lang],
   };
   const todo = (k) => `<mark>[${esc(L.todo)}${sep}${esc(L.labels[k] || k)}]</mark>`;
-  const fill = (s) => esc(honest(fonts(s))).replace(/\{(\w+)\}/g, (m, k) => {
+  const fill = (s) => esc(s).replace(/\{(\w+)\}/g, (m, k) => {
     if (!(k in values)) return m;
     const v = clean(values[k]);
     return v ? `<span${k === "contact" ? ' dir="ltr"' : ""}>${esc(v)}</span>` : todo(starting && k === "company" ? "owner" : k);
@@ -47,7 +41,7 @@ function render(c) {
 <header class="wrap lg-open"><h1 class="opening">${esc(L.pageTitle)}</h1><div><p class="lead">${fill(L.intro)}</p><p>${esc(L.updated)}${sep}${esc(updated)}</p></div></header>
 <div class="wrap lg">
   <nav class="lg-toc" aria-label="${esc(L.toc)}"><p>${esc(L.toc)}</p><ol>${L.sections.map((s) => `<li><a href="#${s.id}">${name(s)}</a></li>`).join("")}</ol></nav>
-  <div class="lg-text">${L.sections.map((s) => ({ ...s, blocks: s.blocks.map(trim) })).map((s) => `<section id="${s.id}" aria-labelledby="${s.id}-t"><h2 id="${s.id}-t">${name(s)}</h2>${blocks(s)}</section>`).join("\n")}</div>
+  <div class="lg-text">${L.sections.map((s) => `<section id="${s.id}" aria-labelledby="${s.id}-t"><h2 id="${s.id}-t">${name(s)}</h2>${blocks(s)}</section>`).join("\n")}</div>
 </div>`;
   return page(c, { title: `${L.pageTitle} | ${SITE.agencyName}`, description: L.intro.replace("{site}", SITE.agencyName), body, cls: "legal", noindex: true });
 }

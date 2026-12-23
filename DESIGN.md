@@ -1,31 +1,14 @@
-# Design
+# Design rules
+Full-width real photos of Morocco, very large type, lots of space, hairlines instead of boxes.
+- Colours (top of `css/base.css`): one strong blue #1B22D6 for links, buttons and the end of the page; dark brown #2E1A10 for dark sections; silver #E6E9F0 and white.
+- Type: Hanken Grotesk 500, tight, for everything. Instrument Serif italic (`.opening`) only for a page's opening line and the giant name at the end. Arabic: Cairo and Amiri.
+- Never: cartoons, 3D, pastel boxes, green layouts, icons in coloured squares, shadowed card grids, uppercase tracked labels, emoji.
+- Text never below 15px, targets at least 44px, lines at most about 70 characters.
 
-Reference: a warm, quiet product site ("Keel", micro-loans): paper background, one accent colour, very large staggered headline, an illustrated scene rising under it, tinted cards with one object each, a sticky step list, one dark section of big statements. We keep that system and give it Morocco: real 3D models, terracotta, bougainvillea, photos.
+## How the pieces fit
+- `src/lib.mjs` `context(lang,path)` gives c: `c.t(key,vars)`, `c.e(key)` (escaped), `c.link("activities.html")`, `c.activity(a)` ({name,desc,href,duration,price}), `c.up`, `c.rtl`. Also `photo(c,id,{sizes,alt,eager})`, `icon(name,size,cls)`, `page(c,{title,description,body,cls,onPhoto,image,jsonld,noindex})`, `waLink(text)`, `esc`.
+- A page module exports `pages = [{ path, render: (c) => page(c, {...}) }]`; build.mjs renders it in all 7 languages.
+- Texts come from content/translations.js. A new short text goes in ALL 7 languages in the module's own `COPY`-like object, formal address like the existing texts. Never invent facts, prices, numbers, reviews.
+- css/base.css has the tokens and shared classes (.wrap .section .dark .silver .lead .btn .go .lines .opening .hush, `data-rise`). Use logical properties (Arabic is RTL). No inline scripts or on* handlers (CSP). Works at 320px with no sideways scroll; hover effects under real hover; respects reduced motion.
 
-## Rules
-- **No green in the interface.** Green only exists as plants inside the 3D models and photos.
-- One accent: terracotta. Colour otherwise comes from the 3D scenes, the photos and six pale category tints.
-- Trust first: quote form on the first screen, real photo of the Koutoubia under the promises, free cancellation and "nothing to pay online" next to every Book button.
-- Never invent testimonials, logos, figures or prices.
-
-## Tokens (`css/base.css`)
-| Role | Light | Dark |
-|---|---|---|
-| Background | `#FFFBF6` | `#1A0F0D` |
-| Band | `#FBEEE3` | `#2A1814` |
-| Text / muted | `#2A1712` / `#6E5A52` | `#FBEFE6` / `#CDB5A9` |
-| Accent (links, buttons) | `#B23F22` | `#FFA985` / `#FF9C74` |
-| Dark sections | `#35160F` | `#2A1511` |
-| Accent on dark | `#F5B83D` | `#F5B83D` |
-
-Category tints: `--cat-excursions, -heritage, -museums, -land, -air, -sea`, always with `--on-*` for text.
-
-## Type
-Hanken Grotesk (Latin) for everything, headings 600 with tight tracking. Arabic: Alexandria for headings, Cairo for text, no negative tracking. Radius 16px for pictures and cards, 10px for controls.
-
-## 3D
-- Models are code (`tools/scene3d/models.js`), low-poly, lit for day and night by the theme.
-- `js/world.js` loads `js/scene3d.js` after the page; `images/3d/*.webp` are shown first and stay without WebGL or with data saving.
-- Hero: headline, then the short quote form on the first screen, then the whole world rising behind it; it turns when dragged. Journey: the camera flies between five stops as the page scrolls. Vehicles sway while in view; category models turn under the pointer.
-- Reduced motion: no scroll-driven section, no spinning; the stops are buttons.
-- The 3D canvas is never mirrored in Arabic.
+- No packages to install. `node tests/check.mjs` must pass.

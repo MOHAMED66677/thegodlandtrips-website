@@ -1,5 +1,5 @@
 // Shows the website on this computer:  node start.mjs            (does not open the browser: node start.mjs --no-open)
-// It builds a local copy from ../content, then serves it here only. Nothing is sent to the real back office.
+// It builds a local copy from content, then serves it here only. Nothing is sent to the real back office.
 import { createServer } from "node:http";
 import { connect } from "node:net";
 import { createReadStream, existsSync, realpathSync, statSync } from "node:fs";
@@ -63,7 +63,7 @@ function open(url) {
 
 async function main() {
   const site = join(HERE, "site");
-  if (existsSync(join(HERE, "../content/site.js")) && existsSync(join(HERE, "build.mjs"))) {
+  if (existsSync(join(HERE, "content/site.js")) && existsSync(join(HERE, "build.mjs"))) {
     console.log("Preparing the website...");
     const r = spawnSync(process.execPath, [join(HERE, "build.mjs")], { cwd: HERE, stdio: "inherit", env: { ...process.env, LOCAL: "1", OUT: site } });
     if (r.status !== 0) { console.error("\nThe website could not be prepared. The message above says which text or file has a problem."); process.exit(2); }
