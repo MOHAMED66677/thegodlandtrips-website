@@ -5,6 +5,7 @@ Reference: a warm, quiet product site ("Keel", micro-loans): paper background, o
 ## Rules
 - **No green in the interface.** Green only exists as plants inside the 3D models and photos.
 - One accent: terracotta. Colour otherwise comes from the 3D scenes, the photos and six pale category tints.
+- Trust first: quote form on the first screen, real photo of the Koutoubia under the promises, free cancellation and "nothing to pay online" next to every Book button.
 - Never invent testimonials, logos, figures or prices.
 
 ## Tokens (`css/base.css`)
@@ -25,6 +26,6 @@ Hanken Grotesk (Latin) for everything, headings 600 with tight tracking. Arabic:
 ## 3D
 - Models are code (`tools/scene3d/models.js`), low-poly, lit for day and night by the theme.
 - `js/world.js` loads `js/scene3d.js` after the page; `images/3d/*.webp` are shown first and stay without WebGL or with data saving.
-- Hero: the whole world, turns when dragged. Journey: the camera flies between five stops as the page scrolls. Vehicles sway while in view; category models turn under the pointer.
+- Hero: headline, then the short quote form on the first screen, then the whole world rising behind it; it turns when dragged. Journey: the camera flies between five stops as the page scrolls. Vehicles sway while in view; category models turn under the pointer.
 - Reduced motion: no scroll-driven section, no spinning; the stops are buttons.
 - The 3D canvas is never mirrored in Arabic.

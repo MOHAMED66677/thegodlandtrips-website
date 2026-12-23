@@ -316,11 +316,11 @@
       '<div class="hero-branches" aria-hidden="true">' + ["a", "b", "c", "d"].map(function (k) { return pic3d("flowers", 900, 900, "br br-" + k).replace(' loading="lazy"', ""); }).join("") + "</div>" +
       '<div class="container hero-copy">' +
         "<h1>" + h.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join(" ") + "</h1>" +
-        '<div class="hero-row"><p class="lead">' + e(lang, "hero.lead") + '</p><p class="hero-ctas"><a class="btn btn-action btn-lg" href="#quote" data-quote="transfer">' + e(lang, "hero.ctaQuote") + "</a>" +
-          '<a class="link-cta" href="#activities">' + e(lang, "services.seeActs") + icon("arrow", "flip-rtl") + "</a></p></div>" + heroRating(lang) +
+        '<div class="hero-row"><p class="lead">' + e(lang, "hero.lead") + '</p><p class="hero-ctas"><a class="link-cta" href="#activities">' + e(lang, "services.seeActs") + icon("arrow", "flip-rtl") + "</a></p></div>" + heroRating(lang) +
       "</div>" +
-      '<div class="hero-world" data-world>' + pic3d("world", 1600, 1000, "world-pic is-day").replace(' loading="lazy"', ' fetchpriority="high"') + pic3d("world-night", 1600, 1000, "world-pic is-night") + '<canvas aria-hidden="true"></canvas></div>' +
+      // the short quote form comes first, the 3D model rises behind it
       '<div class="container hero-form">' + quoteForm(lang) + "</div>" +
+      '<div class="hero-world" data-world>' + pic3d("world", 1600, 1000, "world-pic is-day").replace(' loading="lazy"', ' fetchpriority="high"') + pic3d("world-night", 1600, 1000, "world-pic is-night") + '<canvas aria-hidden="true"></canvas></div>' +
     "</section>" +
     promiseStrip(lang);
   }
@@ -365,7 +365,7 @@
         return "<li>" + icon(p[0]) + "<span>" + e(lang, p[2]) + "</span></li>";
       }).join("") + "</ul></div></div>";
     }
-    return '<section class="trust-strip promises" aria-label="' + e(lang, "promise.label") + '"><div class="container"><ul>' + items.map(function (p) {
+    return '<section class="trust-strip promises" aria-label="' + e(lang, "promise.label") + '"><div class="promises-photo">' + img(IMAGES.hero, { sizes: "100vw", widths: [800, 1200, 1600, 2000], w: 2000, h: 1333 }) + '</div><div class="container"><ul>' + items.map(function (p) {
       return "<li>" + icon(p[0]) + '<span><strong>' + e(lang, "promise." + p[1] + ".title") + "</strong><small>" + e(lang, "promise." + p[1] + ".desc") + "</small></span></li>";
     }).join("") + "</ul></div></section>";
   }

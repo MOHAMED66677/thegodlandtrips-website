@@ -506,6 +506,7 @@ for (const lang of LANGS) {
         <p class="lead">${e(`act.${a.id}.desc`)}</p>
         <dl class="hero-facts">${heroFacts.map(([k, v, note, before, after]) => `<div><dt>${R.esc(k)}</dt><dd>${before ? `<span>${R.esc(before)}</span> ` : ""}${R.esc(v)}${after ? ` <span>${R.esc(after)}</span>` : ""}${note ? `<small>${R.esc(note)}</small>` : ""}</dd></div>`).join("")}</dl>
         <div class="act-ctas"><a class="btn btn-action btn-lg" href="#book">${e("book.cta")}</a>${R.favBtn(lang, a.id, true)}</div>
+        <ul class="act-promise">${risks.slice(0, 2).map(([i, k]) => `<li>${ic("check", "", 18)}${e(k)}</li>`).join("")}</ul>
       </div></div>
     </section>
     ${hasEra ? `<div class="era"><div class="container era-inner"><p><span class="era-label">${e("page.era")}</span><strong class="fit" style="${fitStyle(t(`era.${a.id}.a`))}">${e(`era.${a.id}.a`)}</strong><span class="era-who">${e(`era.${a.id}.b`)}</span></p></div></div>` : ""}

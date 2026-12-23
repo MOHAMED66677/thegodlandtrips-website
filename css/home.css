@@ -3,25 +3,25 @@
    ========================================================= */
 
 /* ========================= HERO: the headline, then Morocco rising from below ========================= */
-.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--color-bg); }
-.hero-copy { position: relative; z-index: 2; padding-top: calc(var(--header-h) + clamp(18px, 6.5vh, 76px)); pointer-events: none; }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding-bottom: clamp(28px, 4vw, 60px); background: var(--color-bg); }
+.hero-copy { position: relative; z-index: 2; padding-top: calc(var(--header-h) + clamp(14px, 4.4vh, 52px)); pointer-events: none; }
 .hero-copy :is(a, p, h1 span) { pointer-events: auto; }
-.hero h1 { margin: 0 0 clamp(20px, 3.4vh, 38px); font-size: clamp(2.7rem, min(6.1vw, 11.5vh), 6.6rem); line-height: .98; letter-spacing: -.045em; }
+.hero h1 { margin: 0 0 clamp(14px, 2.4vh, 26px); font-size: clamp(2.5rem, min(5.6vw, 9.6vh), 6rem); line-height: .98; letter-spacing: -.045em; }
 .hero h1 span { display: block; }
 @media (min-width: 900px) { .hero h1 span + span { margin-inline-start: clamp(40px, 7vw, 116px); } }
-:root:is([lang="de"], [lang="it"], [lang="es"], [lang="nl"]) .hero h1 { font-size: clamp(2.5rem, min(5vw, 10.5vh), 5.4rem); }
+:root:is([lang="de"], [lang="it"], [lang="es"], [lang="nl"]) .hero h1 { font-size: clamp(2.3rem, min(4.8vw, 8.8vh), 5.1rem); }
 :root[lang="ar"] .hero h1 { font-size: clamp(2.2rem, min(5vw, 10vh), 5.2rem); line-height: 1.3; letter-spacing: 0; }
 .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 56px; }
 .hero .lead { max-width: 29em; margin: 0; font-size: clamp(1.08rem, 1.35vw, 1.2rem); line-height: 1.5; color: var(--color-text-muted); }
 .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 0; }
 .hero-ctas .link-cta { color: var(--color-text); }
-.hero-world { position: relative; z-index: 1; height: clamp(420px, 82vh, 900px); margin-top: clamp(-96px, -7vh, -30px); }
+.hero-world { position: relative; z-index: 1; height: clamp(400px, 74vh, 800px); margin-top: clamp(-130px, -11vh, -60px); }
 .hero-world canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .6s; }
 .hero-world canvas.is-dragging { cursor: grabbing; }
 .world-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .6s; }
 .world-pic.is-night, :root[data-theme="dark"] .world-pic.is-day { opacity: 0; } :root[data-theme="dark"] .world-pic.is-night { opacity: 1; }
 .is-3d > .world-pic { opacity: 0 !important; } .is-3d > canvas { opacity: 1 !important; }
-.hero-form { position: relative; z-index: 3; margin-top: clamp(-70px, -6vh, -30px); padding-bottom: 44px; }
+.hero-form { position: relative; z-index: 3; margin-top: clamp(18px, 3vh, 30px); }
 /* branches of palm and bougainvillea around the title */
 .hero-branches .br { position: absolute; z-index: 0; width: clamp(190px, 27vw, 430px); height: auto; pointer-events: none; transform: translate3d(0, calc(var(--sy, 0) * -90px), 0) rotate(var(--r)) scaleX(var(--fx, 1)); }
 .br-a { --r: 74deg; top: 60px; inset-inline-end: -7%; } .br-b { --r: 118deg; top: 210px; inset-inline-end: -9%; }
@@ -29,7 +29,7 @@
 [dir="rtl"] .br-a { --r: -74deg; --fx: -1; } [dir="rtl"] .br-b { --r: -118deg; --fx: -1; } [dir="rtl"] .br-c { --r: -30deg; --fx: -1; } [dir="rtl"] .br-d { --r: 72deg; --fx: -1; }
 :root[data-theme="dark"] .hero-branches { filter: brightness(.55) saturate(.9); }
 @media (max-width: 899px) {
-  .hero-world { height: clamp(330px, 104vw, 760px); margin-top: -18px; } .hero-form { margin-top: -26px; }
+  .hero-world { height: clamp(330px, 104vw, 760px); margin-top: -8px; } .hero-form { margin-top: 18px; }
   .hero-branches .br { width: 150px; } .br-a { top: 66px; inset-inline-end: -62px; } .br-b { top: 128px; inset-inline-end: -74px; } :is(.br-c, .br-d) { display: none; }
 }
 
@@ -40,6 +40,11 @@
 
 /* ========================= PROMISES ========================= */
 .trust-strip { background: var(--color-band); }
+/* the promises stand on a real view of Marrakech: the Koutoubia in front of the Atlas */
+.promises { position: relative; background: var(--color-bg); }
+.promises-photo { height: clamp(260px, 38vw, 560px); overflow: hidden; } .promises-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.trust-strip.promises ul { position: relative; margin-top: -64px; padding: 26px 28px; background: var(--color-surface); border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+@media (max-width: 480px) { .trust-strip.promises ul { margin-top: -40px; padding: 22px 18px; } }
 .trust-strip ul { list-style: none; margin: 0; padding: 30px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 28px; }
 @media (min-width: 900px) { .trust-strip ul { grid-template-columns: repeat(4, 1fr); } }
 .trust-strip li { display: flex; align-items: flex-start; gap: 14px; }
@@ -320,7 +325,7 @@ button[data-filter="all"] .tile img { width: 156%; max-width: none; left: -28%; 
   .road-scene { height: min(74vh, 720px); }
 }
 #road.is-live:not(.is-still) { padding-block: 40px; }
-#road.is-live:not(.is-still) .road-track { height: 430vh; }
+#road.is-live:not(.is-still) .road-track { height: 320vh; }
 #road.is-live:not(.is-still) .road-view { position: sticky; top: var(--header-h-compact); height: calc(100vh - var(--header-h-compact)); height: calc(100svh - var(--header-h-compact)); align-content: center; }
 @media (max-width: 959px) {
   .road-scene { order: -1; }
@@ -357,18 +362,18 @@ button[data-filter="all"] .tile img { width: 156%; max-width: none; left: -28%; 
 /* ========================= WHY US: big statements on the dark ground ========================= */
 #why { background: var(--color-primary-dark); color: #FFFBF6; }
 #why .section-head h2 { color: #FFFBF6; font-size: 1.05rem; font-family: var(--font-body); font-weight: 500; letter-spacing: 0; color: #F5B83D; } #why .section-head { margin-bottom: 26px; } #why .section-head p { color: #E3CDC1; font-size: 1.1rem; }
-.why-layout { display: flex; flex-direction: column; gap: clamp(40px, 6vw, 88px); }
-.why-media { order: 2; position: relative; overflow: hidden; border-radius: var(--radius); height: clamp(260px, 46vw, 620px); }
+.why-layout { display: grid; gap: 36px; }
+@media (min-width: 960px) { .why-layout { grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; } .why-media { height: 100% !important; min-height: 480px; } }
+.why-media { position: relative; overflow: hidden; border-radius: var(--radius); height: clamp(240px, 56vw, 420px); }
 .why-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .why-badge { position: absolute; bottom: 16px; inset-inline-start: 16px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: var(--radius-sm); background: #FFFDF9; color: #2A1712; font-weight: 600; }
 .why-list { list-style: none; margin: 0; padding: 0; }
-.why-list li { padding-block: clamp(26px, 3.4vw, 46px); border-top: 1px solid rgba(255, 251, 246, .16); }
+.why-list li { padding-block: clamp(20px, 2vw, 28px); border-top: 1px solid rgba(255, 251, 246, .16); }
 .why-list li > svg { display: none; }
-.why-list li > :is(div, span) { display: grid; gap: 10px 48px; }
-.why-list h3 { margin: 0; font-size: clamp(1.8rem, 3.9vw, 3.4rem); line-height: 1.04; letter-spacing: -.032em; }
+.why-list li > :is(div, span) { display: grid; gap: 8px; }
+.why-list h3 { margin: 0; font-size: clamp(1.7rem, 2.9vw, 2.6rem); line-height: 1.06; letter-spacing: -.032em; }
 :root[lang="ar"] .why-list h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.4; letter-spacing: 0; }
 .why-list p { margin: 0; color: #E3CDC1; font-size: 1.08rem; }
-@media (min-width: 900px) { .why-list li > :is(div, span) { grid-template-columns: 8fr 4fr; align-items: start; } .why-list p { padding-top: .6em; } }
 
 /* ========================= HOW IT WORKS ========================= */
 
@@ -411,3 +416,9 @@ button[data-filter="all"] .tile img { width: 156%; max-width: none; left: -28%; 
 .contact-item small { display: block; font-size: .95rem; color: #E3CDC1; }
 .contact-item strong { display: block; font-weight: 600; font-size: 0.782rem; }
 a.contact-item:hover strong { text-decoration: underline; }
+
+/* phones: the vehicles sit side by side, one swipe away */
+@media (max-width: 640px) {
+  .vehicle-grid { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .vehicle-card { flex: 0 0 78%; scroll-snap-align: start; }
+}

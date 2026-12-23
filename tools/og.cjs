@@ -10,7 +10,7 @@ const base = process.argv[2] || "http://localhost:8123/";
     await page.route(/api\.|google/, (r) => r.abort());   // the pictures need nothing from other servers
     await page.goto(base + (lang === "fr" ? "" : lang + "/"));
     await page.addStyleTag({ content: `.main-nav, .search-btn, .lang-menu, .header-inner > .theme-toggle, .ma-launcher, .fav-pill, .hero-row, .hero-rating, .hero-form, .promises { display: none !important; }
-      .hero, .hero-world { height: 630px !important; } .hero-world { position: absolute !important; inset: 170px 0 auto !important; margin: 0 !important; } .hero-copy { padding-top: 116px !important; }
+      .hero { padding: 0 !important; } .hero, .hero-world { height: 630px !important; } .hero-world { position: absolute !important; inset: 170px 0 auto !important; margin: 0 !important; } .hero-copy { padding-top: 116px !important; }
       .hero h1 { font-size: 68px !important; } :root:is([lang="de"], [lang="it"], [lang="es"], [lang="nl"]) .hero h1 { font-size: 58px !important; } :root[lang="ar"] .hero h1 { font-size: 58px !important; }` });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(1800);

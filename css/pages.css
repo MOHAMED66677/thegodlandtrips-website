@@ -88,6 +88,7 @@
   .act-poster { display: flex; flex-direction: column; }
   .act-poster > .lead { order: 1; }
   .act-poster > .act-ctas { order: 2; margin-top: 20px; }
+  .act-poster > .act-promise { order: 2; }
   :is(.cat-excursions, .cat-land, .cat-sea) .act-photo { margin-bottom: -22px; }
   .cat-land .act-photo { margin-bottom: -8px; }
 }
@@ -95,6 +96,8 @@
 .crumbs a { color: inherit; display: inline-flex; align-items: center; min-height: 32px; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .crumbs a:hover { text-decoration-thickness: 2px; }
 .act-hero h1 { --fit-h: 190px; margin: 6px 0 14px; }
+.act-promise { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; font-weight: 600; }
+.act-promise li { display: flex; align-items: center; gap: 8px; }
 .act-hero .lead { font-size: 1.16rem; line-height: 1.45; max-width: 36em; margin: 0; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 14px 30px; margin: 4px 0 16px; }
 .hero-facts dt { font-size: .95rem; }
