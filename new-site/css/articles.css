@@ -1,6 +1,6 @@
 /* ===== Travel guides, legal page, page not found ===== */
 /* opening: the photo fills the screen, title bottom left, a few words bottom right */
-.gd-open { position: relative; isolation: isolate; background: #2A1C14; color: #fff; }
+.gd-open { position: relative; isolation: isolate; background: #2E1A10; color: #fff; }
 .gd-photo { position: absolute; z-index: -1; inset: 0; overflow: hidden; } .gd-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
 .gd-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(14, 9, 6, .5), transparent 24%), linear-gradient(transparent 24%, rgba(14, 9, 6, .5) 58%, rgba(14, 9, 6, .84)); }
 .gd-open-list .gd-photo::after { background: linear-gradient(transparent 34%, rgba(74, 32, 6, .72)); }

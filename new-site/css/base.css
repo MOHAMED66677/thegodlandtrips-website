@@ -1,5 +1,5 @@
 /* ===== Foundation: fonts, colours, type, buttons, header, footer. Every page uses it. =====
-   One strong colour (Majorelle blue), black, a pale silver and white. Everything else comes from the photos. */
+   One strong colour (Majorelle blue), dark brown, a pale silver and white. Everything else comes from the photos. */
 @font-face { font-family: Hanken; src: url(../fonts/hanken-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Hanken; src: url(../fonts/hanken-latin-ext.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
 @font-face { font-family: Instrument; src: url(../fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
@@ -9,8 +9,8 @@
 @font-face { font-family: Cairo; src: url(../fonts/cairo-arabic-0.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
 :root {
   color-scheme: light;
-  --blue: #1B22D6; --blue-deep: #1218A8; --black: #0B0B0D; --silver: #E6E9F0; --white: #fff;
-  --ink: #0C0C18; --soft: #565A6B; --line: rgba(12, 12, 24, .16); --line-light: rgba(255, 255, 255, .22);
+  --blue: #1B22D6; --blue-deep: #1218A8; --brown: #2E1A10; --silver: #E6E9F0; --white: #fff;
+  --ink: #23130B; --soft: #565A6B; --line: rgba(35, 19, 11, .16); --line-light: rgba(255, 255, 255, .22);
   --sans: Hanken, Cairo, system-ui, sans-serif; --serif: Instrument, Amiri, Georgia, serif;   /* serif: only the opening line of a page and the giant name */
   --gutter: clamp(18px, 4vw, 56px); --space: clamp(84px, 11vw, 168px); --ease: cubic-bezier(.2, .8, .2, 1);
   --h1: clamp(3.6rem, 9.2vw, 9.2rem); --h2: clamp(2.5rem, 5.6vw, 5.4rem); --h3: clamp(1.3rem, 1.7vw, 1.6rem);
@@ -27,7 +27,7 @@ h2 { font-size: var(--h2); line-height: 1.03; letter-spacing: -.035em; } h3 { fo
 [lang="ar"] :is(h1, h2, h3, .opening) { letter-spacing: 0; } [lang="ar"] h2 { line-height: 1.3; font-size: clamp(2.2rem, 4.8vw, 4.4rem); } [lang="ar"] .opening { font-style: normal; line-height: 1.25; font-size: clamp(3.2rem, 7.6vw, 7.4rem); }
 .lead { font-size: clamp(1.1rem, 1.35vw, 1.3rem); line-height: 1.5; color: var(--soft); text-wrap: pretty; }
 .wrap { width: min(1440px, 100% - 2 * var(--gutter)); margin-inline: auto; } .section { padding-block: var(--space); }
-.dark { background: var(--black); color: #fff; } .dark .lead { color: #B4B6C2; } .silver { background: var(--silver); }
+.dark { background: var(--brown); color: #fff; } .dark .lead { color: #D3C1B4; } .silver { background: var(--silver); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 2px; } :is(.dark, .end, .on-photo .top:not(.stuck)) :focus-visible { outline-color: #fff; }
 .ic { flex: none; } [dir="rtl"] .turn { transform: scaleX(-1); }
 .skip { position: fixed; z-index: 100; top: -80px; inset-inline-start: 12px; padding: 12px 18px; background: #fff; } .skip:focus { top: 12px; }
@@ -37,7 +37,7 @@ h2 { font-size: var(--h2); line-height: 1.03; letter-spacing: -.035em; } h3 { fo
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 500 1.0625rem/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .25s, color .25s; }
 .btn:hover { background: var(--blue); } .btn.small { min-height: 44px; padding-inline: 20px; font-size: 1rem; }
 .btn.blue { background: var(--blue); } .btn.blue:hover { background: var(--ink); }
-.btn.white { background: #fff; color: var(--blue); } .btn.white:hover { background: var(--black); color: #fff; }
+.btn.white { background: #fff; color: var(--blue); } .btn.white:hover { background: var(--brown); color: #fff; }
 .go { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--blue); font-weight: 500; text-decoration: none; } .go .ic { transition: transform .35s var(--ease); } .go:hover .ic { transform: translateX(6px); } [dir="rtl"] .go .ic { transform: scaleX(-1); } [dir="rtl"] .go:hover .ic { transform: scaleX(-1) translateX(6px); }
 
 /* Header: lies on the page, then becomes a floating white pill */

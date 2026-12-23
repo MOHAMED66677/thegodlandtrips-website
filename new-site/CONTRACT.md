@@ -1,6 +1,6 @@
 # How the pieces fit (for whoever builds a part)
 Design: like finance-kit-bay.vercel.app, with real photos of Morocco. Screenshots of that reference: scratchpad/fk/c.png and m.png.
-Principles: full-width photos, very large type (Hanken 500, tight), lots of space, hairlines instead of boxes, ONE strong colour (blue #1B22D6), black, silver, white.
+Principles: full-width photos, very large type (Hanken 500, tight), lots of space, hairlines instead of boxes, ONE strong colour (blue #1B22D6), dark brown (never black), silver, white.
 Serif italic (`.opening`) only for a page's opening line. No cartoon, no 3D, no pastel boxes, no icons in coloured squares, no drop-shadowed card grids, no uppercase tracked labels, no emoji, no green, no gradients on text.
 Text never below 15px; targets at least 44px; body text max ~70 characters.
 - `src/lib.mjs` `context(lang,path)` gives c: `c.t(key,vars)`, `c.e(key)` (escaped), `c.link("activities.html")`, `c.activity(a)` ({name,desc,href,duration,price}), `c.up`, `c.rtl`. Also `photo(c,id,{sizes,alt,eager})`, `icon(name,size,cls)`, `page(c,{title,description,body,cls,onPhoto,image,jsonld,noindex})`, `waLink(text)`, `esc`.
