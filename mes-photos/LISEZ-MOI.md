@@ -16,12 +16,12 @@ To go back to the stock photo, delete your file and put the old id back in `cont
 
 | File name | Where it shows |
 |---|---|
-| `hero` | The opening photo at the top of the home page (most important) |
-| `transfer` | "Your driver is already there" |
-| `contact` | Next to "Our services" |
-| `disposal` | Next to the list of vehicles |
-| `why` | Behind "How it works" |
-| `drive` | Inside the airport guide |
+| `hero` | The first big photo at the top of the home page (most important) |
+| `transfer` | "Airport transfers" service card |
+| `disposal` | "Driver at your disposal" service card |
+| `activities` | Activities section banner |
+| `why` | "Why choose us" section |
+| `contact` | Background of the contact section |
 
 ## Activities (card + activity page)
 
