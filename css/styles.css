@@ -644,7 +644,7 @@ a { color: var(--color-primary); }
 /* ========================= ACTIVITIES ========================= */
 .acts-head { display: grid; gap: 8px; margin-bottom: clamp(28px, 4vw, 40px); }
 .acts-head .section-head { margin-bottom: 0; }
-@media (min-width: 1000px) { .acts-head { grid-template-columns: 1fr auto; align-items: end; gap: 32px; } }
+@media (min-width: 1000px) { .acts-head { gap: 24px; } }
 .filters {
   display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
   margin-inline: calc(var(--gutter) * -1); padding: 8px var(--gutter);
@@ -1149,9 +1149,9 @@ mark.todo {
 .guide-media { position: relative; display: block; aspect-ratio: 16 / 10; }
 .guide-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .guide-body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.guide-body h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
-.guide-body h3 a { color: inherit; text-decoration: none; }
-.guide-body h3 a:hover { color: var(--color-primary); text-decoration: underline; }
+.guide-body :is(h2, h3) { font-family: var(--font-body); font-weight: 700; margin: 0; font-size: 1.15rem; line-height: 1.3; }
+.guide-body :is(h2, h3) a { color: inherit; text-decoration: none; }
+.guide-body :is(h2, h3) a:hover { color: var(--color-primary); text-decoration: underline; }
 .guide-body p { margin: 0; color: var(--color-text-muted); flex: 1; }
 .guide-body .map-link { align-self: flex-start; }
 .guides-all { margin: 32px 0 0; text-align: center; }
@@ -1502,3 +1502,67 @@ html.favp-lock, html.favp-lock body { overflow: hidden; }
 .book-site summary { cursor: pointer; font-weight: 600; font-size: .92rem; color: var(--color-text-muted); }
 .book-site[open] { display: grid; gap: 10px; }
 .book-site[open] summary { margin-bottom: 4px; }
+
+/* ========================= REFINEMENTS ========================= */
+/* Quote form: the flight number and the passengers share a line, so the form is shorter */
+#q-flight-field[hidden] + .field { grid-column: span 2; }
+@media (min-width: 375px) and (max-width: 440px) {
+  .form-grid > .field.half:has(#q-date, #q-time, #q-flight, #q-pax), .sub-grid > .field.half:has(#q-rdate, #q-rtime) { grid-column: span 1; }
+  #q-flight-field[hidden] + .field.half:has(#q-pax) { grid-column: span 2; }
+  .form-grid .field.half input { min-width: 0; }
+}
+
+/* Activity cards: price and map on the first line, details and quote on the second */
+.activity-foot { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+.activity-foot .price { grid-area: 1 / 1; }
+.activity-foot [data-map] { grid-area: 1 / 2; justify-self: end; }
+.activity-foot .details-link { grid-area: 2 / 1; }
+.activity-foot .btn { grid-area: 2 / 2; justify-self: end; }
+
+/* Phones: services, vehicles and guides on one row to swipe, so the page is much shorter */
+@media (max-width: 640px) {
+  .service-grid, .vehicle-grid, #guides .guide-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 16px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) 22px; scroll-padding-inline: var(--gutter);
+  }
+  :is(.service-grid, .vehicle-grid, #guides .guide-grid)::-webkit-scrollbar { display: none; }
+  :is(.service-grid, .vehicle-grid, #guides .guide-grid) > * { scroll-snap-align: start; }
+  .vehicle-art { height: 116px; }
+  .hero-ctas .btn-action { display: none; }   /* the form is right below */
+}
+
+/* Activity pages: clearer photo, and on phones the booking box comes right after the description */
+.act-hero::before { background: linear-gradient(90deg, rgba(var(--rgb-dark), .82) 0%, rgba(var(--rgb-dark), .58) 45%, rgba(var(--rgb-dark), .08) 100%), linear-gradient(0deg, rgba(var(--rgb-dark), .45) 0%, transparent 55%); }
+[dir="rtl"] .act-hero::before { background: linear-gradient(270deg, rgba(var(--rgb-dark), .82) 0%, rgba(var(--rgb-dark), .58) 45%, rgba(var(--rgb-dark), .08) 100%), linear-gradient(0deg, rgba(var(--rgb-dark), .45) 0%, transparent 55%); }
+@media (max-width: 720px) { .act-hero::before, [dir="rtl"] .act-hero::before { background: linear-gradient(0deg, rgba(var(--rgb-dark), .85) 0%, rgba(var(--rgb-dark), .6) 70%, rgba(var(--rgb-dark), .4) 100%); } }
+.act-split > .act-long { margin: 0; }
+@media (min-width: 960px) {
+  .act-split { grid-template-rows: auto 1fr; row-gap: 0; }
+  .act-split > .act-long { grid-area: 1 / 1; align-self: start; }
+  .act-split > .act-side { grid-area: 1 / 2 / span 2; }
+  .act-split > .act-main { grid-area: 2 / 1; }
+}
+
+/* Reviews: only the stars at first; the rest of the form opens once a star is chosen */
+.rev-form:not(:has(.rev-star.on)) > :is(label, .btn, .rev-note) { display: none; }
+
+/* Inner pages: the menu on computers, and the full footer */
+.legal-header .main-nav { margin-inline-start: auto; }
+.legal-header .brand:has(~ .main-nav) { margin-inline-end: 0; }
+@media (max-width: 919px) { .legal-header .brand:has(~ .main-nav) { margin-inline-end: auto; } }
+@media (min-width: 900px) { .page-footer-grid { grid-template-columns: 1.6fr 1fr 1.2fr; } }
+.site-footer .brand .bw { height: 74px; width: auto; }
+.lang-switch-footer { border-radius: 24px; }
+.page-footer-grid .footer-title { font-family: var(--font-body); font-weight: 700; }
+@media (max-width: 919px) { body.act-body:has(.site-footer) { padding-bottom: 0; } }
+@media (max-width: 640px) {
+  .act-others .activity-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) 22px; scroll-padding-inline: var(--gutter);
+  }
+  .act-others .activity-grid::-webkit-scrollbar { display: none; }
+  .act-others .activity-grid > * { scroll-snap-align: start; }
+}
+.act-others { background-image: var(--zellige-strip); background-position: top center; }   /* the footer has its own border */
+@media (max-width: 359px) { .site-header.is-top .brand-logo { width: 43px; height: 56px; } .site-header.is-top .bw { height: 42px; } }   /* smallest phones: the logo stays clear of the buttons */

@@ -320,6 +320,23 @@ const actUrl = (l, a) => `${SITE.siteUrl}/${pathFor(l)}activity/${a.slug}.html`;
 const photo = (up, id, w, ext = "webp") => `${up}images/photos/${id}-${w}.${ext}`;
 const CAT_ICON = { excursions: "map", heritage: "landmark", museums: "frame", land: "mountain", air: "wind", sea: "waves" };
 const ic = (n, cls = "", s = 20) => `<svg aria-hidden="true" width="${s}" height="${s}" class="ic ic-${n}${cls ? ` ${cls}` : ""}"><use href="#i-${n}"/></svg>`;
+// Menu and footer of the inner pages (activities, guides): the same links as on the home page
+function pageNav(lang, home) {
+  const e = (k) => R.esc(R.t(lang, k));
+  return `<nav class="main-nav" aria-label="${e("nav.label")}"><ul><li><a href="${home}#services">${e("nav.services")}</a></li><li><a href="${home}#activities">${e("nav.activities")}</a></li><li><a href="${home}guides/">${R.esc(GUIDE_UI[lang].title)}</a></li><li><a href="${home}#contact">${e("nav.contact")}</a></li></ul></nav>`;
+}
+function pageFooter(lang, home, up) {
+  const e = (k) => R.esc(R.t(lang, k));
+  return `<footer class="site-footer"><div class="container">
+    <div class="footer-grid page-footer-grid">
+      <div class="footer-brand"><a class="brand" href="${home}"><img class="brand-logo" src="${up}images/logo-emblem.png" alt="" width="60" height="78" loading="lazy"><img class="bw" src="${up}images/wordmark-white.png" alt="" width="155" height="64" loading="lazy"><span class="visually-hidden">${R.esc(SITE.agencyName)}</span></a><p>${e("footer.tagline")}</p></div>
+      <div><h2 class="footer-title">${e("footer.explore")}</h2><ul class="footer-links"><li><a href="${home}#services">${e("nav.services")}</a></li><li><a href="${home}#activities">${e("nav.activities")}</a></li><li><a href="${home}guides/">${R.esc(GUIDE_UI[lang].title)}</a></li><li><a href="${home}#faq">${e("nav.faq")}</a></li></ul></div>
+      <div><h2 class="footer-title">${e("contact.title")}</h2><ul class="footer-links"><li><a href="${R.esc(R.waLink(R.t(lang, "msg.intro")))}" target="_blank" rel="noopener" dir="ltr" aria-label="WhatsApp ${R.esc(SITE.whatsappDisplay)}">${R.esc(SITE.whatsappDisplay)}</a></li><li><a href="${home}#quote">${e("hero.ctaQuote")}</a></li>${SITE.instagram ? `<li><a href="https://www.instagram.com/${R.esc(SITE.instagram)}/" target="_blank" rel="noopener" dir="ltr">@${R.esc(SITE.instagram)} (Instagram)</a></li>` : ""}</ul></div>
+    </div>
+    <div class="footer-bottom"><p>© ${new Date().getFullYear()} ${R.esc(SITE.agencyName)}. ${e("footer.rights")}</p><p><a href="${home}legal.html">${e("footer.legal")}</a></p></div>
+  </div></footer>`;
+}
+
 const PAGE_SCRIPT = `(function () {
   var html = document.documentElement, btn = document.querySelector(".theme-toggle"), meta = document.querySelector('meta[name="theme-color"]');
   function apply(t, save) {
@@ -456,13 +473,14 @@ for (const lang of LANGS) {
   <a class="skip-link" href="#main">${e("skip")}</a>
   <header class="legal-header"><div class="container legal-header-inner">
     <a class="brand" href="${home}"><img class="brand-logo" src="${up}images/logo-emblem.png" alt="" width="60" height="78"><span class="brand-word"><img class="bw bw-navy" src="${up}images/wordmark.png" alt="" width="155" height="64" loading="lazy"><img class="bw bw-white" src="${up}images/wordmark-white.png" alt="" width="155" height="64" loading="lazy"></span><span class="visually-hidden">${R.esc(SITE.agencyName)}</span></a>
+    ${pageNav(lang, home)}
     <button type="button" class="search-btn" aria-label="${e("search.open")}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg></button>
     <nav class="lang-menu" aria-label="${e("lang.label")}"><button type="button" class="lang-menu-btn" aria-expanded="false" aria-controls="lang-list">${ic("globe")}<span class="lang-current" aria-hidden="true">${R.esc(LANG_SHORT[lang])}</span><span class="visually-hidden">${e("lang.label")} (${R.esc(LANG_NAMES[lang])})</span>${ic("chevron", "lang-chevron", 16)}</button><ul class="lang-list" id="lang-list" hidden>${langLinks}</ul></nav>
     <button type="button" class="theme-toggle" aria-pressed="false" aria-label="${e("theme.dark")}">${ic("moon", "i-moon", 22)}${ic("sun", "i-sun", 22)}</button>
   </div></header>
   <main id="main">
     <section class="act-hero">
-      ${imgSrc ? `<img class="act-hero-img" src="${R.esc(imgSrc)}"${imgSet ? ` srcset="${R.esc(imgSet)}" sizes="100vw"` : ""} alt="" width="2000" height="1333" fetchpriority="high">` : ""}
+      ${imgSrc ? `<img class="act-hero-img" src="${R.esc(imgSrc)}"${imgSet ? ` srcset="${R.esc(imgSet)}" sizes="100vw"` : ""}${a.framing ? ` style="object-position:50% ${R.esc(a.framing)}"` : ""} alt="" width="2000" height="1333" fetchpriority="high">` : ""}
       <div class="container act-hero-inner">
         ${zel && R.t(lang, `era.${a.id}.a`) !== `era.${a.id}.a` ? `<p class="era-seal"><span class="era-label">${e("page.era")}</span><strong>${e(`era.${a.id}.a`)}</strong><span>${e(`era.${a.id}.b`)}</span></p>` : ""}
         <nav class="crumbs" aria-label="Breadcrumb"><a href="${home}">${e("page.home")}</a><span aria-hidden="true">›</span><a href="${home}#activities">${e("nav.activities")}</a><span aria-hidden="true">›</span><span aria-current="page">${R.esc(name)}</span></nav>
@@ -478,24 +496,8 @@ for (const lang of LANGS) {
       </div>
       ${zel ? `<div class="frieze" aria-hidden="true"><span class="frieze-shine"></span></div>` : ""}
     </section>
-    <div class="container act-layout">
-      <article class="act-main">
-        <p class="act-long">${e(`act.${a.id}.long`)}</p>${zel ? `<div class="rosette" aria-hidden="true"></div>` : ""}
-        ${ITINERARIES[a.id] ? `<h2>${e("itin.title")}</h2>
-        <ol class="itin">${(ITINERARIES[a.id][lang] || ITINERARIES[a.id].fr).map(([dt, dd], i) => `<li><span class="itin-day">${e("itin.day", { n: i + 1 })}</span><h3>${R.esc(dt)}</h3><p>${R.esc(dd)}</p></li>`).join("")}</ol>
-        <p class="itin-note">${e("itin.note")}</p>` : ""}
-        <h2>${e("page.included")}</h2>
-        <ul class="inc-list">${included.map((k) => `<li>${ic("check", "", 18)}<span>${e(k)}</span></li>`).join("")}</ul>
-        ${dest ? `<h2>${e("page.map")}</h2>
-        <div class="map-frame act-map"><iframe title="${e("map.iframeTitle", { name: R.destName(lang, dest) })}" src="${R.esc(R.mapsEmbed(dest, lang))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>` : ""}
-        ${actReviews.length ? `<h2>${e("reviews.actTitle")}</h2>
-        <div class="review-grid act-reviews">${actReviews.slice(0, 4).map((r, i) => R.reviewCard(lang, r, i, { reveal: false, showActivity: false })).join("")}</div>` : ""}
-        <h2>${e("faq.kicker")}</h2>
-        <div class="act-faq">${faqIds.map((n) => `<details><summary>${e(`faq.q${n}`)}</summary><p>${e(`faq.a${n}`)}</p></details>`).join("")}</div>
-        <h2 id="avis">${e("rev.title")}</h2>
-        <p class="rev-intro">${e("rev.text")}</p>
-        ${R.liveReviews(lang, a.id)}<div class="rev-card">${R.reviewForm(lang, name, a.id)}</div>
-      </article>
+    <div class="container act-layout act-split">
+      <p class="act-long">${e(`act.${a.id}.long`)}</p>
       <aside class="act-side">
         <div class="act-card">
           <h2>${e("page.info")}</h2>
@@ -520,20 +522,33 @@ for (const lang of LANGS) {
           <ul class="risk-list">${risks.map(([i, k]) => `<li>${ic(i, "", 18)}<span>${e(k)}</span></li>`).join("")}</ul>
         </div>
       </aside>
+      <article class="act-main">${zel ? `<div class="rosette" aria-hidden="true"></div>` : ""}
+        ${ITINERARIES[a.id] ? `<h2>${e("itin.title")}</h2>
+        <ol class="itin">${(ITINERARIES[a.id][lang] || ITINERARIES[a.id].fr).map(([dt, dd], i) => `<li><span class="itin-day">${e("itin.day", { n: i + 1 })}</span><h3>${R.esc(dt)}</h3><p>${R.esc(dd)}</p></li>`).join("")}</ol>
+        <p class="itin-note">${e("itin.note")}</p>` : ""}
+        <h2>${e("page.included")}</h2>
+        <ul class="inc-list">${included.map((k) => `<li>${ic("check", "", 18)}<span>${e(k)}</span></li>`).join("")}</ul>
+        ${dest ? `<h2>${e("page.map")}</h2>
+        <div class="map-frame act-map"><iframe title="${e("map.iframeTitle", { name: R.destName(lang, dest) })}" src="${R.esc(R.mapsEmbed(dest, lang))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>` : ""}
+        ${actReviews.length ? `<h2>${e("reviews.actTitle")}</h2>
+        <div class="review-grid act-reviews">${actReviews.slice(0, 4).map((r, i) => R.reviewCard(lang, r, i, { reveal: false, showActivity: false })).join("")}</div>` : ""}
+        <h2>${e("faq.kicker")}</h2>
+        <div class="act-faq">${faqIds.map((n) => `<details><summary>${e(`faq.q${n}`)}</summary><p>${e(`faq.a${n}`)}</p></details>`).join("")}</div>
+        <h2 id="avis">${e("rev.title")}</h2>
+        <p class="rev-intro">${e(SITE.apiUrl ? "rev.textSite" : "rev.text")}</p>
+        ${R.liveReviews(lang, a.id)}<div class="rev-card">${R.reviewForm(lang, name, a.id)}</div>
+      </article>
     </div>
     <section class="section section-band act-others"><div class="container">
       <h2>${e("page.others")}</h2>
       <div class="activity-grid">${others.map((o) => `<article class="activity-card is-in">
         <div class="activity-media">${/^photo-/.test(o.image || "") ? `<img src="${photo(up, o.image, 800)}" srcset="${[480, 800, 1200].map((w) => `${photo(up, o.image, w)} ${w}w`).join(", ")}" sizes="(min-width: 1200px) 380px, (min-width: 961px) 31vw, (min-width: 641px) 46vw, 86vw" alt="" loading="lazy" decoding="async" width="800" height="600">` : ""}<span class="chip chip-cat">${ic(CAT_ICON[o.category], "", 15)}${e(`cat.${o.category}`)}</span><span class="chip chip-dur">${ic("clock", "", 15)}${e(`dur.${o.duration}`)}</span></div>
         <div class="activity-body"><h3><a class="act-link" href="${o.slug}.html">${e(`act.${o.id}.name`)}</a></h3><p>${e(`act.${o.id}.desc`)}</p>
-        <div class="activity-foot"><a class="map-link" href="${o.slug}.html">${ic("arrow", "flip-rtl", 17)}${e("act.details")}</a></div></div></article>`).join("")}</div>
+        <div class="activity-foot"><a class="map-link details-link" href="${o.slug}.html">${ic("arrow", "flip-rtl", 17)}${e("act.details")}</a></div></div></article>`).join("")}</div>
     </div></section>
   </main>
-  <div class="act-sticky"><span>${priced ? `${e("acts.from")} <strong>${R.esc(`${a.price} ${SITE.currency}`)}</strong> ${SITE.pricesPerPerson ? e("acts.perPerson") : ""}` : e("risk.cancel")}</span><a class="btn btn-action" href="#book">${e("book.cta")}</a></div>
-  <footer class="site-footer legal-footer"><div class="container footer-bottom">
-    <p>© ${new Date().getFullYear()} ${R.esc(SITE.agencyName)}. ${e("footer.rights")}</p>
-    <p><a href="${home}legal.html">${e("footer.legal")}</a> · <a href="${home}">${e("page.home")}</a></p>
-  </div></footer>
+  <div class="act-sticky" role="region" aria-label="${e("page.ctaTitle")}"><span>${priced ? `${e("acts.from")} <strong>${R.esc(`${a.price} ${SITE.currency}`)}</strong> ${SITE.pricesPerPerson ? e("acts.perPerson") : ""}` : e("risk.cancel")}</span><a class="btn btn-action" href="#book">${e("book.cta")}</a></div>
+  ${pageFooter(lang, home, up)}
   <script>${PAGE_SCRIPT}</script>
   <script src="${up}js/assistant.js?v=${version("js/assistant.js")}" defer></script>
   <script src="${up}js/search.js?v=${version("js/search.js")}" defer></script>
@@ -592,6 +607,7 @@ for (const lang of LANGS) {
   <a class="skip-link" href="#main">${e("skip")}</a>
   <header class="legal-header"><div class="container legal-header-inner">
     <a class="brand" href="${home}"><img class="brand-logo" src="${up}images/logo-emblem.png" alt="" width="60" height="78"><span class="brand-word"><img class="bw bw-navy" src="${up}images/wordmark.png" alt="" width="155" height="64" loading="lazy"><img class="bw bw-white" src="${up}images/wordmark-white.png" alt="" width="155" height="64" loading="lazy"></span><span class="visually-hidden">${R.esc(SITE.agencyName)}</span></a>
+    ${pageNav(lang, home)}
     <button type="button" class="search-btn" aria-label="${e("search.open")}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg></button>
     <nav class="lang-menu" aria-label="${e("lang.label")}"><button type="button" class="lang-menu-btn" aria-expanded="false" aria-controls="lang-list">${ic("globe")}<span class="lang-current" aria-hidden="true">${R.esc(LANG_SHORT[lang])}</span><span class="visually-hidden">${e("lang.label")} (${R.esc(LANG_NAMES[lang])})</span>${ic("chevron", "lang-chevron", 16)}</button><ul class="lang-list" id="lang-list" hidden>${LANGS.map((l) => `<li><a href="${alt(l)}" lang="${l}"${l === lang ? ' aria-current="page"' : ""}><span class="lang-code" aria-hidden="true">${R.esc(LANG_SHORT[l])}</span>${R.esc(LANG_NAMES[l])}</a></li>`).join("")}</ul></nav>
     <button type="button" class="theme-toggle" aria-pressed="false" aria-label="${e("theme.dark")}">${ic("moon", "i-moon", 22)}${ic("sun", "i-sun", 22)}</button>
@@ -599,10 +615,7 @@ for (const lang of LANGS) {
   <main id="main">
 ${body}
   </main>
-  <footer class="site-footer legal-footer"><div class="container footer-bottom">
-    <p>© ${new Date().getFullYear()} ${R.esc(SITE.agencyName)}. ${e("footer.rights")}</p>
-    <p><a href="${home}">${e("page.home")}</a> · <a href="./">${R.esc(U.title)}</a> · <a href="${home}legal.html">${e("footer.legal")}</a></p>
-  </div></footer>
+  ${pageFooter(lang, home, up)}
   <script>${PAGE_SCRIPT}</script>
   <script src="${up}js/assistant.js?v=${version("js/assistant.js")}" defer></script>
   <script src="${up}js/search.js?v=${version("js/search.js")}" defer></script>
@@ -619,9 +632,9 @@ ${body}
           <a class="btn btn-quiet btn-block" href="${R.esc(R.waLink(t("msg.intro")))}" target="_blank" rel="noopener">${ic("whatsapp")}${e("contact.whatsapp")}</a>
         </div></aside>`;
   };
-  const card = (href, image, title, text, link) => `<article class="guide-card">
+  const card = (href, image, title, text, link, h = "h3") => `<article class="guide-card">
         <a class="guide-media" href="${href}" tabindex="-1" aria-hidden="true">${imgTag(image, 800, "(min-width: 1200px) 380px, (min-width: 960px) 31vw, 92vw")}</a>
-        <div class="guide-body"><h3><a href="${href}">${R.esc(title)}</a></h3><p>${R.esc(text)}</p>
+        <div class="guide-body"><${h}><a href="${href}">${R.esc(title)}</a></${h}><p>${R.esc(text)}</p>
         <a class="map-link" href="${href}">${ic("arrow", "flip-rtl", 17)}${R.esc(link)}</a></div></article>`;
 
   // ---- one page per guide ----
@@ -677,7 +690,7 @@ ${body}
       </div>
     </section>
     <div class="container guides-index">
-      <div class="guide-grid">${GUIDES.filter((g) => g[lang]).map((g) => card(`${g.slug}.html`, g.image, g[lang].t, g[lang].d, U.read)).join("")}</div>
+      <div class="guide-grid">${GUIDES.filter((g) => g[lang]).map((g) => card(`${g.slug}.html`, g.image, g[lang].t, g[lang].d, U.read, "h2")).join("")}</div>
     </div>`;
   writeFileSync(`${OUT}/${pathFor(lang)}guides/index.html`, secure(frame({
     title: `${U.title} | ${SITE.agencyName}`, desc: U.lead, canonical: guidesIndexUrl(lang), alt: guidesIndexUrl,

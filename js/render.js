@@ -189,13 +189,13 @@
         field(lang, "q-date", "date", "form.date", 'type="date" required', "half") +
         field(lang, "q-time", "time", "form.time", 'type="time" step="300"', "half") +
         // flight number: only shown for airport transfers
-        '<div class="field" id="q-flight-field">' +
+        '<div class="field half" id="q-flight-field">' +
           '<label for="q-flight">' + e(lang, "form.flight") + "</label>" +
           '<div class="input-wrap">' + icon("plane", "input-icon") +
           '<input id="q-flight" name="flight" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="10" placeholder="' + e(lang, "form.flightPh") + '" aria-describedby="q-flight-hint q-flight-err"></div>' +
           '<small class="field-hint" id="q-flight-hint">' + e(lang, "form.flightHint") + "</small>" +
           '<span class="field-error" id="q-flight-err" aria-live="polite"></span></div>' +
-        field(lang, "q-pax", "passengers", "form.passengers", 'type="number" inputmode="numeric" min="1" max="60" value="2" required', "", "users") +
+        field(lang, "q-pax", "passengers", "form.passengers", 'type="number" inputmode="numeric" min="1" max="60" value="2" required', "half", "users") +
         // return ride
         '<div class="field check-field"><label class="check" for="q-return"><input type="checkbox" id="q-return" name="returnTrip" value="yes" aria-controls="q-return-fields">' +
           "<span>" + e(lang, "form.return") + "</span></label></div>" +
@@ -439,7 +439,7 @@
         "<p>" + e(lang, "act." + a.id + ".desc") + "</p>" +
         (a.safety ? '<p class="safety">' + icon("shield") + e(lang, "acts.safety") + "</p>" : "") +
         '<div class="activity-foot">' + price +
-          (a.slug ? '<a class="map-link" href="activity/' + esc(a.slug) + '.html">' + icon("arrow", "flip-rtl") + e(lang, "act.details") + "</a>" : "") +
+          (a.slug ? '<a class="map-link details-link" href="activity/' + esc(a.slug) + '.html">' + icon("arrow", "flip-rtl") + e(lang, "act.details") + "</a>" : "") +
           (a.place ? '<button type="button" class="map-link" data-map="' + esc(a.place) + '">' + icon("pin") + e(lang, "acts.onMap") + "</button>" : "") +
           '<a class="btn btn-action btn-sm" href="#quote" data-quote="activity" data-activity="' + esc(name) + '" aria-label="' + e(lang, "acts.ctaAria", { name: name }) + '">' + e(lang, "acts.cta") + "</a>" +
         "</div>" +
@@ -472,7 +472,7 @@
       '<p class="visually-hidden" aria-live="polite" id="acts-count"></p>' +
       // one horizontal row you can scroll (arrows on wide screens, swipe on phones)
       '<div class="acts-carousel reveal">' +
-        '<div class="activity-grid acts-row" id="acts-grid" role="region" tabindex="0" aria-label="' + e(lang, "acts.title") + '">' +
+        '<div class="activity-grid acts-row" id="acts-grid" role="group" tabindex="0" aria-label="' + e(lang, "acts.title") + '">' +
           ACTIVITIES.map(function (a, i) { return activityCard(lang, a, i); }).join("") + "</div>" +
         '<button type="button" class="car-btn car-prev" data-dir="-1" aria-controls="acts-grid" aria-label="' + e(lang, "acts.prev") + '">' + icon("arrow") + "</button>" +
         '<button type="button" class="car-btn car-next" data-dir="1" aria-controls="acts-grid" aria-label="' + e(lang, "acts.next") + '">' + icon("arrow") + "</button>" +
